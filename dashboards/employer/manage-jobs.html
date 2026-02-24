@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Jobs - Employer</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-teal: #0a5c5c;
+            --primary-teal-dark: #0e4f4f;
+            --primary-teal-light: rgba(10,92,92,0.1);
+            --secondary-gold: #ffb347;
+            --secondary-gold-dark: #f0a23c;
+            --secondary-gold-light: rgba(255,179,71,0.1);
+            
+            --text-dark: #1e293b;
+            --text-darker: #0f172a;
+            --text-medium: #334155;
+            --text-light: #475569;
+            --text-lighter: #64748b;
+            --text-muted: #94a3b8;
+            
+            --bg-light: #f8fafc;
+            --bg-lighter: #ffffff;
+            --bg-offwhite: #f1f5f9;
+            --bg-gray: #e2e8f0;
+            --bg-dark: #1e293b;
+            
+            --border-light: #e2e8f0;
+            --border-medium: #cbd5e1;
+            
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05);
+            --shadow-hover: 0 12px 20px -8px rgba(10,92,92,0.15);
+            
+            --gradient-primary: linear-gradient(135deg, var(--primary-teal) 0%, var(--primary-teal-dark) 100%);
+            
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --radius-full: 50px;
+            --radius-circle: 50%;
+            
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 40px;
+            --space-3xl: 48px;
+            
+            --font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--text-dark);
+            line-height: 1.5;
+            background-color: var(--bg-light);
+        }
+        
+        /* Header, Sidebar styles (same) */
+        .header { background-color: white; box-shadow: 0 1px 3px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
+        .header-container { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; max-width: 1280px; margin: 0 auto; }
+        .logo { font-size: 24px; font-weight: 800; color: #0a5c5c; text-decoration: none; }
+        .logo span { color: #ffb347; font-weight: 500; font-size: 14px; margin-left: 8px; background-color: #fff1e0; padding: 4px 8px; border-radius: 20px; }
+        .user-menu { display: flex; align-items: center; gap: 24px; }
+        .user-avatar { width: 40px; height: 40px; border-radius: 50%; background-color: rgba(10,92,92,0.1); color: #0a5c5c; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+        .mobile-menu-btn { display: none; font-size: 24px; color: #0a5c5c; cursor: pointer; }
+        
+        .dashboard { display: flex; min-height: calc(100vh - 80px); }
+        
+        /* Sidebar (same) */
+        .sidebar {
+            width: 280px;
+            background-color: white;
+            border-right: 1px solid #e2e8f0;
+            position: fixed;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+        }
+        .sidebar-header { padding: 24px; border-bottom: 1px solid #e2e8f0; }
+        .sidebar-header h3 { font-size: 16px; color: #64748b; }
+        .company-badge { display: inline-block; background-color: rgba(255,179,71,0.1); color: #f0a23c; padding: 4px 12px; border-radius: 50px; font-size: 12px; font-weight: 600; margin-top: 8px; }
+        .sidebar-menu { list-style: none; padding: 16px 0; }
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        .sidebar-link:hover { background-color: rgba(10,92,92,0.1); color: #0a5c5c; }
+        .sidebar-link.active { background-color: rgba(10,92,92,0.1); color: #0a5c5c; border-left-color: #0a5c5c; font-weight: 600; }
+        .sidebar-link i { width: 20px; font-size: 18px; }
+        .sidebar-divider { height: 1px; background: #e2e8f0; margin: 16px 24px; }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 32px;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .page-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        
+        /* Stats Summary */
+        .stats-summary {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .stat-summary-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .stat-summary-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0a5c5c;
+        }
+        .stat-summary-label {
+            color: #64748b;
+            font-size: 14px;
+        }
+        
+        /* Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .filter-tab {
+            padding: 8px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 50px;
+            background: white;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+        .filter-tab:hover {
+            border-color: #0a5c5c;
+            color: #0a5c5c;
+        }
+        .filter-tab.active {
+            background: #0a5c5c;
+            color: white;
+            border-color: #0a5c5c;
+        }
+        
+        /* Search Bar */
+        .search-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .search-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 14px;
+        }
+        .search-btn {
+            padding: 12px 24px;
+            background: #0a5c5c;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        /* Jobs Grid */
+        .jobs-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .job-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+        }
+        .job-card:hover {
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+        .job-title-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .job-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background-color: rgba(10,92,92,0.1);
+            color: #0a5c5c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        .job-info h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .job-meta {
+            display: flex;
+            gap: 16px;
+            color: #64748b;
+            font-size: 13px;
+        }
+        .job-meta i {
+            margin-right: 4px;
+        }
+        
+        .job-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .status-active {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .status-expired {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .status-filled {
+            background-color: #cce5ff;
+            color: #004085;
+        }
+        
+        .job-stats {
+            display: flex;
+            gap: 24px;
+            margin: 16px 0;
+        }
+        .job-stat {
+            text-align: center;
+        }
+        .job-stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .job-stat-label {
+            font-size: 12px;
+            color: #64748b;
+        }
+        
+        .job-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 16px;
+        }
+        .job-date {
+            color: #64748b;
+            font-size: 13px;
+        }
+        .job-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .job-btn {
+            padding: 8px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 50px;
+            background: white;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            font-size: 13px;
+        }
+        .job-btn:hover {
+            border-color: #0a5c5c;
+            color: #0a5c5c;
+        }
+        .job-btn.primary {
+            background: #0a5c5c;
+            color: white;
+            border-color: #0a5c5c;
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 30px;
+        }
+        .page-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .page-btn:hover {
+            border-color: #0a5c5c;
+            color: #0a5c5c;
+        }
+        .page-btn.active {
+            background: #0a5c5c;
+            color: white;
+            border-color: #0a5c5c;
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+            .sidebar { transform: translateX(-100%); transition: transform 0.3s; z-index: 99; }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-left: 0; }
+            
+            .job-header {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .job-stats {
+                flex-wrap: wrap;
+            }
+            .job-footer {
+                flex-direction: column;
+                gap: 12px;
+                align-items: flex-start;
+            }
+            .job-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="dashboard.html" class="logo">CIL WORKFORCE <span>Employer</span></a>
+            
+            <div class="user-menu">
+                <div class="user-avatar" onclick="window.location.href='company-profile.html'">EH</div>
+            </div>
+            
+            <div class="mobile-menu-btn" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Dashboard -->
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>EMPLOYER</h3>
+                <span class="company-badge"><i class="fas fa-building"></i> Eko Hotels</span>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="sidebar-item">
+                    <a href="dashboard.html" class="sidebar-link">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="post-job.html" class="sidebar-link">
+                        <i class="fas fa-plus-circle"></i> Post a Job
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="manage-jobs.html" class="sidebar-link active">
+                        <i class="fas fa-briefcase"></i> Manage Jobs
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="applications.html" class="sidebar-link">
+                        <i class="fas fa-file-alt"></i> Applications
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="candidates.html" class="sidebar-link">
+                        <i class="fas fa-users"></i> Candidates
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="interviews.html" class="sidebar-link">
+                        <i class="fas fa-calendar-check"></i> Interviews
+                    </a>
+                </li>
+                
+                <div class="sidebar-divider"></div>
+                
+                <li class="sidebar-item">
+                    <a href="payments.html" class="sidebar-link">
+                        <i class="fas fa-credit-card"></i> Payments
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="company-profile.html" class="sidebar-link">
+                        <i class="fas fa-building"></i> Company Profile
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="settings.html" class="sidebar-link">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </li>
+            </ul>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Manage Jobs</h1>
+                <a href="post-job.html" class="btn-primary" style="padding: 10px 20px;"><i class="fas fa-plus"></i> Post New Job</a>
+            </div>
+            
+            <!-- Stats Summary -->
+            <div class="stats-summary">
+                <div class="stat-summary-item">
+                    <div class="stat-summary-value">12</div>
+                    <div class="stat-summary-label">Active Jobs</div>
+                </div>
+                <div class="stat-summary-item">
+                    <div class="stat-summary-value">147</div>
+                    <div class="stat-summary-label">Total Applications</div>
+                </div>
+                <div class="stat-summary-item">
+                    <div class="stat-summary-value">5</div>
+                    <div class="stat-summary-label">Expiring Soon</div>
+                </div>
+                <div class="stat-summary-item">
+                    <div class="stat-summary-value">8</div>
+                    <div class="stat-summary-label">Filled</div>
+                </div>
+            </div>
+            
+            <!-- Filter Tabs -->
+            <div class="filter-tabs">
+                <button class="filter-tab active">All Jobs (25)</button>
+                <button class="filter-tab">Active (12)</button>
+                <button class="filter-tab">Pending (3)</button>
+                <button class="filter-tab">Expiring (5)</button>
+                <button class="filter-tab">Filled (8)</button>
+                <button class="filter-tab">Expired (2)</button>
+                <button class="filter-tab">Drafts (3)</button>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <input type="text" class="search-input" placeholder="Search jobs by title or location...">
+                <button class="search-btn"><i class="fas fa-search"></i> Search</button>
+            </div>
+            
+            <!-- Jobs List -->
+            <div class="jobs-grid">
+                <!-- Job 1 -->
+                <div class="job-card">
+                    <div class="job-header">
+                        <div class="job-title-section">
+                            <div class="job-icon"><i class="fas fa-broom"></i></div>
+                            <div class="job-info">
+                                <h3>Senior Housekeeper</h3>
+                                <div class="job-meta">
+                                    <span><i class="fas fa-map-marker-alt"></i> Victoria Island, Lagos</span>
+                                    <span><i class="fas fa-clock"></i> Full-time</span>
+                                    <span><i class="fas fa-money-bill"></i> ₦80k - ₦120k</span>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="job-status status-active">Active</span>
+                    </div>
+                    
+                    <div class="job-stats">
+                        <div class="job-stat">
+                            <div class="job-stat-value">24</div>
+                            <div class="job-stat-label">Applications</div>
+                        </div>
+                        <div class="job-stat">
+                            <div class="job-stat-value">8</div>
+                            <div class="job-stat-label">Shortlisted</div>
+                        </div>
+                        <div class="job-stat">
+                            <div class="job-stat-value">3</div>
+                            <div class="job-stat-label">Interviews</div>
+                        </div>
+                        <div class="job-stat">
+                            <div class="job-stat-value">15</div>
+                            <div class="job-stat-label">Views</div>
+                        </div>
+                    </div>
+                    
+                    <div class="job-footer">
+                        <div class="job-date">
+                            <i class="fas fa-calendar"></i> Posted: Feb 1, 2026 • Expires: Mar 15, 2026
+                        </div>
+                        <div class="job-actions">
+                            <a href="#" class="job-btn"><i class="fas fa-eye"></i> View</a>
+                            <a href="#" class="job-btn"><i class="fas fa-edit"></i> Edit</a>
+                            <a href="applications.html" class="job-btn primary"><i class="fas fa-file-alt"></i> Applications</a>
+                            <a href="#" class="job-btn"><i class="fas fa-pause"></i> Pause</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Job 2 -->
+                <div class="job-card">
+                    <div class="job-header">
+                        <div class="job-title-section">
+                            <div class="job-icon"><i class="fas fa-shield-alt"></i></div>
+                            <div class="job-info">
+                                <h3>Security Guard</h3>
+                                <div class="job-meta">
+                                    <span><i class="fas fa-map-marker-alt"></i> Ikeja, Lagos</span>
+                                    <span><i class="fas fa-clock"></i> Full-time</span>
+                                    <span><i class="fas fa-money-bill"></i> ₦45k - ₦60k</span>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="job-status status-active">Active</span>
+                    </div>
+                    
+                    <div class="job-stats">
+                        <div class="job-stat">
+                            <div class="job-stat-value">18</div>
+                            <div class="job-stat-label">Applications</div>
+                        </div>
+                        <div class="job-stat">
+                            <div class="job-stat-value">5</div>
+                            <div class="job-stat-label">Shortlisted</div>
+                        </div>
+                        <div class="job-stat">
+                            <div class="job-stat-value">2</div>
+                            <div class="job-stat-label">Interviews</div>
+                        </div>
+                        <div class="job-stat">
+                            <div class="job-stat-value">12</div>
+                            <div class="job-stat-label">Views</div>
+                        </div>
+                    </div>
+                    
+                    <div class="job-footer">
+                        <div class="job-date">
+                            <i class="fas fa-calendar"></i> Posted: Feb 5, 2026 • Expires: Mar 20, 2026
+                        </div>
+                        <div class="job-actions">
+                            <a href="#" class="job-btn"><i class="fas fa-eye"></i> View</a>
+                            <a href="#" class="job-btn"><i class="fas fa-edit"></i> Edit</a>
+                            <a href="applications.html" class="job-btn primary"><i class="fas fa-file-alt"></i> Applications</a>
+                            <a href="#" class="job-btn"><i class="fas fa-pause"></i> Pause</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Job 3 -->
+                <div class="job-card">
+                    <div class="job-header">
+                        <div class="job-title-section">
+                            <div class="job-icon"><i class="fas fa-utensils"></i></div>
+                            <div class="job-info">
+                                <h3>Chef de Partie</h3>
+                                <div class="job-meta">
+                                    <span><i class="fas fa-map-marker-alt"></i> Victoria Island, Lagos</span>
+                                    <span><i class="fas fa-clock"></i> Full-time</span>
+                                    <span><i class="fas fa-money-bill"></i> ₦120k - ₦150k</span>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="job-status status-pending">Pending Approval</span>
+                    </div>
+                    
+                    <div class="job-stats">
+                        <div class="job-stat">
+                            <div class="job-stat-value">0</div>
+                            <div class="job-stat-label">Applications</div>
+                        </div>
+                        <div class="job-stat">
+                            <div class="job-stat-value">0</div>
+                            <div class="job-stat-label">Shortlisted</div>
+                        </div>
+                        <div class="job-stat">
+                            <div class="job-stat-value">0</div>
+                            <div class="job-stat-label">Interviews</div>
+                        </div>
+                        <div class="job-stat">
+                            <div class="job-stat-value">0</div>
+                            <div class="job-stat-label">Views</div>
+                        </div>
+                    </div>
+                    
+                    <div class="job-footer">
+                        <div class="job-date">
+                            <i class="fas fa-calendar"></i> Posted: Feb 12, 2026
+                        </div>
+                        <div class="job-actions">
+                            <a href="#" class="job-btn"><i class="fas fa-eye"></i> Preview</a>
+                            <a href="#" class="job-btn"><i class="fas fa-edit"></i> Edit</a>
+                            <a href="#" class="job-btn"><i class="fas fa-trash"></i> Delete</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Job 4 -->
+                <div class="job-card">
+                    <div class="job-header">
+                        <div class="job-title-section">
+                            <div class="job-icon"><i class="fas fa-concierge-bell"></i></div>
+                            <div class="job-info">
+                                <h3>Receptionist</h3>
+                                <div class="job-meta">
+                                    <span><i class="fas fa-map-marker-alt"></i> Victoria Island, Lagos</span>
+                                    <span><i class="fas fa-clock"></i> Full-time</span>
+                                    <span><i class="fas fa-money-bill"></i> ₦70k - ₦90k</span>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="job-status status-filled">Position Filled</span>
+                    </div>
+                    
+                    <div class="job-stats">
+                        <div class="job-stat">
+                            <div class="job-stat-value">32</div>
+                            <div class="job-stat-label">Applications</div>
+                        </div>
+                        <div class="job-stat">
+                            <div class="job-stat-value">12</div>
+                            <div class="job-stat-label">Shortlisted</div>
+                        </div>
+                        <div class="job-stat">
+                            <div class="job-stat-value">6</div>
+                            <div class="job-stat-label">Interviews</div>
+                        </div>
+                        <div class="job-stat">
+                            <div class="job-stat-value">45</div>
+                            <div class="job-stat-label">Views</div>
+                        </div>
+                    </div>
+                    
+                    <div class="job-footer">
+                        <div class="job-date">
+                            <i class="fas fa-calendar"></i> Posted: Jan 15, 2026 • Filled: Feb 10, 2026
+                        </div>
+                        <div class="job-actions">
+                            <a href="#" class="job-btn"><i class="fas fa-eye"></i> View</a>
+                            <a href="#" class="job-btn"><i class="fas fa-copy"></i> Repost</a>
+                            <a href="#" class="job-btn"><i class="fas fa-archive"></i> Archive</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Job 5 -->
+                <div class="job-card">
+                    <div class="job-header">
+                        <div class="job-title-section">
+                            <div class="job-icon"><i class="fas fa-tools"></i></div>
+                            <div class="job-info">
+                                <h3>Maintenance Technician</h3>
+                                <div class="job-meta">
+                                    <span><i class="fas fa-map-marker-alt"></i> Victoria Island, Lagos</span>
+                                    <span><i class="fas fa-clock"></i> Full-time</span>
+                                    <span><i class="fas fa-money-bill"></i> ₦80k - ₦100k</span>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="job-status status-expired">Expired</span>
+                    </div>
+                    
+                    <div class="job-stats">
+                        <div class="job-stat">
+                            <div class="job-stat-value">15</div>
+                            <div class="job-stat-label">Applications</div>
+                        </div>
+                        <div class="job-stat">
+                            <div class="job-stat-value">4</div>
+                            <div class="job-stat-label">Shortlisted</div>
+                        </div>
+                        <div class="job-stat">
+                            <div class="job-stat-value">2</div>
+                            <div class="job-stat-label">Interviews</div>
+                        </div>
+                        <div class="job-stat">
+                            <div class="job-stat-value">28</div>
+                            <div class="job-stat-label">Views</div>
+                        </div>
+                    </div>
+                    
+                    <div class="job-footer">
+                        <div class="job-date">
+                            <i class="fas fa-calendar"></i> Posted: Jan 10, 2026 • Expired: Feb 10, 2026
+                        </div>
+                        <div class="job-actions">
+                            <a href="#" class="job-btn"><i class="fas fa-eye"></i> View</a>
+                            <a href="#" class="job-btn primary"><i class="fas fa-copy"></i> Repost</a>
+                            <a href="#" class="job-btn"><i class="fas fa-archive"></i> Archive</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">4</button>
+                <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+        
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                window.location.href = '/login.html';
+            }
+        }
+        
+        // Filter tabs functionality
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                // In production, filter jobs here
+            });
+        });
+        
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-menu-btn');
+            
+            if (window.innerWidth <= 768) {
+                if (!sidebar.contains(event.target) && !toggle.contains(event.target)) {
+                    sidebar.classList.remove('open');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

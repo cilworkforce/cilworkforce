@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - CIL Workforce</title>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           CIL WORKFORCE - COMPLETE STYLES
+           All Pages: index.html, about.html, contact.html, find-work.html, hire-workers.html, pricing.html
+           ========================================= */
+        
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Primary Colors */
+            --primary-teal: #0a5c5c;
+            --primary-teal-dark: #0e4f4f;
+            --primary-teal-light: rgba(10,92,92,0.1);
+            --secondary-gold: #ffb347;
+            --secondary-gold-dark: #f0a23c;
+            --secondary-gold-light: rgba(255,179,71,0.1);
+            
+            /* Neutral Colors */
+            --text-dark: #1e293b;
+            --text-darker: #0f172a;
+            --text-medium: #334155;
+            --text-light: #475569;
+            --text-lighter: #64748b;
+            --text-muted: #94a3b8;
+            
+            /* Background Colors */
+            --bg-light: #f8fafc;
+            --bg-lighter: #ffffff;
+            --bg-offwhite: #f1f5f9;
+            --bg-gray: #e2e8f0;
+            --bg-dark: #1e293b;
+            --bg-darker: #334155;
+            
+            /* Border Colors */
+            --border-light: #e2e8f0;
+            --border-medium: #cbd5e1;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1);
+            --shadow-hover: 0 12px 20px -8px rgba(10,92,92,0.15);
+            --shadow-card: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, var(--primary-teal) 0%, var(--primary-teal-dark) 100%);
+            --gradient-light: linear-gradient(135deg, var(--bg-light) 0%, var(--bg-gray) 100%);
+            --gradient-page-header: linear-gradient(135deg, var(--primary-teal) 0%, var(--primary-teal-dark) 100%);
+            
+            /* Border Radius */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --radius-xxl: 40px;
+            --radius-full: 50px;
+            --radius-circle: 50%;
+            
+            /* Spacing */
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 40px;
+            --space-3xl: 48px;
+            --space-4xl: 60px;
+            --space-5xl: 80px;
+            
+            /* Typography */
+            --font-family: 'Inter', sans-serif;
+            --font-size-xs: 12px;
+            --font-size-sm: 14px;
+            --font-size-md: 15px;
+            --font-size-base: 16px;
+            --font-size-lg: 18px;
+            --font-size-xl: 20px;
+            --font-size-2xl: 24px;
+            --font-size-3xl: 28px;
+            --font-size-4xl: 36px;
+            --font-size-5xl: 48px;
+            
+            --font-weight-normal: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 600;
+            --font-weight-bold: 700;
+            --font-weight-extrabold: 800;
+            
+            /* Transitions */
+            --transition-fast: 0.2s;
+            --transition-normal: 0.3s;
+            --transition-slow: 0.5s;
+            
+            /* Container Width */
+            --container-max-width: 1280px;
+            --container-padding: 0 24px;
+        }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--text-dark);
+            line-height: 1.5;
+            background-color: var(--bg-light);
+        }
+
+        .container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: var(--container-padding);
+        }
+
+        /* ===== TYPOGRAPHY ===== */
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--text-darker);
+            line-height: 1.2;
+        }
+
+        .section-title {
+            font-size: var(--font-size-4xl);
+            font-weight: var(--font-weight-bold);
+            text-align: center;
+            color: var(--text-darker);
+            margin-bottom: var(--space-md);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-lighter);
+            font-size: var(--font-size-lg);
+            max-width: 700px;
+            margin: 0 auto var(--space-5xl);
+        }
+
+        /* ===== CIL GROUP BANNER ===== */
+        .cil-banner {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            padding: var(--space-md) 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .cil-banner-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-md);
+            flex-wrap: wrap;
+        }
+
+        .cil-banner-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-teal);
+            color: white;
+            border-radius: var(--radius-circle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--font-size-xl);
+        }
+
+        .cil-banner-text {
+            font-size: var(--font-size-sm);
+            color: var(--text-medium);
+        }
+
+        .cil-banner-text strong {
+            color: var(--primary-teal);
+            font-size: var(--font-size-base);
+        }
+
+        .cil-banner-link {
+            color: var(--primary-teal);
+            text-decoration: none;
+            font-weight: var(--font-weight-semibold);
+            font-size: var(--font-size-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .cil-banner-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== HEADER & NAVIGATION ===== */
+        .header {
+            background-color: var(--bg-lighter);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-md) var(--space-lg);
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-extrabold);
+            color: var(--primary-teal);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--secondary-gold);
+            font-weight: var(--font-weight-medium);
+            font-size: var(--font-size-sm);
+            margin-left: var(--space-sm);
+            background-color: #fff1e0;
+            padding: 4px var(--space-sm);
+            border-radius: 20px;
+        }
+
+        .cil-group-badge {
+            display: flex;
+            align-items: center;
+            margin-left: var(--space-md);
+            padding-left: var(--space-md);
+            border-left: 1px solid var(--border-light);
+        }
+
+        .cil-group-badge i {
+            color: var(--primary-teal);
+            font-size: var(--font-size-base);
+            margin-right: var(--space-xs);
+        }
+
+        .cil-group-badge span {
+            font-size: var(--font-size-xs);
+            color: var(--text-lighter);
+        }
+
+        .cil-group-badge strong {
+            color: var(--primary-teal);
+            font-weight: var(--font-weight-semibold);
+        }
+
+        .logo a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: var(--space-xl);
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: var(--font-weight-medium);
+            font-size: var(--font-size-md);
+            transition: color var(--transition-fast);
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-teal);
+        }
+
+        .nav-link i {
+            font-size: var(--font-size-xs);
+            margin-left: var(--space-xs);
+            color: var(--text-muted);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: var(--space-md);
+            align-items: center;
+        }
+
+        .login-btn {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: var(--font-weight-medium);
+            font-size: var(--font-size-md);
+        }
+
+        .login-btn:hover {
+            color: var(--primary-teal);
+        }
+
+        .register-btn {
+            text-decoration: none;
+            background-color: var(--primary-teal);
+            color: white;
+            font-weight: var(--font-weight-medium);
+            font-size: var(--font-size-md);
+            padding: var(--space-sm) var(--space-xl);
+            border-radius: var(--radius-full);
+            transition: background-color var(--transition-fast);
+        }
+
+        .register-btn:hover {
+            background-color: var(--primary-teal-dark);
+        }
+
+        .register-btn.active {
+            background-color: var(--primary-teal-dark);
+            box-shadow: 0 0 0 3px rgba(10,92,92,0.3);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: var(--font-size-2xl);
+            color: var(--primary-teal);
+            cursor: pointer;
+        }
+
+        /* ===== PAGE HEADER ===== */
+        .page-header {
+            background: var(--gradient-page-header);
+            color: white;
+            padding: var(--space-5xl) 0;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: var(--font-size-5xl);
+            font-weight: var(--font-weight-extrabold);
+            margin-bottom: var(--space-md);
+            color: white;
+        }
+
+        .page-breadcrumb {
+            color: rgba(255,255,255,0.8);
+            font-size: var(--font-size-base);
+        }
+
+        .page-breadcrumb a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .page-breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .page-breadcrumb i {
+            margin: 0 var(--space-sm);
+            font-size: var(--font-size-xs);
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* ===== CONTACT PAGE STYLES ===== */
+        .contact-info {
+            padding: var(--space-5xl) 0 var(--space-2xl);
+            background-color: var(--bg-lighter);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-xl);
+        }
+
+        .info-card {
+            background: var(--bg-light);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            text-align: center;
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+            border-bottom: 3px solid transparent;
+        }
+
+        .info-card:hover {
+            transform: translateY(-4px);
+            border-bottom-color: var(--primary-teal);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .info-icon {
+            width: 64px;
+            height: 64px;
+            background-color: var(--primary-teal-light);
+            border-radius: var(--radius-circle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-lg);
+            font-size: var(--font-size-2xl);
+            color: var(--primary-teal);
+        }
+
+        .info-title {
+            font-weight: var(--font-weight-bold);
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--space-sm);
+        }
+
+        .info-content {
+            color: var(--text-light);
+            font-size: var(--font-size-md);
+            line-height: 1.6;
+        }
+
+        .info-content a {
+            color: var(--primary-teal);
+            text-decoration: none;
+            font-weight: var(--font-weight-medium);
+        }
+
+        .info-content a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-form-section {
+            padding: var(--space-2xl) 0 var(--space-5xl);
+            background-color: var(--bg-lighter);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-2xl);
+        }
+
+        .form-container {
+            background: var(--bg-light);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+        }
+
+        .form-title {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-xs);
+            color: var(--text-darker);
+        }
+
+        .form-subtitle {
+            color: var(--text-lighter);
+            font-size: var(--font-size-base);
+            margin-bottom: var(--space-xl);
+        }
+
+        .btn-submit {
+            background-color: var(--primary-teal);
+            color: white;
+            border: none;
+            padding: var(--space-md) var(--space-xl);
+            border-radius: var(--radius-full);
+            font-weight: var(--font-weight-semibold);
+            font-size: var(--font-size-base);
+            cursor: pointer;
+            width: 100%;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-teal-dark);
+            transform: translateY(-2px);
+        }
+
+        .map-container {
+            background: var(--bg-light);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            height: 100%;
+            min-height: 500px;
+        }
+
+        .map-placeholder {
+            background: linear-gradient(135deg, var(--bg-gray) 0%, var(--border-medium) 100%);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            padding: var(--space-2xl);
+            text-align: center;
+        }
+
+        .map-placeholder i {
+            font-size: 64px;
+            color: var(--primary-teal);
+            margin-bottom: var(--space-lg);
+            opacity: 0.5;
+        }
+
+        .map-placeholder p {
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--space-xs);
+            font-weight: var(--font-weight-medium);
+        }
+
+        .map-placeholder small {
+            color: var(--text-lighter);
+        }
+
+        .offices {
+            padding: var(--space-5xl) 0;
+            background-color: var(--bg-light);
+        }
+
+        .offices-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-xl);
+            margin-top: var(--space-2xl);
+        }
+
+        .office-card {
+            background: var(--bg-lighter);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+            box-shadow: var(--shadow-md);
+        }
+
+        .office-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .office-city {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--primary-teal);
+            margin-bottom: var(--space-sm);
+        }
+
+        .office-address {
+            color: var(--text-light);
+            font-size: var(--font-size-md);
+            line-height: 1.7;
+            margin-bottom: var(--space-lg);
+        }
+
+        .office-hours {
+            font-size: var(--font-size-sm);
+            color: var(--text-lighter);
+            margin-bottom: var(--space-md);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .office-hours i {
+            color: var(--secondary-gold);
+            width: 20px;
+        }
+
+        .office-phone {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--text-light);
+            font-size: var(--font-size-sm);
+            margin-bottom: var(--space-xs);
+        }
+
+        .office-phone i {
+            color: var(--primary-teal);
+            width: 20px;
+        }
+
+        .office-phone a {
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        .office-phone a:hover {
+            color: var(--primary-teal);
+        }
+
+        .faq-section {
+            padding: var(--space-5xl) 0;
+            background-color: var(--bg-lighter);
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-xl);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--bg-light);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            box-shadow: var(--shadow-md);
+            transition: transform var(--transition-fast);
+        }
+
+        .faq-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .faq-question {
+            font-weight: var(--font-weight-bold);
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--space-sm);
+            color: var(--text-darker);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .faq-question i {
+            color: var(--primary-teal);
+            font-size: var(--font-size-base);
+        }
+
+        .faq-answer {
+            color: var(--text-lighter);
+            font-size: var(--font-size-md);
+            line-height: 1.6;
+            padding-left: 28px;
+        }
+
+        .faq-answer a {
+            color: var(--primary-teal);
+            text-decoration: none;
+            font-weight: var(--font-weight-medium);
+        }
+
+        .faq-answer a:hover {
+            text-decoration: underline;
+        }
+
+        .social-connect {
+            padding: var(--space-2xl) 0 var(--space-5xl);
+            background-color: var(--bg-lighter);
+            text-align: center;
+        }
+
+        .social-title {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--space-lg);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: var(--space-lg);
+            justify-content: center;
+        }
+
+        .social-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-circle);
+            background-color: var(--bg-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--font-size-2xl);
+            color: var(--primary-teal);
+            transition: all var(--transition-fast);
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background-color: var(--primary-teal);
+            color: white;
+            transform: translateY(-4px);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-circle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: var(--shadow-lg);
+            transition: transform var(--transition-fast);
+            z-index: 99;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* ===== FORM ELEMENTS ===== */
+        .form-group {
+            margin-bottom: var(--space-lg);
+        }
+
+        .form-label {
+            display: block;
+            font-weight: var(--font-weight-medium);
+            margin-bottom: var(--space-sm);
+            color: var(--text-medium);
+            font-size: var(--font-size-sm);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            font-family: var(--font-family);
+            font-size: var(--font-size-md);
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+            background-color: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-teal);
+            box-shadow: 0 0 0 3px rgba(10,92,92,0.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-md);
+        }
+
+        .form-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: var(--space-lg);
+        }
+
+        .form-checkbox input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-teal);
+        }
+
+        .form-checkbox label {
+            color: var(--text-light);
+            font-size: var(--font-size-sm);
+        }
+
+        .form-checkbox a {
+            color: var(--primary-teal);
+            text-decoration: none;
+            font-weight: var(--font-weight-medium);
+        }
+
+        .form-checkbox a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            padding: var(--space-5xl) 0;
+            background: var(--gradient-primary);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            color: white;
+            font-size: var(--font-size-4xl);
+            margin-bottom: var(--space-md);
+        }
+
+        .cta-section p {
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--space-xl);
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: var(--space-md);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-cta-primary {
+            display: inline-block;
+            text-decoration: none;
+            background-color: white;
+            color: var(--primary-teal);
+            font-weight: var(--font-weight-semibold);
+            padding: var(--space-md) var(--space-2xl);
+            border-radius: var(--radius-full);
+            transition: all var(--transition-fast);
+            border: none;
+            cursor: pointer;
+            font-size: var(--font-size-base);
+        }
+
+        .btn-cta-primary:hover {
+            background-color: var(--secondary-gold);
+            color: var(--text-darker);
+            transform: translateY(-2px);
+        }
+
+        .btn-cta-outline {
+            display: inline-block;
+            text-decoration: none;
+            background-color: transparent;
+            color: white;
+            font-weight: var(--font-weight-semibold);
+            padding: var(--space-md) var(--space-2xl);
+            border-radius: var(--radius-full);
+            transition: all var(--transition-fast);
+            border: 2px solid white;
+            cursor: pointer;
+            font-size: var(--font-size-base);
+        }
+
+        .btn-cta-outline:hover {
+            background-color: white;
+            color: var(--primary-teal);
+            transform: translateY(-2px);
+        }
+
+        .cta-contact {
+            margin-top: var(--space-xl);
+            color: rgba(255,255,255,0.8);
+        }
+
+        .cta-contact a {
+            color: white;
+            text-decoration: none;
+            font-weight: var(--font-weight-semibold);
+        }
+
+        .cta-contact a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background-color: var(--bg-dark);
+            color: white;
+            padding: var(--space-5xl) 0 var(--space-xl);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            gap: var(--space-2xl);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .footer-logo {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-extrabold);
+            color: white;
+            margin-bottom: var(--space-md);
+        }
+
+        .footer-logo span {
+            color: var(--secondary-gold);
+        }
+
+        .footer-group {
+            font-size: var(--font-size-xs);
+            color: var(--secondary-gold);
+            margin-bottom: var(--space-md);
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .footer-group i {
+            font-size: var(--font-size-sm);
+        }
+
+        .footer-about {
+            color: #cbd5e1;
+            font-size: var(--font-size-sm);
+            line-height: 1.6;
+            margin-bottom: var(--space-xl);
+        }
+
+        .footer-title {
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--space-xl);
+            color: white;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: var(--space-md);
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: var(--font-size-sm);
+            transition: color var(--transition-fast);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-gold);
+        }
+
+        .footer-contact {
+            color: #cbd5e1;
+            font-size: var(--font-size-sm);
+            line-height: 1.8;
+            margin-bottom: var(--space-xl);
+        }
+
+        .footer-contact i {
+            width: 20px;
+            color: var(--secondary-gold);
+            margin-right: var(--space-sm);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #334155;
+            padding-top: var(--space-xl);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: var(--font-size-sm);
+        }
+
+        .footer-bottom a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin: 0 var(--space-sm);
+        }
+
+        .footer-bottom a:hover {
+            color: var(--secondary-gold);
+        }
+
+        /* ===== RESPONSIVE BREAKPOINTS ===== */
+        @media (max-width: 1024px) {
+            .info-grid,
+            .offices-grid,
+            .faq-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu, .auth-buttons {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .page-title {
+                font-size: var(--font-size-4xl);
+            }
+            
+            .info-grid,
+            .offices-grid,
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: var(--font-size-3xl);
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-cta-primary,
+            .btn-cta-outline {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            :root {
+                --container-padding: 0 16px;
+            }
+            
+            .page-title {
+                font-size: var(--font-size-3xl);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- CIL Group Banner (Added from index.html) -->
+    <div class="cil-banner">
+        <div class="container">
+            <div class="cil-banner-content">
+                <div class="cil-banner-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="cil-banner-text">
+                    <strong>CIL WORKFORCE</strong> is a subsidiary of <strong>Collaborative Investment Ltd (CIL)</strong> — Nigeria's premier integrated asset management company.
+                </div>
+                <a href="about.html#cil-group" class="cil-banner-link">
+                    Learn More <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header (Updated with CIL Group Badge) -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-area">
+                <a href="index.html" style="text-decoration: none;">
+                    <div class="logo">CIL WORKFORCE <span>Verified</span></div>
+                </a>
+                <div class="cil-group-badge">
+                    <i class="fas fa-building"></i>
+                    <span>a <strong>CIL</strong> company</span>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="jobs.html" class="nav-link">Jobs</a>
+                <a href="find-work.html" class="nav-link">Find Work</a>
+                <a href="hire-workers.html" class="nav-link">Hire Workers</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link active">Contact</a>
+            </nav>
+            
+            <div class="auth-buttons">
+                <a href="login.html" class="login-btn">Login</a>
+                <a href="register.html" class="register-btn">Register</a>
+            </div>
+            
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">CONTACT US</h1>
+            <div class="page-breadcrumb">
+                <a href="index.html">Home</a> <i class="fas fa-chevron-right"></i> Contact
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Info Cards -->
+    <section class="contact-info">
+        <div class="container">
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3 class="info-title">Visit Us</h3>
+                    <div class="info-content">
+                        212 Ijegun Road, Ikotun<br>
+                        Lagos, Nigeria
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3 class="info-title">Call Us</h3>
+                    <div class="info-content">
+                        <a href="tel:+2347078269765">+234 707 826 9765</a><br>
+                        <a href="tel:+2349071379319">+234 907 137 9319</a>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3 class="info-title">Email Us</h3>
+                    <div class="info-content">
+                        <a href="mailto:collaborativeinvestmentltd@gmail.com">collaborativeinvestmentltd<br>@gmail.com</a>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="info-title">Working Hours</h3>
+                    <div class="info-content">
+                        Mon-Fri: 8:00 AM - 6:00 PM<br>
+                        Saturday: 9:00 AM - 3:00 PM
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Form & Map Section -->
+    <section class="contact-form-section">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Form -->
+                <div class="form-container">
+                    <h2 class="form-title">Send Us a Message</h2>
+                    <p class="form-subtitle">We'll get back to you within 24 hours</p>
+                    
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="firstName">First Name *</label>
+                                <input type="text" class="form-control" id="firstName" placeholder="Your first name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="lastName">Last Name *</label>
+                                <input type="text" class="form-control" id="lastName" placeholder="Your last name" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email Address *</label>
+                            <input type="email" class="form-control" id="email" placeholder="you@example.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="phone">Phone Number</label>
+                            <input type="tel" class="form-control" id="phone" placeholder="+234 801 234 5678">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="category">I am a... *</label>
+                            <select class="form-control" id="category" required>
+                                <option value="" disabled selected>Select one</option>
+                                <option value="job-seeker">Job Seeker</option>
+                                <option value="employer">Employer</option>
+                                <option value="worker">Verified Worker</option>
+                                <option value="partner">Partner/Vendor</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="subject">Subject</label>
+                            <input type="text" class="form-control" id="subject" placeholder="What is this about?">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="message">Message *</label>
+                            <textarea class="form-control" id="message" placeholder="Tell us how we can help..." required></textarea>
+                        </div>
+                        
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="privacy" required>
+                            <label for="privacy">I agree to the <a href="#">Privacy Policy</a> and consent to CIL Workforce contacting me about my inquiry.</label>
+                        </div>
+                        
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                    
+                    <div style="margin-top: 24px; text-align: center; font-size: 14px; color: var(--text-muted);">
+                        <i class="fas fa-lock" style="margin-right: 6px;"></i> Your information is secure and will not be shared
+                    </div>
+                </div>
+                
+                <!-- Map / Location -->
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <p>Interactive Map Loading</p>
+                        <small>Google Maps integration will show CIL Lagos office location</small>
+                        <div style="margin-top: 30px; text-align: left; background: white; padding: 20px; border-radius: 12px; width: 100%; max-width: 300px;">
+                            <div style="display: flex; gap: 12px; margin-bottom: 16px;">
+                                <i class="fas fa-location-dot" style="color: var(--primary-teal); font-size: 20px;"></i>
+                                <div>
+                                    <strong>Head Office</strong><br>
+                                    212 Ijegun Road, Ikotun, Lagos
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 12px;">
+                                <i class="fas fa-directions" style="color: var(--secondary-gold); font-size: 20px;"></i>
+                                <div>
+                                    <strong>Directions</strong><br>
+                                    Opposite Ikotun Market, near First Bank
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Office Locations -->
+    <section class="offices">
+        <div class="container">
+            <h2 class="section-title">Our Offices</h2>
+            <p class="section-subtitle">Visit us at any of our locations across Nigeria</p>
+            
+            <div class="offices-grid">
+                <div class="office-card">
+                    <div class="office-city">Lagos (Head Office)</div>
+                    <div class="office-address">
+                        212 Ijegun Road, Ikotun,<br>
+                        Lagos State, Nigeria
+                    </div>
+                    <div class="office-hours">
+                        <i class="fas fa-clock"></i> Mon-Fri: 8am-6pm | Sat: 9am-3pm
+                    </div>
+                    <div class="office-phone">
+                        <i class="fas fa-phone"></i> <a href="tel:+2347078269765">+234 707 826 9765</a>
+                    </div>
+                    <div class="office-phone">
+                        <i class="fas fa-envelope"></i> <a href="mailto:lagos@cilworkforce.com">lagos@cilworkforce.com</a>
+                    </div>
+                </div>
+                
+                <div class="office-card">
+                    <div class="office-city">Abuja</div>
+                    <div class="office-address">
+                        Suite 204, Plaza Mall, Wuse II,<br>
+                        Abuja, FCT
+                    </div>
+                    <div class="office-hours">
+                        <i class="fas fa-clock"></i> Mon-Fri: 9am-5pm | Sat: 10am-2pm
+                    </div>
+                    <div class="office-phone">
+                        <i class="fas fa-phone"></i> <a href="tel:+2349071234567">+234 907 123 4567</a>
+                    </div>
+                    <div class="office-phone">
+                        <i class="fas fa-envelope"></i> <a href="mailto:abuja@cilworkforce.com">abuja@cilworkforce.com</a>
+                    </div>
+                </div>
+                
+                <div class="office-card">
+                    <div class="office-city">Port Harcourt</div>
+                    <div class="office-address">
+                        15 Woji Road, GRA Phase 2,<br>
+                        Port Harcourt, Rivers State
+                    </div>
+                    <div class="office-hours">
+                        <i class="fas fa-clock"></i> Mon-Fri: 9am-5pm | Sat: 10am-2pm
+                    </div>
+                    <div class="office-phone">
+                        <i class="fas fa-phone"></i> <a href="tel:+2349087654321">+234 908 765 4321</a>
+                    </div>
+                    <div class="office-phone">
+                        <i class="fas fa-envelope"></i> <a href="mailto:ph@cilworkforce.com">ph@cilworkforce.com</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-subtitle">Quick answers to common questions</p>
+            
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i> How quickly do you respond?
+                    </div>
+                    <div class="faq-answer">
+                        We respond to all inquiries within 24 hours during business days. For urgent matters, please use our WhatsApp channel.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i> Do you have a WhatsApp number?
+                    </div>
+                    <div class="faq-answer">
+                        Yes! You can reach us on WhatsApp at <a href="https://wa.me/2347078269765">+234 707 826 9765</a>. We typically respond within 2 hours.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i> Can I visit your office without an appointment?
+                    </div>
+                    <div class="faq-answer">
+                        Walk-ins are welcome during working hours. However, scheduling an appointment ensures the right person is available for your specific needs.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i> Do you have support for employers outside Nigeria?
+                    </div>
+                    <div class="faq-answer">
+                        Yes! We support diaspora employers through email and WhatsApp. We can also schedule video calls at your convenience.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i> How do I report an issue with a worker?
+                    </div>
+                    <div class="faq-answer">
+                        Employers can use the "Report Issue" feature in their dashboard. Alternatively, email us directly with your contract details.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i> I forgot my password. Who do I contact?
+                    </div>
+                    <div class="faq-answer">
+                        Use the "Forgot Password" link on the login page. If you need further assistance, our support team is ready to help.
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#" style="color: var(--primary-teal); font-weight: 600; text-decoration: none;">View All FAQs <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section (Added to match index.html) -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to get started?</h2>
+            <p>Join thousands of employers and workers using CIL Workforce</p>
+            <div class="cta-buttons">
+                <a href="register.html?type=worker" class="btn-cta-primary">I Want to Find Work</a>
+                <a href="hire-workers.html" class="btn-cta-outline">I Want to Hire Workers</a>
+            </div>
+            <div class="cta-contact">
+                Questions? <a href="contact.html">Contact Us</a> or <a href="https://wa.me/2347078269765">WhatsApp +234 707 826 9765</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Social Connect -->
+    <section class="social-connect">
+        <div class="container">
+            <h3 class="social-title">Connect With Us</h3>
+            <div class="social-icons">
+                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/2347078269765" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <!-- Footer (Updated with CIL Group info) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">CIL WORKFORCE <span>Verified</span></div>
+                    <div class="footer-group">
+                        <i class="fas fa-building"></i> A subsidiary of Collaborative Investment Ltd
+                    </div>
+                    <p class="footer-about">Nigeria's trusted platform connecting verified workers with reliable employers across all sectors.</p>
+                </div>
+                
+                <div>
+                    <h4 class="footer-title">FIND WORK</h4>
+                    <ul class="footer-links">
+                        <li><a href="jobs.html">Browse All Jobs</a></li>
+                        <li><a href="find-work.html">Jobs by Category</a></li>
+                        <li><a href="find-work.html">Jobs by Location</a></li>
+                        <li><a href="register.html">Create Profile</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="footer-title">HIRE WORKERS</h4>
+                    <ul class="footer-links">
+                        <li><a href="hire-workers.html">Post a Job</a></li>
+                        <li><a href="worker-directory.html">Search Workers</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="hire-workers.html#guarantee">Hire Guarantee</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="footer-title">ABOUT</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="about.html#cil-group">CIL Group</a></li>
+                        <li><a href="about.html">How It Works</a></li>
+                        <li><a href="about.html">Testimonials</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="footer-title">CONTACT US</h4>
+                    <div class="footer-contact">
+                        <div> +234 707 826 9765</div>
+                        <div> collaborativeinvestmentltd@gmail.com</div>
+                        <div> 212 Ijegun Road, Ikotun, Lagos</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2026 CIL Workforce. All rights reserved. <a href="#">Privacy Policy</a> • <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Script (Copied from index.html) -->
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            const navMenu = document.querySelector('.nav-menu');
+            const authButtons = document.querySelector('.auth-buttons');
+            
+            if (navMenu.style.display === 'flex') {
+                navMenu.style.display = '';
+                authButtons.style.display = '';
+                navMenu.style.flexDirection = '';
+                navMenu.style.position = '';
+                navMenu.style.top = '';
+                navMenu.style.left = '';
+                navMenu.style.width = '';
+                navMenu.style.background = '';
+                navMenu.style.padding = '';
+                navMenu.style.boxShadow = '';
+                authButtons.style.flexDirection = '';
+                authButtons.style.position = '';
+                authButtons.style.top = '';
+                authButtons.style.left = '';
+                authButtons.style.width = '';
+                authButtons.style.padding = '';
+                authButtons.style.background = '';
+                authButtons.style.boxShadow = '';
+            } else {
+                navMenu.style.display = 'flex';
+                navMenu.style.flexDirection = 'column';
+                navMenu.style.position = 'absolute';
+                navMenu.style.top = '80px';
+                navMenu.style.left = '0';
+                navMenu.style.width = '100%';
+                navMenu.style.background = 'white';
+                navMenu.style.padding = '20px';
+                navMenu.style.boxShadow = 'var(--shadow-md)';
+                navMenu.style.zIndex = '99';
+                
+                authButtons.style.display = 'flex';
+                authButtons.style.flexDirection = 'column';
+                authButtons.style.position = 'absolute';
+                authButtons.style.top = '350px';
+                authButtons.style.left = '0';
+                authButtons.style.width = '100%';
+                authButtons.style.padding = '20px';
+                authButtons.style.background = 'white';
+                authButtons.style.boxShadow = 'var(--shadow-md)';
+                authButtons.style.gap = '15px';
+                authButtons.style.zIndex = '99';
+            }
+        });
+    </script>
+    
+    <!-- Simple Form Submission Alert (for demo purposes) -->
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for contacting CIL Workforce! We will respond within 24 hours.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

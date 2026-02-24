@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - CIL Worker</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== RESET & BASE (Complete from dashboard) ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Primary Colors */
+            --primary-teal: #0a5c5c;
+            --primary-teal-dark: #0e4f4f;
+            --primary-teal-light: rgba(10,92,92,0.1);
+            --secondary-gold: #ffb347;
+            --secondary-gold-dark: #f0a23c;
+            --secondary-gold-light: rgba(255,179,71,0.1);
+            
+            /* Neutral Colors */
+            --text-dark: #1e293b;
+            --text-darker: #0f172a;
+            --text-medium: #334155;
+            --text-light: #475569;
+            --text-lighter: #64748b;
+            --text-muted: #94a3b8;
+            
+            /* Background Colors */
+            --bg-light: #f8fafc;
+            --bg-lighter: #ffffff;
+            --bg-offwhite: #f1f5f9;
+            --bg-gray: #e2e8f0;
+            --bg-dark: #1e293b;
+            
+            /* Border Colors */
+            --border-light: #e2e8f0;
+            --border-medium: #cbd5e1;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.05);
+            --shadow-hover: 0 12px 20px -8px rgba(10,92,92,0.15);
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, #0a5c5c 0%, #0e4f4f 100%);
+            
+            /* Border Radius */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --radius-xxl: 40px;
+            --radius-full: 50px;
+            --radius-circle: 50%;
+            
+            /* Spacing */
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 40px;
+            --space-3xl: 48px;
+            --space-4xl: 60px;
+            
+            /* Font */
+            --font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--text-dark);
+            line-height: 1.5;
+            background-color: var(--bg-light);
+        }
+
+        /* ===== HEADER (Matches dashboard exactly) ===== */
+        .header {
+            background-color: var(--bg-lighter);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-md) var(--space-lg);
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-teal);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--secondary-gold);
+            font-weight: 500;
+            font-size: 14px;
+            margin-left: var(--space-sm);
+            background-color: #fff1e0;
+            padding: 4px var(--space-sm);
+            border-radius: 20px;
+        }
+
+        .logo a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: var(--space-xl);
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-teal);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-circle);
+            background-color: var(--primary-teal-light);
+            color: var(--primary-teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .user-name {
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .worker-badge {
+            background-color: var(--secondary-gold);
+            color: var(--text-darker);
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            color: var(--primary-teal);
+            cursor: pointer;
+        }
+
+        /* ===== DASHBOARD LAYOUT (Matches dashboard exactly) ===== */
+        .dashboard {
+            display: flex;
+            min-height: calc(100vh - 80px);
+        }
+
+        .sidebar {
+            width: 280px;
+            background-color: var(--bg-dark);
+            color: white;
+            position: fixed;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+            transition: all 0.2s;
+        }
+
+        .sidebar-header {
+            padding: var(--space-xl);
+            border-bottom: 1px solid #334155;
+        }
+
+        .sidebar-header h3 {
+            color: white;
+            font-size: 18px;
+            margin-bottom: var(--space-xs);
+        }
+
+        .sidebar-header p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .sidebar-menu {
+            padding: var(--space-md) 0;
+        }
+
+        .sidebar-item {
+            padding: var(--space-md) var(--space-xl);
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-item:hover {
+            background-color: #334155;
+            color: white;
+        }
+
+        .sidebar-item.active {
+            background-color: #334155;
+            color: white;
+            border-left-color: var(--secondary-gold);
+        }
+
+        .sidebar-item i {
+            width: 20px;
+            font-size: 18px;
+        }
+
+        .sidebar-item span {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .sidebar-divider {
+            height: 1px;
+            background-color: #334155;
+            margin: var(--space-md) var(--space-xl);
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: var(--space-xl);
+            background-color: var(--bg-light);
+        }
+
+        /* ===== TOP BAR (Matches dashboard exactly) ===== */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-xl);
+            background-color: white;
+            padding: var(--space-md) var(--space-xl);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-darker);
+        }
+
+        .page-title i {
+            color: var(--primary-teal);
+            margin-right: var(--space-sm);
+        }
+
+        .top-bar-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-lg);
+        }
+
+        .notification-icon {
+            position: relative;
+            color: var(--text-light);
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #ef4444;
+            color: white;
+            font-size: 10px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .date-display {
+            color: var(--text-lighter);
+            font-size: 14px;
+        }
+
+        /* ===== BUTTONS (From dashboard) ===== */
+        .btn-primary {
+            background-color: var(--primary-teal);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-teal-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary-teal);
+            color: var(--primary-teal);
+            padding: 12px 30px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-teal);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .btn-danger:hover {
+            background: #b91c1c;
+            transform: translateY(-2px);
+        }
+
+        /* ===== SETTINGS STYLES (Enhanced) ===== */
+        .settings-container {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .settings-tabs {
+            display: flex;
+            gap: var(--space-xs);
+            background: var(--bg-light);
+            padding: var(--space-xs);
+            border-radius: var(--radius-full);
+            margin-bottom: var(--space-2xl);
+            max-width: 500px;
+        }
+
+        .settings-tab {
+            flex: 1;
+            padding: var(--space-sm) var(--space-lg);
+            border: none;
+            background: transparent;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-light);
+        }
+
+        .settings-tab:hover {
+            color: var(--primary-teal);
+        }
+
+        .settings-tab.active {
+            background: white;
+            box-shadow: var(--shadow-sm);
+            color: var(--primary-teal);
+        }
+
+        .settings-section {
+            display: none;
+        }
+
+        .settings-section.active {
+            display: block;
+        }
+
+        .settings-section h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: var(--space-lg);
+            color: var(--text-darker);
+            padding-left: var(--space-md);
+            border-left: 4px solid var(--primary-teal);
+        }
+
+        .settings-form {
+            max-width: 600px;
+        }
+
+        .form-group {
+            margin-bottom: var(--space-lg);
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: var(--space-xs);
+            color: var(--text-medium);
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            font-family: var(--font-family);
+            font-size: 14px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-teal);
+            box-shadow: 0 0 0 3px var(--primary-teal-light);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            font-family: var(--font-family);
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .form-select:focus {
+            outline: none;
+            border-color: var(--primary-teal);
+        }
+
+        .form-checkbox {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-md);
+        }
+
+        .form-checkbox input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-teal);
+            cursor: pointer;
+        }
+
+        .form-checkbox label {
+            color: var(--text-light);
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: var(--space-md);
+            margin-top: var(--space-xl);
+        }
+
+        .info-box {
+            background: var(--bg-light);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-lg);
+            border-left: 4px solid var(--primary-teal);
+        }
+
+        .info-box-title {
+            font-weight: 600;
+            color: var(--text-darker);
+            margin-bottom: var(--space-xs);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .info-box-title i {
+            color: var(--primary-teal);
+        }
+
+        .info-box-content {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .notification-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-md) 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+
+        .notification-info h4 {
+            font-weight: 600;
+            color: var(--text-darker);
+            margin-bottom: 4px;
+        }
+
+        .notification-info p {
+            color: var(--text-lighter);
+            font-size: 13px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--border-medium);
+            transition: .3s;
+            border-radius: 34px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 2px;
+            bottom: 2px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: var(--primary-teal);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+
+        .danger-zone {
+            margin-top: var(--space-2xl);
+            padding: var(--space-xl);
+            border: 1px solid #fee2e2;
+            border-radius: var(--radius-lg);
+            background: #fef2f2;
+        }
+
+        .danger-zone h4 {
+            color: #991b1b;
+            margin-bottom: var(--space-xs);
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .danger-zone p {
+            color: #64748b;
+            margin-bottom: var(--space-lg);
+            font-size: 14px;
+        }
+
+        /* ===== WORKER SPECIFIC STYLES ===== */
+        .bank-info {
+            background: var(--bg-light);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            margin-top: var(--space-lg);
+        }
+
+        .bank-info-item {
+            display: flex;
+ justify-content: space-between;
+            padding: var(--space-sm) 0;
+            border-bottom: 1px dashed var(--border-light);
+        }
+
+        .bank-info-item:last-child {
+            border-bottom: none;
+        }
+
+        .bank-info-label {
+            color: var(--text-lighter);
+            font-weight: 500;
+        }
+
+        .bank-info-value {
+            font-weight: 600;
+            color: var(--text-darker);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-menu, .user-name, .worker-badge {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .sidebar {
+                transform: translateX(-100%);
+                z-index: 1000;
+            }
+            
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .top-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--space-md);
+            }
+            
+            .settings-tabs {
+                max-width: 100%;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .btn-primary, .btn-outline, .btn-danger {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Matches dashboard exactly) -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="dashboard.html">CIL WORKFORCE <span>WORKER</span></a>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="/public/index.html" class="nav-link">Home</a>
+                <a href="/public/jobs.html" class="nav-link">Jobs</a>
+                <a href="/public/about.html" class="nav-link">About</a>
+                <a href="/public/contact.html" class="nav-link">Contact</a>
+            </nav>
+            
+            <div class="user-menu">
+                <span class="worker-badge">Level 3</span>
+                <span class="user-name">Aisha Mohammed</span>
+                <div class="user-avatar">AM</div>
+            </div>
+            
+            <div class="mobile-menu-btn" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Dashboard -->
+    <div class="dashboard">
+        <!-- Sidebar (Matches dashboard exactly) -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>Aisha Mohammed</h3>
+                <p>Housekeeper • Level 3</p>
+            </div>
+            
+            <div class="sidebar-menu">
+                <a href="dashboard.html" class="sidebar-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="shifts.html" class="sidebar-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>My Shifts</span>
+                    <span style="background: #ffb347; color: #1e293b; padding: 2px 8px; border-radius: 20px; font-size: 11px; margin-left: auto;">3</span>
+                </a>
+                <a href="earnings.html" class="sidebar-item">
+                    <i class="fas fa-wallet"></i>
+                    <span>Earnings</span>
+                </a>
+                <a href="timesheet.html" class="sidebar-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Timesheet</span>
+                </a>
+                <a href="documents.html" class="sidebar-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Documents</span>
+                </a>
+                <a href="training.html" class="sidebar-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Training</span>
+                </a>
+                
+                <div class="sidebar-divider"></div>
+                
+                <a href="profile.html" class="sidebar-item">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="settings.html" class="sidebar-item active">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="/public/index.html" class="sidebar-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar (Matches dashboard exactly) -->
+            <div class="top-bar">
+                <h1 class="page-title">
+                    <i class="fas fa-cog"></i> Settings
+                </h1>
+                
+                <div class="top-bar-actions">
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">2</span>
+                    </div>
+                    <div class="date-display">
+                        <i class="far fa-calendar"></i> Feb 16, 2026
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Settings Container -->
+            <div class="settings-container">
+                <!-- Settings Tabs -->
+                <div class="settings-tabs">
+                    <button class="settings-tab active" onclick="showTab('account')">Account</button>
+                    <button class="settings-tab" onclick="showTab('notifications')">Notifications</button>
+                    <button class="settings-tab" onclick="showTab('payment')">Payment</button>
+                    <button class="settings-tab" onclick="showTab('privacy')">Privacy</button>
+                </div>
+                
+                <!-- Account Settings -->
+                <div id="account" class="settings-section active">
+                    <h3><i class="fas fa-user-circle"></i> Account Settings</h3>
+                    
+                    <div class="info-box">
+                        <div class="info-box-title">
+                            <i class="fas fa-info-circle"></i> Personal Information
+                        </div>
+                        <div class="info-box-content">
+                            Update your personal details and contact information.
+                        </div>
+                    </div>
+                    
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" value="Aisha Mohammed">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" value="aisha.m@example.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" value="+234 801 234 5678">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Date of Birth</label>
+                            <input type="date" class="form-control" value="1990-01-15">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Address</label>
+                            <input type="text" class="form-control" value="15 Adeola Street, Ikeja, Lagos">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Language Preference</label>
+                            <select class="form-select">
+                                <option>English</option>
+                                <option>French</option>
+                                <option>Pidgin</option>
+                                <option>Hausa</option>
+                                <option>Yoruba</option>
+                                <option>Igbo</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button class="btn-primary" onclick="alert('Settings saved successfully!')">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                            <button class="btn-outline" onclick="alert('Changes cancelled')">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Notification Settings -->
+                <div id="notifications" class="settings-section">
+                    <h3><i class="fas fa-bell"></i> Notification Preferences</h3>
+                    
+                    <div class="info-box">
+                        <div class="info-box-title">
+                            <i class="fas fa-mobile-alt"></i> Push Notifications
+                        </div>
+                        <div class="info-box-content">
+                            Choose which updates you want to receive.
+                        </div>
+                    </div>
+                    
+                    <div class="settings-form">
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <h4>New Shift Alerts</h4>
+                                <p>Get notified when new shifts are available</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <h4>Shift Reminders</h4>
+                                <p>Reminders before your shift starts</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <h4>Payment Received</h4>
+                                <p>When earnings are deposited</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <h4>Training Updates</h4>
+                                <p>New courses and training materials</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <h4>Marketing Updates</h4>
+                                <p>Tips, news, and promotional offers</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="form-actions" style="margin-top: var(--space-xl);">
+                            <button class="btn-primary" onclick="alert('Notification preferences saved!')">
+                                <i class="fas fa-save"></i> Save Preferences
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Payment Settings -->
+                <div id="payment" class="settings-section">
+                    <h3><i class="fas fa-credit-card"></i> Payment Settings</h3>
+                    
+                    <div class="info-box">
+                        <div class="info-box-title">
+                            <i class="fas fa-university"></i> Bank Account Details
+                        </div>
+                        <div class="info-box-content">
+                            Your earnings will be deposited to this account.
+                        </div>
+                    </div>
+                    
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label class="form-label">Bank Name</label>
+                            <select class="form-select">
+                                <option>First Bank of Nigeria</option>
+                                <option>GTBank</option>
+                                <option>UBA</option>
+                                <option>Access Bank</option>
+                                <option>Zenith Bank</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Account Number</label>
+                            <input type="text" class="form-control" value="0123456789">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Account Name</label>
+                            <input type="text" class="form-control" value="Aisha Mohammed">
+                        </div>
+                        
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="defaultAccount" checked>
+                            <label for="defaultAccount">Set as default payment method</label>
+                        </div>
+                        
+                        <div class="bank-info">
+                            <div class="bank-info-item">
+                                <span class="bank-info-label">Bank Verification</span>
+                                <span class="bank-info-value"><i class="fas fa-check-circle" style="color: #10b981;"></i> Verified</span>
+                            </div>
+                            <div class="bank-info-item">
+                                <span class="bank-info-label">Last Updated</span>
+                                <span class="bank-info-value">Jan 15, 2026</span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button class="btn-primary" onclick="alert('Payment details updated!')">
+                                <i class="fas fa-save"></i> Update Bank Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Privacy Settings -->
+                <div id="privacy" class="settings-section">
+                    <h3><i class="fas fa-shield-alt"></i> Privacy Settings</h3>
+                    
+                    <div class="info-box">
+                        <div class="info-box-title">
+                            <i class="fas fa-lock"></i> Account Security
+                        </div>
+                        <div class="info-box-content">
+                            Manage your password and privacy preferences.
+                        </div>
+                    </div>
+                    
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label class="form-label">Current Password</label>
+                            <input type="password" class="form-control" placeholder="Enter current password">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">New Password</label>
+                            <input type="password" class="form-control" placeholder="Enter new password">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Confirm New Password</label>
+                            <input type="password" class="form-control" placeholder="Confirm new password">
+                        </div>
+                        
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="twoFactor">
+                            <label for="twoFactor">Enable Two-Factor Authentication (2FA)</label>
+                        </div>
+                        
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="loginAlerts" checked>
+                            <label for="loginAlerts">Login Alerts (email when new device logs in)</label>
+                        </div>
+                        
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="profileVisibility" checked>
+                            <label for="profileVisibility">Make my profile visible to employers</label>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button class="btn-primary" onclick="alert('Password updated successfully!')">
+                                <i class="fas fa-key"></i> Update Password
+                            </button>
+                        </div>
+                        
+                        <!-- Recent Activity -->
+                        <div style="margin-top: var(--space-xl);">
+                            <h4 style="margin-bottom: var(--space-md); color: var(--text-darker);">Recent Login Activity</h4>
+                            <div style="background: var(--bg-light); border-radius: var(--radius-lg); padding: var(--space-md);">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-sm);">
+                                    <div><i class="fas fa-mobile-alt"></i> Chrome on Android</div>
+                                    <div style="color: var(--text-lighter);">Lagos, Nigeria</div>
+                                    <div style="color: var(--text-light);">2 hours ago</div>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-sm);">
+                                    <div><i class="fas fa-laptop"></i> Firefox on Windows</div>
+                                    <div style="color: var(--text-lighter);">Lagos, Nigeria</div>
+                                    <div style="color: var(--text-light);">Yesterday</div>
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <div><i class="fas fa-mobile-alt"></i> Safari on iPhone</div>
+                                    <div style="color: var(--text-lighter);">Ikeja, Lagos</div>
+                                    <div style="color: var(--text-light);">3 days ago</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Danger Zone -->
+                <div class="danger-zone">
+                    <h4><i class="fas fa-exclamation-triangle"></i> Danger Zone</h4>
+                    <p>Once you deactivate your account, you will lose access to all your data.</p>
+                    <div style="display: flex; gap: var(--space-md);">
+                        <button class="btn-danger" onclick="if(confirm('Are you absolutely sure? This action cannot be undone.')) alert('Account deactivated')">
+                            <i class="fas fa-power-off"></i> Deactivate Account
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        // Toggle Sidebar on Mobile (Matches dashboard exactly)
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+        
+        // Close sidebar when clicking outside
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-menu-btn');
+            
+            if (window.innerWidth <= 768) {
+                if (!sidebar.contains(event.target) && !toggle.contains(event.target)) {
+                    sidebar.classList.remove('open');
+                }
+            }
+        });
+        
+        // Tab switching function
+        function showTab(tabId) {
+            // Hide all sections
+            document.querySelectorAll('.settings-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.settings-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(tabId).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+        
+        // Toggle switch handlers
+        document.querySelectorAll('.toggle-switch input').forEach(toggle => {
+            toggle.addEventListener('change', function() {
+                const status = this.checked ? 'enabled' : 'disabled';
+                const setting = this.closest('.notification-item')?.querySelector('h4')?.textContent || 'Setting';
+                console.log(`${setting} ${status}`);
+            });
+        });
+    </script>
+</body>
+</html>

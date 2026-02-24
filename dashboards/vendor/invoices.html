@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoices - CIL Vendor</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== RESET & BASE (Complete from dashboard) ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Primary Colors */
+            --primary-teal: #0a5c5c;
+            --primary-teal-dark: #0e4f4f;
+            --primary-teal-light: rgba(10,92,92,0.1);
+            --secondary-gold: #ffb347;
+            --secondary-gold-dark: #f0a23c;
+            --secondary-gold-light: rgba(255,179,71,0.1);
+            
+            /* Neutral Colors */
+            --text-dark: #1e293b;
+            --text-darker: #0f172a;
+            --text-medium: #334155;
+            --text-light: #475569;
+            --text-lighter: #64748b;
+            --text-muted: #94a3b8;
+            
+            /* Background Colors */
+            --bg-light: #f8fafc;
+            --bg-lighter: #ffffff;
+            --bg-offwhite: #f1f5f9;
+            --bg-gray: #e2e8f0;
+            --bg-dark: #1e293b;
+            
+            /* Border Colors */
+            --border-light: #e2e8f0;
+            --border-medium: #cbd5e1;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.05);
+            --shadow-hover: 0 12px 20px -8px rgba(10,92,92,0.15);
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, #0a5c5c 0%, #0e4f4f 100%);
+            
+            /* Border Radius */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --radius-xxl: 40px;
+            --radius-full: 50px;
+            --radius-circle: 50%;
+            
+            /* Spacing */
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 40px;
+            --space-3xl: 48px;
+            --space-4xl: 60px;
+            
+            /* Font */
+            --font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--text-dark);
+            line-height: 1.5;
+            background-color: var(--bg-light);
+        }
+
+        /* ===== HEADER (Matches dashboard exactly) ===== */
+        .header {
+            background-color: var(--bg-lighter);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-md) var(--space-lg);
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-teal);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--secondary-gold);
+            font-weight: 500;
+            font-size: 14px;
+            margin-left: var(--space-sm);
+            background-color: #fff1e0;
+            padding: 4px var(--space-sm);
+            border-radius: 20px;
+        }
+
+        .logo a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: var(--space-xl);
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-teal);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-circle);
+            background-color: var(--primary-teal-light);
+            color: var(--primary-teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .user-name {
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .vendor-badge {
+            background-color: var(--secondary-gold);
+            color: var(--text-darker);
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            color: var(--primary-teal);
+            cursor: pointer;
+        }
+
+        /* ===== DASHBOARD LAYOUT (Matches dashboard exactly) ===== */
+        .dashboard {
+            display: flex;
+            min-height: calc(100vh - 80px);
+        }
+
+        .sidebar {
+            width: 280px;
+            background-color: var(--bg-dark);
+            color: white;
+            position: fixed;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+            transition: all 0.2s;
+        }
+
+        .sidebar-header {
+            padding: var(--space-xl);
+            border-bottom: 1px solid #334155;
+        }
+
+        .sidebar-header h3 {
+            color: white;
+            font-size: 18px;
+            margin-bottom: var(--space-xs);
+        }
+
+        .sidebar-header p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .sidebar-menu {
+            padding: var(--space-md) 0;
+        }
+
+        .sidebar-item {
+            padding: var(--space-md) var(--space-xl);
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-item:hover {
+            background-color: #334155;
+            color: white;
+        }
+
+        .sidebar-item.active {
+            background-color: #334155;
+            color: white;
+            border-left-color: var(--secondary-gold);
+        }
+
+        .sidebar-item i {
+            width: 20px;
+            font-size: 18px;
+        }
+
+        .sidebar-item span {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .sidebar-divider {
+            height: 1px;
+            background-color: #334155;
+            margin: var(--space-md) var(--space-xl);
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: var(--space-xl);
+            background-color: var(--bg-light);
+        }
+
+        /* ===== TOP BAR (Matches dashboard exactly) ===== */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-xl);
+            background-color: white;
+            padding: var(--space-md) var(--space-xl);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-darker);
+        }
+
+        .page-title i {
+            color: var(--primary-teal);
+            margin-right: var(--space-sm);
+        }
+
+        .top-bar-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-lg);
+        }
+
+        .notification-icon {
+            position: relative;
+            color: var(--text-light);
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #ef4444;
+            color: white;
+            font-size: 10px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .date-display {
+            color: var(--text-lighter);
+            font-size: 14px;
+        }
+
+        /* ===== BUTTONS (From dashboard) ===== */
+        .btn-primary {
+            background-color: var(--primary-teal);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-teal-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary-teal);
+            color: var(--primary-teal);
+            padding: 10px 20px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-teal);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* ===== INVOICE SUMMARY CARDS (Like dashboard stat cards) ===== */
+        .invoice-summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-lg);
+            margin-bottom: var(--space-xl);
+        }
+
+        .summary-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .summary-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-circle);
+            background-color: var(--primary-teal-light);
+            color: var(--primary-teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .summary-content {
+            flex: 1;
+        }
+
+        .summary-label {
+            color: var(--text-lighter);
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .summary-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-darker);
+        }
+
+        .summary-value small {
+            font-size: 13px;
+            color: var(--text-lighter);
+            font-weight: 400;
+            margin-left: var(--space-xs);
+        }
+
+        .summary-trend {
+            font-size: 12px;
+            color: var(--text-lighter);
+            margin-top: 4px;
+        }
+
+        .summary-trend.positive {
+            color: #10b981;
+        }
+
+        .summary-trend.negative {
+            color: #ef4444;
+        }
+
+        /* ===== FILTERS BAR (Matches other pages) ===== */
+        .filters-bar {
+            background: white;
+            padding: var(--space-lg);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-xl);
+            display: flex;
+            gap: var(--space-md);
+            flex-wrap: wrap;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-teal);
+        }
+
+        .filter-select {
+            padding: 12px 16px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            background: white;
+            min-width: 150px;
+            cursor: pointer;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary-teal);
+        }
+
+        .date-range {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            background: var(--bg-light);
+            padding: 4px;
+            border-radius: var(--radius-md);
+        }
+
+        .date-range-btn {
+            padding: 8px 16px;
+            border: none;
+            background: transparent;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .date-range-btn:hover {
+            background: var(--bg-gray);
+        }
+
+        .date-range-btn.active {
+            background: var(--primary-teal);
+            color: white;
+        }
+
+        /* ===== TABLE STYLES ===== */
+        .table-container {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: var(--space-xl);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: var(--space-md);
+            color: var(--text-lighter);
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid var(--border-light);
+        }
+
+        td {
+            padding: var(--space-md);
+            border-bottom: 1px solid var(--border-light);
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: var(--bg-light);
+        }
+
+        .invoice-number {
+            font-weight: 600;
+            color: var(--primary-teal);
+        }
+
+        .client-name {
+            font-weight: 500;
+            color: var(--text-darker);
+        }
+
+        .invoice-amount {
+            font-weight: 600;
+            color: var(--text-darker);
+        }
+
+        .invoice-status {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-paid {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-overdue {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-draft {
+            background-color: #e2e8f0;
+            color: #475569;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--text-lighter);
+            cursor: pointer;
+            font-size: 16px;
+            padding: var(--space-sm);
+            border-radius: var(--radius-circle);
+            transition: all 0.2s;
+            margin: 0 2px;
+        }
+
+        .action-btn:hover {
+            background: var(--bg-light);
+            color: var(--primary-teal);
+        }
+
+        .action-btn.send:hover {
+            color: #3b82f6;
+        }
+
+        .action-btn.download:hover {
+            color: #10b981;
+        }
+
+        .action-btn.print:hover {
+            color: #8b5cf6;
+        }
+
+        /* ===== EXPORT BUTTONS ===== */
+        .export-buttons {
+            display: flex;
+            gap: var(--space-sm);
+            margin-left: auto;
+        }
+
+        .export-btn {
+            background: var(--bg-light);
+            border: 1px solid var(--border-light);
+            color: var(--text-light);
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .export-btn:hover {
+            background: var(--primary-teal-light);
+            color: var(--primary-teal);
+            border-color: var(--primary-teal);
+        }
+
+        /* ===== PAGINATION ===== */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-sm);
+            margin-top: var(--space-xl);
+        }
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            background: white;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .page-btn:hover {
+            border-color: var(--primary-teal);
+            color: var(--primary-teal);
+        }
+
+        .page-btn.active {
+            background: var(--primary-teal);
+            color: white;
+            border-color: var(--primary-teal);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .invoice-summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu, .user-name, .vendor-badge {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .sidebar {
+                transform: translateX(-100%);
+                z-index: 1000;
+            }
+            
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .top-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--space-md);
+            }
+            
+            .invoice-summary {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters-bar {
+                flex-direction: column;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .filter-select {
+                width: 100%;
+            }
+            
+            .date-range {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .export-buttons {
+                width: 100%;
+                justify-content: flex-end;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Matches dashboard exactly) -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="dashboard.html">CIL WORKFORCE <span>VENDOR</span></a>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="/public/index.html" class="nav-link">Home</a>
+                <a href="/public/jobs.html" class="nav-link">Jobs</a>
+                <a href="/public/about.html" class="nav-link">About</a>
+                <a href="/public/contact.html" class="nav-link">Contact</a>
+            </nav>
+            
+            <div class="user-menu">
+                <span class="vendor-badge">Vendor</span>
+                <span class="user-name">ABC Cleaning</span>
+                <div class="user-avatar">AC</div>
+            </div>
+            
+            <div class="mobile-menu-btn" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Dashboard -->
+    <div class="dashboard">
+        <!-- Sidebar (Matches dashboard exactly) -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>ABC Cleaning</h3>
+                <p>Cleaning Services</p>
+            </div>
+            
+            <div class="sidebar-menu">
+                <a href="dashboard.html" class="sidebar-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="services.html" class="sidebar-item">
+                    <i class="fas fa-tools"></i>
+                    <span>My Services</span>
+                </a>
+                <a href="job-requests.html" class="sidebar-item">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>Job Requests</span>
+                    <span style="background: #ffb347; color: #1e293b; padding: 2px 8px; border-radius: 20px; font-size: 11px; margin-left: auto;">5</span>
+                </a>
+                <a href="completed.html" class="sidebar-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Completed Jobs</span>
+                </a>
+                <a href="invoices.html" class="sidebar-item active">
+                    <i class="fas fa-file-invoice"></i>
+                    <span>Invoices</span>
+                </a>
+                <a href="schedule.html" class="sidebar-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Schedule</span>
+                </a>
+                <a href="team.html" class="sidebar-item">
+                    <i class="fas fa-users"></i>
+                    <span>My Team</span>
+                </a>
+                
+                <div class="sidebar-divider"></div>
+                
+                <a href="profile.html" class="sidebar-item">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="settings.html" class="sidebar-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="/public/index.html" class="sidebar-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar (Matches dashboard exactly) -->
+            <div class="top-bar">
+                <h1 class="page-title">
+                    <i class="fas fa-file-invoice"></i> Invoices
+                </h1>
+                
+                <div class="top-bar-actions">
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="date-display">
+                        <i class="far fa-calendar"></i> Feb 16, 2026
+                    </div>
+                    <button class="btn-primary">
+                        <i class="fas fa-plus"></i> Create Invoice
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Invoice Summary Cards (4 cards) -->
+            <div class="invoice-summary">
+                <div class="summary-card">
+                    <div class="summary-icon"><i class="fas fa-file-invoice"></i></div>
+                    <div class="summary-content">
+                        <div class="summary-label">Total Invoiced</div>
+                        <div class="summary-value">₦425,000</div>
+                        <div class="summary-trend positive">
+                            <i class="fas fa-arrow-up"></i> +12% from last month
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="summary-card">
+                    <div class="summary-icon"><i class="fas fa-clock"></i></div>
+                    <div class="summary-content">
+                        <div class="summary-label">Outstanding</div>
+                        <div class="summary-value">₦125,000 <small>(3 invoices)</small></div>
+                        <div class="summary-trend negative">
+                            <i class="fas fa-exclamation-circle"></i> 2 overdue
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="summary-card">
+                    <div class="summary-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="summary-content">
+                        <div class="summary-label">Paid</div>
+                        <div class="summary-value">₦300,000 <small>(8 invoices)</small></div>
+                        <div class="summary-trend positive">
+                            <i class="fas fa-check"></i> 5 paid this month
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="summary-card">
+                    <div class="summary-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="summary-content">
+                        <div class="summary-label">Average per Invoice</div>
+                        <div class="summary-value">₦35,417</div>
+                        <div class="summary-trend">
+                            <i class="fas fa-calendar"></i> Last 30 days
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Filters Bar -->
+            <div class="filters-bar">
+                <div class="search-box">
+                    <input type="text" placeholder="Search invoices by number, client...">
+                    <button class="btn-primary"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <select class="filter-select">
+                    <option>All Status</option>
+                    <option>Paid</option>
+                    <option>Pending</option>
+                    <option>Overdue</option>
+                    <option>Draft</option>
+                </select>
+                
+                <select class="filter-select">
+                    <option>All Clients</option>
+                    <option>XYZ Hotel</option>
+                    <option>Mrs. Okonkwo</option>
+                    <option>Mr. Adebayo</option>
+                    <option>Lekki Gardens</option>
+                </select>
+                
+                <div class="date-range">
+                    <button class="date-range-btn active">Today</button>
+                    <button class="date-range-btn">Week</button>
+                    <button class="date-range-btn">Month</button>
+                    <button class="date-range-btn">Quarter</button>
+                </div>
+                
+                <div class="export-buttons">
+                    <button class="export-btn"><i class="fas fa-file-csv"></i> CSV</button>
+                    <button class="export-btn"><i class="fas fa-file-pdf"></i> PDF</button>
+                </div>
+            </div>
+            
+            <!-- Invoices Table -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Invoice #</th>
+                            <th>Client</th>
+                            <th>Issue Date</th>
+                            <th>Due Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="invoice-number">INV-2026-001</span></td>
+                            <td><span class="client-name">XYZ Hotel</span></td>
+                            <td>Feb 10, 2026</td>
+                            <td>Feb 24, 2026</td>
+                            <td><span class="invoice-amount">₦30,000</span></td>
+                            <td><span class="invoice-status status-paid">Paid</span></td>
+                            <td>
+                                <button class="action-btn download" title="Download PDF"><i class="fas fa-download"></i></button>
+                                <button class="action-btn send" title="Send Email"><i class="fas fa-paper-plane"></i></button>
+                                <button class="action-btn print" title="Print"><i class="fas fa-print"></i></button>
+                                <button class="action-btn" title="View"><i class="fas fa-eye"></i></button>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td><span class="invoice-number">INV-2026-002</span></td>
+                            <td><span class="client-name">Mrs. Okonkwo</span></td>
+                            <td>Feb 8, 2026</td>
+                            <td>Feb 22, 2026</td>
+                            <td><span class="invoice-amount">₦15,000</span></td>
+                            <td><span class="invoice-status status-pending">Pending</span></td>
+                            <td>
+                                <button class="action-btn download"><i class="fas fa-download"></i></button>
+                                <button class="action-btn send"><i class="fas fa-paper-plane"></i></button>
+                                <button class="action-btn print"><i class="fas fa-print"></i></button>
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td><span class="invoice-number">INV-2026-003</span></td>
+                            <td><span class="client-name">Mr. Adebayo</span></td>
+                            <td>Feb 5, 2026</td>
+                            <td>Feb 19, 2026</td>
+                            <td><span class="invoice-amount">₦25,000</span></td>
+                            <td><span class="invoice-status status-overdue">Overdue</span></td>
+                            <td>
+                                <button class="action-btn download"><i class="fas fa-download"></i></button>
+                                <button class="action-btn send"><i class="fas fa-paper-plane"></i></button>
+                                <button class="action-btn"><i class="fas fa-bell"></i></button>
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td><span class="invoice-number">INV-2026-004</span></td>
+                            <td><span class="client-name">Lekki Gardens</span></td>
+                            <td>Feb 12, 2026</td>
+                            <td>Feb 26, 2026</td>
+                            <td><span class="invoice-amount">₦45,000</span></td>
+                            <td><span class="invoice-status status-pending">Pending</span></td>
+                            <td>
+                                <button class="action-btn download"><i class="fas fa-download"></i></button>
+                                <button class="action-btn send"><i class="fas fa-paper-plane"></i></button>
+                                <button class="action-btn print"><i class="fas fa-print"></i></button>
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td><span class="invoice-number">INV-2026-005</span></td>
+                            <td><span class="client-name">Mr. Eze</span></td>
+                            <td>Feb 3, 2026</td>
+                            <td>Feb 17, 2026</td>
+                            <td><span class="invoice-amount">₦12,000</span></td>
+                            <td><span class="invoice-status status-paid">Paid</span></td>
+                            <td>
+                                <button class="action-btn download"><i class="fas fa-download"></i></button>
+                                <button class="action-btn send"><i class="fas fa-paper-plane"></i></button>
+                                <button class="action-btn print"><i class="fas fa-print"></i></button>
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td><span class="invoice-number">INV-2026-006</span></td>
+                            <td><span class="client-name">Mrs. Mohammed</span></td>
+                            <td>Feb 1, 2026</td>
+                            <td>Feb 15, 2026</td>
+                            <td><span class="invoice-amount">₦18,000</span></td>
+                            <td><span class="invoice-status status-paid">Paid</span></td>
+                            <td>
+                                <button class="action-btn download"><i class="fas fa-download"></i></button>
+                                <button class="action-btn send"><i class="fas fa-paper-plane"></i></button>
+                                <button class="action-btn print"><i class="fas fa-print"></i></button>
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td><span class="invoice-number">INV-2026-007</span></td>
+                            <td><span class="client-name">XYZ Hotel</span></td>
+                            <td>Jan 28, 2026</td>
+                            <td>Feb 11, 2026</td>
+                            <td><span class="invoice-amount">₦28,000</span></td>
+                            <td><span class="invoice-status status-draft">Draft</span></td>
+                            <td>
+                                <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                <button class="action-btn send"><i class="fas fa-paper-plane"></i></button>
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Summary and Pagination -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-lg);">
+                <div style="color: var(--text-lighter); font-size: 14px;">
+                    Showing 7 of 12 invoices
+                </div>
+                <div class="pagination">
+                    <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn">4</button>
+                    <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        // Toggle Sidebar on Mobile (Matches dashboard exactly)
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+        
+        // Close sidebar when clicking outside
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-menu-btn');
+            
+            if (window.innerWidth <= 768) {
+                if (!sidebar.contains(event.target) && !toggle.contains(event.target)) {
+                    sidebar.classList.remove('open');
+                }
+            }
+        });
+        
+        // Action button handlers
+        document.querySelectorAll('.action-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (this.classList.contains('download')) {
+                    alert('Downloading invoice PDF');
+                } else if (this.classList.contains('send')) {
+                    alert('Sending invoice via email');
+                } else if (this.classList.contains('print')) {
+                    alert('Preparing invoice for print');
+                } else if (this.querySelector('.fa-eye')) {
+                    alert('Viewing invoice details');
+                } else if (this.querySelector('.fa-edit')) {
+                    alert('Editing invoice');
+                } else if (this.querySelector('.fa-bell')) {
+                    alert('Sending reminder to client');
+                }
+            });
+        });
+        
+        // Create Invoice button
+        document.querySelector('.btn-primary').addEventListener('click', function(e) {
+            if (this.querySelector('.fa-plus')) {
+                alert('Create new invoice form would open');
+            }
+        });
+        
+        // Export buttons
+        document.querySelectorAll('.export-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (this.querySelector('.fa-file-csv')) {
+                    alert('Exporting invoices as CSV');
+                } else if (this.querySelector('.fa-file-pdf')) {
+                    alert('Exporting invoices as PDF');
+                }
+            });
+        });
+        
+        // Date range buttons
+        document.querySelectorAll('.date-range-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.date-range-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                alert(`Filtering by ${this.textContent}`);
+            });
+        });
+    </script>
+</body>
+</html>

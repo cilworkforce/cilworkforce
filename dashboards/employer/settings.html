@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Employer</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-teal: #0a5c5c;
+            --primary-teal-dark: #0e4f4f;
+            --primary-teal-light: rgba(10,92,92,0.1);
+            --secondary-gold: #ffb347;
+            --secondary-gold-dark: #f0a23c;
+            --secondary-gold-light: rgba(255,179,71,0.1);
+            
+            --text-dark: #1e293b;
+            --text-darker: #0f172a;
+            --text-medium: #334155;
+            --text-light: #475569;
+            --text-lighter: #64748b;
+            --text-muted: #94a3b8;
+            
+            --bg-light: #f8fafc;
+            --bg-lighter: #ffffff;
+            --bg-offwhite: #f1f5f9;
+            --bg-gray: #e2e8f0;
+            --bg-dark: #1e293b;
+            
+            --border-light: #e2e8f0;
+            --border-medium: #cbd5e1;
+            
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05);
+            --shadow-hover: 0 12px 20px -8px rgba(10,92,92,0.15);
+            
+            --gradient-primary: linear-gradient(135deg, var(--primary-teal) 0%, var(--primary-teal-dark) 100%);
+            
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --radius-full: 50px;
+            --radius-circle: 50%;
+            
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 40px;
+            --space-3xl: 48px;
+            
+            --font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--text-dark);
+            line-height: 1.5;
+            background-color: var(--bg-light);
+        }
+        
+        /* Header Styles */
+        .header { background-color: white; box-shadow: 0 1px 3px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
+        .header-container { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; max-width: 1280px; margin: 0 auto; }
+        .logo { font-size: 24px; font-weight: 800; color: #0a5c5c; text-decoration: none; }
+        .logo span { color: #ffb347; font-weight: 500; font-size: 14px; margin-left: 8px; background-color: #fff1e0; padding: 4px 8px; border-radius: 20px; }
+        .user-menu { display: flex; align-items: center; gap: 24px; }
+        .user-avatar { width: 40px; height: 40px; border-radius: 50%; background-color: rgba(10,92,92,0.1); color: #0a5c5c; display: flex; align-items: center; justify-content: center; font-weight: 700; cursor: pointer; }
+        .mobile-menu-btn { display: none; font-size: 24px; color: #0a5c5c; cursor: pointer; }
+        
+        .dashboard { display: flex; min-height: calc(100vh - 80px); }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background-color: white;
+            border-right: 1px solid #e2e8f0;
+            position: fixed;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+        }
+        .sidebar-header { padding: 24px; border-bottom: 1px solid #e2e8f0; }
+        .sidebar-header h3 { font-size: 16px; color: #64748b; }
+        .company-badge { display: inline-block; background-color: rgba(255,179,71,0.1); color: #f0a23c; padding: 4px 12px; border-radius: 50px; font-size: 12px; font-weight: 600; margin-top: 8px; }
+        .sidebar-menu { list-style: none; padding: 16px 0; }
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        .sidebar-link:hover { background-color: rgba(10,92,92,0.1); color: #0a5c5c; }
+        .sidebar-link.active { background-color: rgba(10,92,92,0.1); color: #0a5c5c; border-left-color: #0a5c5c; font-weight: 600; }
+        .sidebar-link i { width: 20px; font-size: 18px; }
+        .sidebar-divider { height: 1px; background: #e2e8f0; margin: 16px 24px; }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 32px;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .page-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        
+        /* Buttons */
+        .btn-primary {
+            background-color: var(--primary-teal);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-primary:hover {
+            background-color: var(--primary-teal-dark);
+        }
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid #e2e8f0;
+            padding: 8px 16px;
+            border-radius: 8px;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-outline:hover {
+            border-color: #0a5c5c;
+            color: #0a5c5c;
+        }
+        
+        /* Settings Container */
+        .settings-container {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        
+        /* Tabs */
+        .settings-tabs {
+            display: flex;
+            gap: 8px;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 32px;
+        }
+        .settings-tab {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            font-weight: 500;
+            color: #64748b;
+            transition: all 0.2s;
+        }
+        .settings-tab:hover {
+            color: #0a5c5c;
+        }
+        .settings-tab.active {
+            color: #0a5c5c;
+            border-bottom-color: #0a5c5c;
+        }
+        
+        /* Settings Sections */
+        .settings-section {
+            display: none;
+        }
+        .settings-section.active {
+            display: block;
+        }
+        
+        .settings-group {
+            margin-bottom: 32px;
+        }
+        .settings-group-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 20px;
+        }
+        
+        .settings-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .settings-row:last-child {
+            border-bottom: none;
+        }
+        .settings-label {
+            font-weight: 500;
+        }
+        .settings-value {
+            color: #64748b;
+        }
+        
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 2px;
+            bottom: 2px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: #0a5c5c;
+        }
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        
+        /* Danger Zone */
+        .danger-zone {
+            margin-top: 40px;
+            padding: 20px;
+            border: 1px solid #fecaca;
+            border-radius: 12px;
+            background: #fef2f2;
+        }
+        .danger-zone h4 {
+            color: #dc2626;
+            margin-bottom: 12px;
+        }
+        .danger-zone p {
+            color: #7f1d1d;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+        .btn-danger {
+            background: #dc2626;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+        
+        /* Team Members */
+        .team-member {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: #f8fafc;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+        .member-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: rgba(10,92,92,0.1);
+            color: #0a5c5c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        .member-info {
+            flex: 1;
+        }
+        .member-name {
+            font-weight: 600;
+        }
+        .member-email {
+            color: #64748b;
+            font-size: 13px;
+        }
+        .member-role {
+            padding: 4px 12px;
+            background: #e2e8f0;
+            border-radius: 50px;
+            font-size: 12px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+            .sidebar { transform: translateX(-100%); transition: transform 0.3s; z-index: 99; }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-left: 0; }
+            
+            .settings-tabs {
+                overflow-x: auto;
+                white-space: nowrap;
+                padding-bottom: 0;
+            }
+            .settings-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="dashboard.html" class="logo">CIL WORKFORCE <span>Employer</span></a>
+            
+            <div class="user-menu">
+                <div class="user-avatar" onclick="window.location.href='company-profile.html'">EH</div>
+            </div>
+            
+            <div class="mobile-menu-btn" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Dashboard -->
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>EMPLOYER</h3>
+                <span class="company-badge"><i class="fas fa-building"></i> Eko Hotels</span>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="sidebar-item">
+                    <a href="dashboard.html" class="sidebar-link">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="post-job.html" class="sidebar-link">
+                        <i class="fas fa-plus-circle"></i> Post a Job
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="manage-jobs.html" class="sidebar-link">
+                        <i class="fas fa-briefcase"></i> Manage Jobs
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="applications.html" class="sidebar-link">
+                        <i class="fas fa-file-alt"></i> Applications
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="candidates.html" class="sidebar-link">
+                        <i class="fas fa-users"></i> Candidates
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="interviews.html" class="sidebar-link">
+                        <i class="fas fa-calendar-check"></i> Interviews
+                    </a>
+                </li>
+                
+                <div class="sidebar-divider"></div>
+                
+                <li class="sidebar-item">
+                    <a href="payments.html" class="sidebar-link">
+                        <i class="fas fa-credit-card"></i> Payments
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="company-profile.html" class="sidebar-link">
+                        <i class="fas fa-building"></i> Company Profile
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="settings.html" class="sidebar-link active">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </li>
+            </ul>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Account Settings</h1>
+                <button class="btn-primary">Save Changes</button>
+            </div>
+            
+            <div class="settings-container">
+                <!-- Settings Tabs -->
+                <div class="settings-tabs">
+                    <button class="settings-tab active" onclick="showTab('account')">Account</button>
+                    <button class="settings-tab" onclick="showTab('notifications')">Notifications</button>
+                    <button class="settings-tab" onclick="showTab('team')">Team Members</button>
+                    <button class="settings-tab" onclick="showTab('security')">Security</button>
+                    <button class="settings-tab" onclick="showTab('billing')">Billing</button>
+                </div>
+                
+                <!-- Account Settings -->
+                <div id="account" class="settings-section active">
+                    <div class="settings-group">
+                        <h3 class="settings-group-title">Account Information</h3>
+                        
+                        <div class="settings-row">
+                            <span class="settings-label">Email Address</span>
+                            <span class="settings-value">hr@ekohotels.com</span>
+                            <button class="btn-outline" style="padding: 6px 12px;">Change</button>
+                        </div>
+                        
+                        <div class="settings-row">
+                            <span class="settings-label">Phone Number</span>
+                            <span class="settings-value">+234 802 345 6789</span>
+                            <button class="btn-outline" style="padding: 6px 12px;">Change</button>
+                        </div>
+                        
+                        <div class="settings-row">
+                            <span class="settings-label">Password</span>
+                            <span class="settings-value">••••••••</span>
+                            <button class="btn-outline" style="padding: 6px 12px;">Update</button>
+                        </div>
+                        
+                        <div class="settings-row">
+                            <span class="settings-label">Account Type</span>
+                            <span class="settings-value">Professional Plan</span>
+                            <button class="btn-outline" style="padding: 6px 12px;">Upgrade</button>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-group">
+                        <h3 class="settings-group-title">Email Preferences</h3>
+                        
+                        <div class="settings-row">
+                            <span class="settings-label">Application Notifications</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="settings-row">
+                            <span class="settings-label">Candidate Messages</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="settings-row">
+                            <span class="settings-label">Marketing Communications</span>
+                            <label class="switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="danger-zone">
+                        <h4>Danger Zone</h4>
+                        <p>Once you delete your account, all company data and job postings will be permanently removed.</p>
+                        <button class="btn-danger" onclick="deleteAccount()">Delete Account</button>
+                    </div>
+                </div>
+                
+                <!-- Notifications Settings -->
+                <div id="notifications" class="settings-section">
+                    <div class="settings-group">
+                        <h3 class="settings-group-title">Push Notifications</h3>
+                        
+                        <div class="settings-row">
+                            <span class="settings-label">New Applications</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="settings-row">
+                            <span class="settings-label">Interview Reminders</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="settings-row">
+                            <span class="settings-label">Candidate Messages</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="settings-row">
+                            <span class="settings-label">Job Performance Alerts</span>
+                            <label class="switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-group">
+                        <h3 class="settings-group-title">Email Frequency</h3>
+                        
+                        <div class="settings-row">
+                            <span class="settings-label">Daily Digest</span>
+                            <select style="padding: 6px; border: 1px solid #e2e8f0; border-radius: 6px;">
+                                <option>Every day</option>
+                                <option>Weekdays only</option>
+                                <option>Weekly summary</option>
+                                <option>Never</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Members -->
+                <div id="team" class="settings-section">
+                    <div class="settings-group">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h3 class="settings-group-title">Team Members</h3>
+                            <button class="btn-primary"><i class="fas fa-plus"></i> Invite Member</button>
+                        </div>
+                        
+                        <div class="team-member">
+                            <div class="member-avatar">JA</div>
+                            <div class="member-info">
+                                <div class="member-name">John Adebayo</div>
+                                <div class="member-email">john.a@ekohotels.com</div>
+                            </div>
+                            <span class="member-role">Admin</span>
+                            <button class="btn-outline" style="padding: 4px 12px;">Edit</button>
+                        </div>
+                        
+                        <div class="team-member">
+                            <div class="member-avatar">SO</div>
+                            <div class="member-info">
+                                <div class="member-name">Sarah Okafor</div>
+                                <div class="member-email">sarah.o@ekohotels.com</div>
+                            </div>
+                            <span class="member-role">HR Manager</span>
+                            <button class="btn-outline" style="padding: 4px 12px;">Edit</button>
+                        </div>
+                        
+                        <div class="team-member">
+                            <div class="member-avatar">MI</div>
+                            <div class="member-info">
+                                <div class="member-name">Michael Ibrahim</div>
+                                <div class="member-email">michael.i@ekohotels.com</div>
+                            </div>
+                            <span class="member-role">Recruiter</span>
+                            <button class="btn-outline" style="padding: 4px 12px;">Edit</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Security Settings -->
+                <div id="security" class="settings-section">
+                    <div class="settings-group">
+                        <h3 class="settings-group-title">Two-Factor Authentication</h3>
+                        
+                        <div class="settings-row">
+                            <span class="settings-label">Enable 2FA</span>
+                            <label class="switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="settings-row">
+                            <span class="settings-label">SMS Authentication</span>
+                            <span class="settings-value">+234 802 *** 6789</span>
+                            <button class="btn-outline" style="padding: 6px 12px;">Setup</button>
+                        </div>
+                        
+                        <div class="settings-row">
+                            <span class="settings-label">Authenticator App</span>
+                            <span class="settings-value">Not configured</span>
+                            <button class="btn-outline" style="padding: 6px 12px;">Setup</button>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-group">
+                        <h3 class="settings-group-title">Login Sessions</h3>
+                        
+                        <div class="settings-row">
+                            <span class="settings-label">Current Session</span>
+                            <span class="settings-value">Lagos, Nigeria • Chrome</span>
+                            <button class="btn-outline" style="padding: 6px 12px;">Logout</button>
+                        </div>
+                        
+                        <div class="settings-row">
+                            <span class="settings-label">Other Devices</span>
+                            <span class="settings-value">2 active sessions</span>
+                            <button class="btn-outline" style="padding: 6px 12px;">Manage</button>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-group">
+                        <h3 class="settings-group-title">API Access</h3>
+                        
+                        <div class="settings-row">
+                            <span class="settings-label">API Key</span>
+                            <span class="settings-value">••••••••••••••••</span>
+                            <button class="btn-outline" style="padding: 6px 12px;">Regenerate</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Billing Settings -->
+                <div id="billing" class="settings-section">
+                    <div class="settings-group">
+                        <h3 class="settings-group-title">Billing Information</h3>
+                        
+                        <div class="settings-row">
+                            <span class="settings-label">Current Plan</span>
+                            <span class="settings-value">Professional - ₦50,000/month</span>
+                            <button class="btn-outline" style="padding: 6px 12px;">Change</button>
+                        </div>
+                        
+                        <div class="settings-row">
+                            <span class="settings-label">Billing Cycle</span>
+                            <span class="settings-value">Monthly</span>
+                            <select style="padding: 6px; border: 1px solid #e2e8f0; border-radius: 6px;">
+                                <option>Monthly</option>
+                                <option>Quarterly</option>
+                                <option>Annually</option>
+                            </select>
+                        </div>
+                        
+                        <div class="settings-row">
+                            <span class="settings-label">Next Invoice</span>
+                            <span class="settings-value">March 1, 2026</span>
+                        </div>
+                        
+                        <div class="settings-row">
+                            <span class="settings-label">Tax ID</span>
+                            <span class="settings-value">TIN 9876543210</span>
+                            <button class="btn-outline" style="padding: 6px 12px;">Update</button>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-group">
+                        <h3 class="settings-group-title">Payment Method</h3>
+                        
+                        <div class="settings-row">
+                            <span class="settings-label">Default Payment</span>
+                            <span class="settings-value">Visa •••• 4242</span>
+                            <button class="btn-outline" style="padding: 6px 12px;">Edit</button>
+                        </div>
+                        
+                        <div class="settings-row">
+                            <span class="settings-label">Billing Email</span>
+                            <span class="settings-value">billing@ekohotels.com</span>
+                            <button class="btn-outline" style="padding: 6px 12px;">Change</button>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-group">
+                        <h3 class="settings-group-title">Invoices</h3>
+                        
+                        <div class="settings-row">
+                            <span class="settings-label">Invoice History</span>
+                            <span class="settings-value">12 invoices</span>
+                            <button class="btn-outline" style="padding: 6px 12px;">View All</button>
+                        </div>
+                        
+                        <div class="settings-row">
+                            <span class="settings-label">Tax Reports</span>
+                            <span class="settings-value">2025 Summary</span>
+                            <button class="btn-outline" style="padding: 6px 12px;">Download</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+        
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                window.location.href = '/login.html';
+            }
+        }
+        
+        function showTab(tabName) {
+            // Hide all sections
+            document.querySelectorAll('.settings-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.settings-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+        
+        function deleteAccount() {
+            if (confirm('Are you ABSOLUTELY sure you want to delete your account? This action cannot be undone.')) {
+                alert('Account deletion request submitted. You will receive a confirmation email.');
+            }
+        }
+        
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-menu-btn');
+            
+            if (window.innerWidth <= 768) {
+                if (!sidebar.contains(event.target) && !toggle.contains(event.target)) {
+                    sidebar.classList.remove('open');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

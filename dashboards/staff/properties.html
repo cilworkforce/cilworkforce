@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Properties - CIL Staff</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== RESET & BASE (Complete from dashboard) ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Primary Colors */
+            --primary-teal: #0a5c5c;
+            --primary-teal-dark: #0e4f4f;
+            --primary-teal-light: rgba(10,92,92,0.1);
+            --secondary-gold: #ffb347;
+            --secondary-gold-dark: #f0a23c;
+            --secondary-gold-light: rgba(255,179,71,0.1);
+            
+            /* Neutral Colors */
+            --text-dark: #1e293b;
+            --text-darker: #0f172a;
+            --text-medium: #334155;
+            --text-light: #475569;
+            --text-lighter: #64748b;
+            --text-muted: #94a3b8;
+            
+            /* Background Colors */
+            --bg-light: #f8fafc;
+            --bg-lighter: #ffffff;
+            --bg-offwhite: #f1f5f9;
+            --bg-gray: #e2e8f0;
+            --bg-dark: #1e293b;
+            
+            /* Border Colors */
+            --border-light: #e2e8f0;
+            --border-medium: #cbd5e1;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.05);
+            --shadow-hover: 0 12px 20px -8px rgba(10,92,92,0.15);
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, #0a5c5c 0%, #0e4f4f 100%);
+            
+            /* Border Radius */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --radius-xxl: 40px;
+            --radius-full: 50px;
+            --radius-circle: 50%;
+            
+            /* Spacing */
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 40px;
+            --space-3xl: 48px;
+            --space-4xl: 60px;
+            
+            /* Font */
+            --font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--text-dark);
+            line-height: 1.5;
+            background-color: var(--bg-light);
+        }
+
+        /* ===== HEADER (Matches dashboard exactly) ===== */
+        .header {
+            background-color: var(--bg-lighter);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-md) var(--space-lg);
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-teal);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--secondary-gold);
+            font-weight: 500;
+            font-size: 14px;
+            margin-left: var(--space-sm);
+            background-color: #fff1e0;
+            padding: 4px var(--space-sm);
+            border-radius: 20px;
+        }
+
+        .logo a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: var(--space-xl);
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-teal);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-circle);
+            background-color: var(--primary-teal-light);
+            color: var(--primary-teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .user-name {
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .staff-badge {
+            background-color: var(--secondary-gold);
+            color: var(--text-darker);
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            color: var(--primary-teal);
+            cursor: pointer;
+        }
+
+        /* ===== DASHBOARD LAYOUT (Matches dashboard exactly) ===== */
+        .dashboard {
+            display: flex;
+            min-height: calc(100vh - 80px);
+        }
+
+        .sidebar {
+            width: 280px;
+            background-color: var(--bg-dark);
+            color: white;
+            position: fixed;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+            transition: all 0.2s;
+        }
+
+        .sidebar-header {
+            padding: var(--space-xl);
+            border-bottom: 1px solid #334155;
+        }
+
+        .sidebar-header h3 {
+            color: white;
+            font-size: 18px;
+            margin-bottom: var(--space-xs);
+        }
+
+        .sidebar-header p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .sidebar-menu {
+            padding: var(--space-md) 0;
+        }
+
+        .sidebar-item {
+            padding: var(--space-md) var(--space-xl);
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-item:hover {
+            background-color: #334155;
+            color: white;
+        }
+
+        .sidebar-item.active {
+            background-color: #334155;
+            color: white;
+            border-left-color: var(--secondary-gold);
+        }
+
+        .sidebar-item i {
+            width: 20px;
+            font-size: 18px;
+        }
+
+        .sidebar-item span {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .sidebar-divider {
+            height: 1px;
+            background-color: #334155;
+            margin: var(--space-md) var(--space-xl);
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: var(--space-xl);
+            background-color: var(--bg-light);
+        }
+
+        /* ===== TOP BAR (Matches dashboard exactly) ===== */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-xl);
+            background-color: white;
+            padding: var(--space-md) var(--space-xl);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-darker);
+        }
+
+        .page-title i {
+            color: var(--primary-teal);
+            margin-right: var(--space-sm);
+        }
+
+        .top-bar-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-lg);
+        }
+
+        .notification-icon {
+            position: relative;
+            color: var(--text-light);
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #ef4444;
+            color: white;
+            font-size: 10px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .date-display {
+            color: var(--text-lighter);
+            font-size: 14px;
+        }
+
+        /* ===== BUTTONS (From dashboard) ===== */
+        .btn-primary {
+            background-color: var(--primary-teal);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-teal-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary-teal);
+            color: var(--primary-teal);
+            padding: 10px 20px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-teal);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* ===== PROPERTY STATS CARDS (Styled like dashboard stat cards) ===== */
+        .property-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-lg);
+            margin-bottom: var(--space-xl);
+        }
+
+        .property-stat-card {
+            background: white;
+            padding: var(--space-lg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .property-stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .property-stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-circle);
+            background-color: var(--primary-teal-light);
+            color: var(--primary-teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .property-stat-info h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-darker);
+        }
+
+        .property-stat-info p {
+            color: var(--text-lighter);
+            font-size: 13px;
+        }
+
+        /* ===== FILTERS BAR (Matches tasks.html) ===== */
+        .filters-bar {
+            background: white;
+            padding: var(--space-lg);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-xl);
+            display: flex;
+            gap: var(--space-md);
+            flex-wrap: wrap;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-teal);
+        }
+
+        .filter-select {
+            padding: 12px 16px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            background: white;
+            min-width: 150px;
+            cursor: pointer;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary-teal);
+        }
+
+        /* ===== PROPERTIES GRID ===== */
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-lg);
+            margin-bottom: var(--space-xl);
+        }
+
+        .property-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .property-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .property-image {
+            height: 160px;
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-lighter);
+            position: relative;
+        }
+
+        .property-status {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-occupied {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-vacant {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-maintenance {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .property-details {
+            padding: var(--space-lg);
+        }
+
+        .property-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-darker);
+            margin-bottom: var(--space-xs);
+        }
+
+        .property-address {
+            color: var(--text-lighter);
+            font-size: 13px;
+            margin-bottom: var(--space-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .property-meta {
+            display: flex;
+            gap: var(--space-md);
+            margin-bottom: var(--space-md);
+            color: var(--text-light);
+            font-size: 13px;
+        }
+
+        .property-meta i {
+            margin-right: var(--space-xs);
+            color: var(--primary-teal);
+        }
+
+        .property-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: var(--space-md);
+            padding-top: var(--space-md);
+            border-top: 1px solid var(--border-light);
+        }
+
+        .property-price {
+            color: var(--primary-teal);
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .property-actions {
+            display: flex;
+            gap: var(--space-sm);
+        }
+
+        .property-btn {
+            background: none;
+            border: none;
+            color: var(--text-lighter);
+            cursor: pointer;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .property-btn:hover {
+            color: var(--primary-teal);
+        }
+
+        /* ===== PAGINATION (Optional) ===== */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-sm);
+            margin-top: var(--space-xl);
+        }
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            background: white;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .page-btn:hover {
+            border-color: var(--primary-teal);
+            color: var(--primary-teal);
+        }
+
+        .page-btn.active {
+            background: var(--primary-teal);
+            color: white;
+            border-color: var(--primary-teal);
+        }
+
+        /* ===== RESPONSIVE (Matches dashboard exactly) ===== */
+        @media (max-width: 1024px) {
+            .property-stats,
+            .properties-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu, .user-name, .staff-badge {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .sidebar {
+                transform: translateX(-100%);
+                z-index: 1000;
+            }
+            
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .top-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--space-md);
+            }
+            
+            .property-stats,
+            .properties-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters-bar {
+                flex-direction: column;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .filter-select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Matches dashboard exactly) -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="dashboard.html">CIL WORKFORCE <span>STAFF</span></a>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="/public/index.html" class="nav-link">Home</a>
+                <a href="/public/jobs.html" class="nav-link">Jobs</a>
+                <a href="/public/about.html" class="nav-link">About</a>
+                <a href="/public/contact.html" class="nav-link">Contact</a>
+            </nav>
+            
+            <div class="user-menu">
+                <span class="staff-badge">CIL Staff</span>
+                <span class="user-name">John Staff</span>
+                <div class="user-avatar">JS</div>
+            </div>
+            
+            <div class="mobile-menu-btn" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Dashboard -->
+    <div class="dashboard">
+        <!-- Sidebar (Matches dashboard exactly) -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>John Staff</h3>
+                <p>Property Manager</p>
+            </div>
+            
+            <div class="sidebar-menu">
+                <a href="dashboard.html" class="sidebar-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="tasks.html" class="sidebar-item">
+                    <i class="fas fa-tasks"></i>
+                    <span>My Tasks</span>
+                    <span style="background: #ffb347; color: #1e293b; padding: 2px 8px; border-radius: 20px; font-size: 11px; margin-left: auto;">8</span>
+                </a>
+                <a href="properties.html" class="sidebar-item active">
+                    <i class="fas fa-building"></i>
+                    <span>Properties</span>
+                </a>
+                <a href="inspections.html" class="sidebar-item">
+                    <i class="fas fa-clipboard-check"></i>
+                    <span>Inspections</span>
+                </a>
+                <a href="reports.html" class="sidebar-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Reports</span>
+                </a>
+                
+                <div class="sidebar-divider"></div>
+                
+                <a href="profile.html" class="sidebar-item">
+                    <i class="fas fa-user"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="settings.html" class="sidebar-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="/public/index.html" class="sidebar-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar (Matches dashboard exactly) -->
+            <div class="top-bar">
+                <h1 class="page-title">
+                    <i class="fas fa-building"></i> Properties Management
+                </h1>
+                
+                <div class="top-bar-actions">
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="date-display">
+                        <i class="far fa-calendar"></i> Feb 15, 2026
+                    </div>
+                    <button class="btn-primary" onclick="alert('Add property form would open')">
+                        <i class="fas fa-plus"></i> Add Property
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Property Stats -->
+            <div class="property-stats">
+                <div class="property-stat-card">
+                    <div class="property-stat-icon"><i class="fas fa-home"></i></div>
+                    <div class="property-stat-info">
+                        <h3>24</h3>
+                        <p>Total Properties</p>
+                    </div>
+                </div>
+                
+                <div class="property-stat-card">
+                    <div class="property-stat-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="property-stat-info">
+                        <h3>18</h3>
+                        <p>Occupied</p>
+                    </div>
+                </div>
+                
+                <div class="property-stat-card">
+                    <div class="property-stat-icon"><i class="fas fa-clock"></i></div>
+                    <div class="property-stat-info">
+                        <h3>6</h3>
+                        <p>Vacant</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Filters -->
+            <div class="filters-bar">
+                <div class="search-box">
+                    <input type="text" placeholder="Search properties...">
+                    <button class="btn-primary" style="padding: 12px 20px;"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <select class="filter-select">
+                    <option>All Status</option>
+                    <option>Occupied</option>
+                    <option>Vacant</option>
+                    <option>Under Maintenance</option>
+                </select>
+                
+                <select class="filter-select">
+                    <option>All Locations</option>
+                    <option>Lagos</option>
+                    <option>Abuja</option>
+                    <option>Port Harcourt</option>
+                </select>
+                
+                <button class="btn-outline">Apply Filters</button>
+            </div>
+            
+            <!-- Properties Grid -->
+            <div class="properties-grid">
+                <!-- Property 1 -->
+                <div class="property-card">
+                    <div class="property-image">
+                        <i class="fas fa-building" style="font-size: 40px;"></i>
+                        <span class="property-status status-occupied">Occupied</span>
+                    </div>
+                    <div class="property-details">
+                        <h3 class="property-name">Luxury Apartment 4B</h3>
+                        <div class="property-address">
+                            <i class="fas fa-map-marker-alt"></i> 12 Adeola Street, Ikoyi
+                        </div>
+                        <div class="property-meta">
+                            <span><i class="fas fa-bed"></i> 3 Beds</span>
+                            <span><i class="fas fa-bath"></i> 2 Baths</span>
+                        </div>
+                        <div class="property-footer">
+                            <span class="property-price">₦450,000/mo</span>
+                            <div class="property-actions">
+                                <button class="property-btn" title="View"><i class="fas fa-eye"></i></button>
+                                <button class="property-btn" title="Edit"><i class="fas fa-edit"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Property 2 -->
+                <div class="property-card">
+                    <div class="property-image">
+                        <i class="fas fa-home" style="font-size: 40px;"></i>
+                        <span class="property-status status-vacant">Vacant</span>
+                    </div>
+                    <div class="property-details">
+                        <h3 class="property-name">3-Bedroom Duplex</h3>
+                        <div class="property-address">
+                            <i class="fas fa-map-marker-alt"></i> 45 Bishop Rd, VI
+                        </div>
+                        <div class="property-meta">
+                            <span><i class="fas fa-bed"></i> 4 Beds</span>
+                            <span><i class="fas fa-bath"></i> 3 Baths</span>
+                        </div>
+                        <div class="property-footer">
+                            <span class="property-price">₦650,000/mo</span>
+                            <div class="property-actions">
+                                <button class="property-btn"><i class="fas fa-eye"></i></button>
+                                <button class="property-btn"><i class="fas fa-edit"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Property 3 -->
+                <div class="property-card">
+                    <div class="property-image">
+                        <i class="fas fa-building" style="font-size: 40px;"></i>
+                        <span class="property-status status-maintenance">Maintenance</span>
+                    </div>
+                    <div class="property-details">
+                        <h3 class="property-name">Studio Apartment</h3>
+                        <div class="property-address">
+                            <i class="fas fa-map-marker-alt"></i> 78 Marina, Lagos
+                        </div>
+                        <div class="property-meta">
+                            <span><i class="fas fa-bed"></i> 1 Bed</span>
+                            <span><i class="fas fa-bath"></i> 1 Bath</span>
+                        </div>
+                        <div class="property-footer">
+                            <span class="property-price">₦250,000/mo</span>
+                            <div class="property-actions">
+                                <button class="property-btn"><i class="fas fa-eye"></i></button>
+                                <button class="property-btn"><i class="fas fa-edit"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Property 4 -->
+                <div class="property-card">
+                    <div class="property-image">
+                        <i class="fas fa-building" style="font-size: 40px;"></i>
+                        <span class="property-status status-occupied">Occupied</span>
+                    </div>
+                    <div class="property-details">
+                        <h3 class="property-name">Office Space</h3>
+                        <div class="property-address">
+                            <i class="fas fa-map-marker-alt"></i> 23 Marina, Lagos
+                        </div>
+                        <div class="property-meta">
+                            <span><i class="fas fa-building"></i> Commercial</span>
+                            <span><i class="fas fa-ruler"></i> 200 sqm</span>
+                        </div>
+                        <div class="property-footer">
+                            <span class="property-price">₦850,000/mo</span>
+                            <div class="property-actions">
+                                <button class="property-btn"><i class="fas fa-eye"></i></button>
+                                <button class="property-btn"><i class="fas fa-edit"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Property 5 -->
+                <div class="property-card">
+                    <div class="property-image">
+                        <i class="fas fa-home" style="font-size: 40px;"></i>
+                        <span class="property-status status-occupied">Occupied</span>
+                    </div>
+                    <div class="property-details">
+                        <h3 class="property-name">Terraced Duplex</h3>
+                        <div class="property-address">
+                            <i class="fas fa-map-marker-alt"></i> 7 Peace Avenue, Abuja
+                        </div>
+                        <div class="property-meta">
+                            <span><i class="fas fa-bed"></i> 4 Beds</span>
+                            <span><i class="fas fa-bath"></i> 4 Baths</span>
+                        </div>
+                        <div class="property-footer">
+                            <span class="property-price">₦550,000/mo</span>
+                            <div class="property-actions">
+                                <button class="property-btn"><i class="fas fa-eye"></i></button>
+                                <button class="property-btn"><i class="fas fa-edit"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Property 6 -->
+                <div class="property-card">
+                    <div class="property-image">
+                        <i class="fas fa-store" style="font-size: 40px;"></i>
+                        <span class="property-status status-vacant">Vacant</span>
+                    </div>
+                    <div class="property-details">
+                        <h3 class="property-name">Retail Shop</h3>
+                        <div class="property-address">
+                            <i class="fas fa-map-marker-alt"></i> 15 Obi Street, PH
+                        </div>
+                        <div class="property-meta">
+                            <span><i class="fas fa-store"></i> Retail</span>
+                            <span><i class="fas fa-ruler"></i> 80 sqm</span>
+                        </div>
+                        <div class="property-footer">
+                            <span class="property-price">₦320,000/mo</span>
+                            <div class="property-actions">
+                                <button class="property-btn"><i class="fas fa-eye"></i></button>
+                                <button class="property-btn"><i class="fas fa-edit"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">4</button>
+                <button class="page-btn">5</button>
+                <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        // Toggle Sidebar on Mobile (Matches dashboard exactly)
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+        
+        // Close sidebar when clicking outside
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-menu-btn');
+            
+            if (window.innerWidth <= 768) {
+                if (!sidebar.contains(event.target) && !toggle.contains(event.target)) {
+                    sidebar.classList.remove('open');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

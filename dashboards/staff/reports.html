@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - CIL Staff</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <style>
+        /* ===== RESET & BASE (Complete from dashboard) ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-teal: #0a5c5c;
+            --primary-teal-dark: #0e4f4f;
+            --primary-teal-light: rgba(10,92,92,0.1);
+            --secondary-gold: #ffb347;
+            --secondary-gold-dark: #f0a23c;
+            --secondary-gold-light: rgba(255,179,71,0.1);
+            
+            --text-dark: #1e293b;
+            --text-darker: #0f172a;
+            --text-medium: #334155;
+            --text-light: #475569;
+            --text-lighter: #64748b;
+            --text-muted: #94a3b8;
+            
+            --bg-light: #f8fafc;
+            --bg-lighter: #ffffff;
+            --bg-offwhite: #f1f5f9;
+            --bg-gray: #e2e8f0;
+            --bg-dark: #1e293b;
+            
+            --border-light: #e2e8f0;
+            --border-medium: #cbd5e1;
+            
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.05);
+            --shadow-hover: 0 12px 20px -8px rgba(10,92,92,0.15);
+            
+            --gradient-primary: linear-gradient(135deg, #0a5c5c 0%, #0e4f4f 100%);
+            
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --radius-xxl: 40px;
+            --radius-full: 50px;
+            --radius-circle: 50%;
+            
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 40px;
+            --space-3xl: 48px;
+            --space-4xl: 60px;
+            
+            --font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--text-dark);
+            line-height: 1.5;
+            background-color: var(--bg-light);
+        }
+
+        /* ===== HEADER (Matches dashboard exactly) ===== */
+        .header {
+            background-color: var(--bg-lighter);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-md) var(--space-lg);
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-teal);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--secondary-gold);
+            font-weight: 500;
+            font-size: 14px;
+            margin-left: var(--space-sm);
+            background-color: #fff1e0;
+            padding: 4px var(--space-sm);
+            border-radius: 20px;
+        }
+
+        .logo a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: var(--space-xl);
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-teal);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-circle);
+            background-color: var(--primary-teal-light);
+            color: var(--primary-teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .user-name {
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .staff-badge {
+            background-color: var(--secondary-gold);
+            color: var(--text-darker);
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            color: var(--primary-teal);
+            cursor: pointer;
+        }
+
+        /* ===== DASHBOARD LAYOUT (Matches dashboard exactly) ===== */
+        .dashboard {
+            display: flex;
+            min-height: calc(100vh - 80px);
+        }
+
+        .sidebar {
+            width: 280px;
+            background-color: var(--bg-dark);
+            color: white;
+            position: fixed;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+            transition: all 0.2s;
+        }
+
+        .sidebar-header {
+            padding: var(--space-xl);
+            border-bottom: 1px solid #334155;
+        }
+
+        .sidebar-header h3 {
+            color: white;
+            font-size: 18px;
+            margin-bottom: var(--space-xs);
+        }
+
+        .sidebar-header p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .sidebar-menu {
+            padding: var(--space-md) 0;
+        }
+
+        .sidebar-item {
+            padding: var(--space-md) var(--space-xl);
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-item:hover {
+            background-color: #334155;
+            color: white;
+        }
+
+        .sidebar-item.active {
+            background-color: #334155;
+            color: white;
+            border-left-color: var(--secondary-gold);
+        }
+
+        .sidebar-item i {
+            width: 20px;
+            font-size: 18px;
+        }
+
+        .sidebar-item span {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .sidebar-divider {
+            height: 1px;
+            background-color: #334155;
+            margin: var(--space-md) var(--space-xl);
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: var(--space-xl);
+            background-color: var(--bg-light);
+        }
+
+        /* ===== TOP BAR (Matches dashboard exactly) ===== */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-xl);
+            background-color: white;
+            padding: var(--space-md) var(--space-xl);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-darker);
+        }
+
+        .page-title i {
+            color: var(--primary-teal);
+            margin-right: var(--space-sm);
+        }
+
+        .top-bar-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-lg);
+        }
+
+        .notification-icon {
+            position: relative;
+            color: var(--text-light);
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #ef4444;
+            color: white;
+            font-size: 10px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .date-display {
+            color: var(--text-lighter);
+            font-size: 14px;
+        }
+
+        /* ===== BUTTONS (From dashboard) ===== */
+        .btn-primary {
+            background-color: var(--primary-teal);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-teal-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary-teal);
+            color: var(--primary-teal);
+            padding: 10px 20px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-teal);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* ===== REPORT CARDS (Quick access to report types) ===== */
+        .report-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-lg);
+            margin-bottom: var(--space-xl);
+        }
+        
+        .report-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .report-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .report-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background-color: var(--primary-teal-light);
+            color: var(--primary-teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .report-info h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--text-darker);
+        }
+        
+        .report-info p {
+            color: var(--text-lighter);
+            font-size: 13px;
+        }
+
+        /* ===== REPORT FILTERS ===== */
+        .filters-bar {
+            background: white;
+            padding: var(--space-lg);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-xl);
+            display: flex;
+            gap: var(--space-md);
+            flex-wrap: wrap;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .date-range {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .date-input {
+            padding: 10px 16px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            flex: 1;
+        }
+
+        .date-input:focus {
+            outline: none;
+            border-color: var(--primary-teal);
+        }
+
+        .filter-select {
+            padding: 10px 16px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            background: white;
+            min-width: 150px;
+            cursor: pointer;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary-teal);
+        }
+
+        /* ===== STATS CARDS (Report overview) ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-lg);
+            margin-bottom: var(--space-xl);
+        }
+
+        .stat-card {
+            background-color: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-sm);
+        }
+
+        .stat-title {
+            color: var(--text-lighter);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-circle);
+            background-color: var(--primary-teal-light);
+            color: var(--primary-teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-darker);
+            margin-bottom: var(--space-xs);
+        }
+
+        .stat-change {
+            font-size: 12px;
+            color: var(--text-lighter);
+        }
+
+        .stat-change.positive {
+            color: #10b981;
+        }
+
+        /* ===== CHARTS GRID ===== */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-lg);
+            margin-bottom: var(--space-xl);
+        }
+
+        .chart-card {
+            background-color: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-md);
+        }
+
+        .chart-title {
+            font-weight: 600;
+            color: var(--text-darker);
+        }
+
+        .chart-container {
+            height: 250px;
+            position: relative;
+        }
+
+        /* ===== REPORTS LIST ===== */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-lg);
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-darker);
+        }
+
+        .table-container {
+            background-color: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: var(--space-xl);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: var(--space-sm) var(--space-md);
+            color: var(--text-lighter);
+            font-weight: 500;
+            font-size: 13px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        td {
+            padding: var(--space-md);
+            border-bottom: 1px solid var(--border-light);
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .report-name {
+            font-weight: 600;
+            color: var(--text-darker);
+        }
+
+        .report-type {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .type-property {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+
+        .type-financial {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .type-maintenance {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .type-inspection {
+            background-color: #e2e8f0;
+            color: #475569;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--text-lighter);
+            cursor: pointer;
+            margin: 0 var(--space-xs);
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .action-btn:hover {
+            color: var(--primary-teal);
+        }
+
+        .download-btn {
+            background: none;
+            border: 1px solid var(--border-light);
+            padding: 6px 12px;
+            border-radius: var(--radius-md);
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+
+        .download-btn:hover {
+            border-color: var(--primary-teal);
+            color: var(--primary-teal);
+        }
+
+        /* ===== PAGINATION ===== */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-sm);
+            margin-top: var(--space-xl);
+        }
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            background: white;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .page-btn:hover {
+            border-color: var(--primary-teal);
+            color: var(--primary-teal);
+        }
+
+        .page-btn.active {
+            background: var(--primary-teal);
+            color: white;
+            border-color: var(--primary-teal);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .report-cards,
+            .stats-grid,
+            .charts-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu, .user-name, .staff-badge {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .sidebar {
+                transform: translateX(-100%);
+                z-index: 1000;
+            }
+            
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .top-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--space-md);
+            }
+            
+            .report-cards,
+            .stats-grid,
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters-bar {
+                flex-direction: column;
+            }
+            
+            .date-range {
+                width: 100%;
+                flex-direction: column;
+            }
+            
+            .date-input {
+                width: 100%;
+            }
+            
+            .filter-select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Matches dashboard exactly) -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="dashboard.html">CIL WORKFORCE <span>STAFF</span></a>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="/public/index.html" class="nav-link">Home</a>
+                <a href="/public/jobs.html" class="nav-link">Jobs</a>
+                <a href="/public/about.html" class="nav-link">About</a>
+                <a href="/public/contact.html" class="nav-link">Contact</a>
+            </nav>
+            
+            <div class="user-menu">
+                <span class="staff-badge">CIL Staff</span>
+                <span class="user-name">John Staff</span>
+                <div class="user-avatar">JS</div>
+            </div>
+            
+            <div class="mobile-menu-btn" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Dashboard -->
+    <div class="dashboard">
+        <!-- Sidebar (Matches dashboard exactly) -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>John Staff</h3>
+                <p>Property Manager</p>
+            </div>
+            
+            <div class="sidebar-menu">
+                <a href="dashboard.html" class="sidebar-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="tasks.html" class="sidebar-item">
+                    <i class="fas fa-tasks"></i>
+                    <span>My Tasks</span>
+                    <span style="background: #ffb347; color: #1e293b; padding: 2px 8px; border-radius: 20px; font-size: 11px; margin-left: auto;">8</span>
+                </a>
+                <a href="properties.html" class="sidebar-item">
+                    <i class="fas fa-building"></i>
+                    <span>Properties</span>
+                </a>
+                <a href="inspections.html" class="sidebar-item">
+                    <i class="fas fa-clipboard-check"></i>
+                    <span>Inspections</span>
+                </a>
+                <a href="reports.html" class="sidebar-item active">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Reports</span>
+                </a>
+                
+                <div class="sidebar-divider"></div>
+                
+                <a href="profile.html" class="sidebar-item">
+                    <i class="fas fa-user"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="settings.html" class="sidebar-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="/public/index.html" class="sidebar-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <h1 class="page-title">
+                    <i class="fas fa-chart-bar"></i> Reports & Analytics
+                </h1>
+                
+                <div class="top-bar-actions">
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="date-display">
+                        <i class="far fa-calendar"></i> Feb 15, 2026
+                    </div>
+                    <button class="btn-primary" onclick="alert('Generate new report wizard would open')">
+                        <i class="fas fa-plus"></i> New Report
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Report Type Cards -->
+            <div class="report-cards">
+                <div class="report-card" onclick="alert('Property Performance Report')">
+                    <div class="report-icon"><i class="fas fa-building"></i></div>
+                    <div class="report-info">
+                        <h3>Property Performance</h3>
+                        <p>Occupancy, revenue, expenses</p>
+                    </div>
+                </div>
+                
+                <div class="report-card" onclick="alert('Financial Summary Report')">
+                    <div class="report-icon"><i class="fas fa-naira-sign"></i></div>
+                    <div class="report-info">
+                        <h3>Financial Summary</h3>
+                        <p>Income, expenses, profits</p>
+                    </div>
+                </div>
+                
+                <div class="report-card" onclick="alert('Maintenance Report')">
+                    <div class="report-icon"><i class="fas fa-tools"></i></div>
+                    <div class="report-info">
+                        <h3>Maintenance</h3>
+                        <p>Requests, completion, costs</p>
+                    </div>
+                </div>
+                
+                <div class="report-card" onclick="alert('Inspections Report')">
+                    <div class="report-icon"><i class="fas fa-clipboard-check"></i></div>
+                    <div class="report-info">
+                        <h3>Inspections</h3>
+                        <p>Completed, pending, issues</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Filters -->
+            <div class="filters-bar">
+                <div class="date-range">
+                    <input type="date" class="date-input" value="2026-02-01">
+                    <span style="color: var(--text-lighter);">to</span>
+                    <input type="date" class="date-input" value="2026-02-15">
+                </div>
+                
+                <select class="filter-select">
+                    <option>All Properties</option>
+                    <option>Lagos</option>
+                    <option>Abuja</option>
+                    <option>Port Harcourt</option>
+                </select>
+                
+                <select class="filter-select">
+                    <option>Report Type</option>
+                    <option>Property</option>
+                    <option>Financial</option>
+                    <option>Maintenance</option>
+                    <option>Inspection</option>
+                </select>
+                
+                <button class="btn-primary">Generate Report</button>
+                <button class="btn-outline">Export Data</button>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Total Revenue</span>
+                        <div class="stat-icon"><i class="fas fa-naira-sign"></i></div>
+                    </div>
+                    <div class="stat-value">₦4.2M</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i> +12.5% from last month
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Occupancy Rate</span>
+                        <div class="stat-icon"><i class="fas fa-home"></i></div>
+                    </div>
+                    <div class="stat-value">92%</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i> +3% from last month
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Maintenance Costs</span>
+                        <div class="stat-icon"><i class="fas fa-tools"></i></div>
+                    </div>
+                    <div class="stat-value">₦845K</div>
+                    <div class="stat-change">
+                        <i class="fas fa-minus"></i> Same as last month
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Avg. Days to Rent</span>
+                        <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                    </div>
+                    <div class="stat-value">12</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-down"></i> -3 days improvement
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Charts -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <span class="chart-title">Revenue by Property</span>
+                        <select style="padding: 6px; border: 1px solid #e2e8f0; border-radius: 6px;">
+                            <option>This Month</option>
+                            <option>This Quarter</option>
+                            <option>This Year</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <span class="chart-title">Expense Breakdown</span>
+                        <select style="padding: 6px; border: 1px solid #e2e8f0; border-radius: 6px;">
+                            <option>This Month</option>
+                            <option>This Quarter</option>
+                            <option>This Year</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="expenseChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Reports -->
+            <div class="section-header">
+                <h2 class="section-title">Recent Reports</h2>
+                <a href="#" class="view-all-link">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Report Name</th>
+                            <th>Type</th>
+                            <th>Date Generated</th>
+                            <th>Period</th>
+                            <th>Size</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="report-name">Monthly Property Report - Jan 2026</span></td>
+                            <td><span class="report-type type-property">Property</span></td>
+                            <td>Feb 1, 2026</td>
+                            <td>Jan 1-31, 2026</td>
+                            <td>2.4 MB</td>
+                            <td>
+                                <button class="action-btn" title="View"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn" title="Download"><i class="fas fa-download"></i></button>
+                                <button class="action-btn" title="Share"><i class="fas fa-share-alt"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="report-name">Financial Summary Q1 2026</span></td>
+                            <td><span class="report-type type-financial">Financial</span></td>
+                            <td>Jan 15, 2026</td>
+                            <td>Q1 2026</td>
+                            <td>1.8 MB</td>
+                            <td>
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn"><i class="fas fa-download"></i></button>
+                                <button class="action-btn"><i class="fas fa-share-alt"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="report-name">Maintenance Summary - Jan 2026</span></td>
+                            <td><span class="report-type type-maintenance">Maintenance</span></td>
+                            <td>Feb 2, 2026</td>
+                            <td>Jan 1-31, 2026</td>
+                            <td>1.2 MB</td>
+                            <td>
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn"><i class="fas fa-download"></i></button>
+                                <button class="action-btn"><i class="fas fa-share-alt"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="report-name">Inspection Report - Ikoyi Properties</span></td>
+                            <td><span class="report-type type-inspection">Inspection</span></td>
+                            <td>Jan 28, 2026</td>
+                            <td>Jan 2026</td>
+                            <td>3.5 MB</td>
+                            <td>
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn"><i class="fas fa-download"></i></button>
+                                <button class="action-btn"><i class="fas fa-share-alt"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">4</button>
+                <button class="page-btn">5</button>
+                <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Toggle Sidebar on Mobile
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+        
+        // Close sidebar when clicking outside
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-menu-btn');
+            
+            if (window.innerWidth <= 768) {
+                if (!sidebar.contains(event.target) && !toggle.contains(event.target)) {
+                    sidebar.classList.remove('open');
+                }
+            }
+        });
+        
+        // Revenue Chart
+        const revenueCtx = document.getElementById('revenueChart')?.getContext('2d');
+        if (revenueCtx) {
+            new Chart(revenueCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Ikoyi', 'VI', 'Lekki', 'Ikeja', 'Surulere'],
+                    datasets: [{
+                        label: 'Revenue (₦)',
+                        data: [1200000, 980000, 850000, 720000, 650000],
+                        backgroundColor: '#0a5c5c',
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '₦' + value / 1000 + 'k';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Expense Chart
+        const expenseCtx = document.getElementById('expenseChart')?.getContext('2d');
+        if (expenseCtx) {
+            new Chart(expenseCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Maintenance', 'Utilities', 'Marketing', 'Management Fees', 'Other'],
+                    datasets: [{
+                        data: [35, 25, 15, 20, 5],
+                        backgroundColor: ['#0a5c5c', '#ffb347', '#ef4444', '#3b82f6', '#94a3b8'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

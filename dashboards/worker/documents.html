@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documents - CIL Worker</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== RESET & BASE (Complete from dashboard) ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Primary Colors */
+            --primary-teal: #0a5c5c;
+            --primary-teal-dark: #0e4f4f;
+            --primary-teal-light: rgba(10,92,92,0.1);
+            --secondary-gold: #ffb347;
+            --secondary-gold-dark: #f0a23c;
+            --secondary-gold-light: rgba(255,179,71,0.1);
+            
+            /* Neutral Colors */
+            --text-dark: #1e293b;
+            --text-darker: #0f172a;
+            --text-medium: #334155;
+            --text-light: #475569;
+            --text-lighter: #64748b;
+            --text-muted: #94a3b8;
+            
+            /* Background Colors */
+            --bg-light: #f8fafc;
+            --bg-lighter: #ffffff;
+            --bg-offwhite: #f1f5f9;
+            --bg-gray: #e2e8f0;
+            --bg-dark: #1e293b;
+            
+            /* Border Colors */
+            --border-light: #e2e8f0;
+            --border-medium: #cbd5e1;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.05);
+            --shadow-hover: 0 12px 20px -8px rgba(10,92,92,0.15);
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, #0a5c5c 0%, #0e4f4f 100%);
+            
+            /* Border Radius */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --radius-xxl: 40px;
+            --radius-full: 50px;
+            --radius-circle: 50%;
+            
+            /* Spacing */
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 40px;
+            --space-3xl: 48px;
+            --space-4xl: 60px;
+            
+            /* Font */
+            --font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--text-dark);
+            line-height: 1.5;
+            background-color: var(--bg-light);
+        }
+
+        /* ===== HEADER (Matches dashboard exactly) ===== */
+        .header {
+            background-color: var(--bg-lighter);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-md) var(--space-lg);
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-teal);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--secondary-gold);
+            font-weight: 500;
+            font-size: 14px;
+            margin-left: var(--space-sm);
+            background-color: #fff1e0;
+            padding: 4px var(--space-sm);
+            border-radius: 20px;
+        }
+
+        .logo a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: var(--space-xl);
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-teal);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-circle);
+            background-color: var(--primary-teal-light);
+            color: var(--primary-teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .user-name {
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .worker-badge {
+            background-color: var(--secondary-gold);
+            color: var(--text-darker);
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            color: var(--primary-teal);
+            cursor: pointer;
+        }
+
+        /* ===== DASHBOARD LAYOUT (Matches dashboard exactly) ===== */
+        .dashboard {
+            display: flex;
+            min-height: calc(100vh - 80px);
+        }
+
+        .sidebar {
+            width: 280px;
+            background-color: var(--bg-dark);
+            color: white;
+            position: fixed;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+            transition: all 0.2s;
+        }
+
+        .sidebar-header {
+            padding: var(--space-xl);
+            border-bottom: 1px solid #334155;
+        }
+
+        .sidebar-header h3 {
+            color: white;
+            font-size: 18px;
+            margin-bottom: var(--space-xs);
+        }
+
+        .sidebar-header p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .sidebar-menu {
+            padding: var(--space-md) 0;
+        }
+
+        .sidebar-item {
+            padding: var(--space-md) var(--space-xl);
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-item:hover {
+            background-color: #334155;
+            color: white;
+        }
+
+        .sidebar-item.active {
+            background-color: #334155;
+            color: white;
+            border-left-color: var(--secondary-gold);
+        }
+
+        .sidebar-item i {
+            width: 20px;
+            font-size: 18px;
+        }
+
+        .sidebar-item span {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .sidebar-divider {
+            height: 1px;
+            background-color: #334155;
+            margin: var(--space-md) var(--space-xl);
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: var(--space-xl);
+            background-color: var(--bg-light);
+        }
+
+        /* ===== TOP BAR (Matches dashboard exactly) ===== */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-xl);
+            background-color: white;
+            padding: var(--space-md) var(--space-xl);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-darker);
+        }
+
+        .page-title i {
+            color: var(--primary-teal);
+            margin-right: var(--space-sm);
+        }
+
+        .top-bar-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-lg);
+        }
+
+        .notification-icon {
+            position: relative;
+            color: var(--text-light);
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #ef4444;
+            color: white;
+            font-size: 10px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .date-display {
+            color: var(--text-lighter);
+            font-size: 14px;
+        }
+
+        /* ===== BUTTONS (From dashboard) ===== */
+        .btn-primary {
+            background-color: var(--primary-teal);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-teal-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary-teal);
+            color: var(--primary-teal);
+            padding: 10px 20px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-teal);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--text-lighter);
+            cursor: pointer;
+            font-size: 16px;
+            padding: var(--space-sm);
+            border-radius: var(--radius-circle);
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            background: var(--bg-light);
+            color: var(--primary-teal);
+        }
+
+        /* ===== DOCUMENT STATS (Like dashboard stat cards) ===== */
+        .document-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-lg);
+            margin-bottom: var(--space-xl);
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-circle);
+            background-color: var(--primary-teal-light);
+            color: var(--primary-teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .stat-info h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-darker);
+        }
+
+        .stat-info p {
+            color: var(--text-lighter);
+            font-size: 13px;
+        }
+
+        /* ===== DOCUMENT GRID (Enhanced) ===== */
+        .documents-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-lg);
+            margin-bottom: var(--space-xl);
+        }
+
+        .document-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .document-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .document-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+        }
+
+        .document-card.verified::before {
+            background-color: #10b981;
+        }
+
+        .document-card.pending::before {
+            background-color: #f59e0b;
+        }
+
+        .document-card.expired::before {
+            background-color: #ef4444;
+        }
+
+        .document-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-circle);
+            background-color: var(--primary-teal-light);
+            color: var(--primary-teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: var(--space-md);
+        }
+
+        .document-name {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--text-darker);
+            margin-bottom: var(--space-xs);
+        }
+
+        .document-meta {
+            color: var(--text-lighter);
+            font-size: 13px;
+            margin-bottom: var(--space-md);
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .document-meta i {
+            color: var(--primary-teal);
+            width: 16px;
+        }
+
+        .document-status {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: var(--space-md);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-verified {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-expired {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .document-expiry {
+            font-size: 12px;
+            color: var(--text-lighter);
+            margin-bottom: var(--space-md);
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .document-expiry i {
+            color: #ef4444;
+        }
+
+        .document-actions {
+            display: flex;
+            gap: var(--space-sm);
+            justify-content: flex-end;
+            border-top: 1px solid var(--border-light);
+            padding-top: var(--space-md);
+            margin-top: var(--space-xs);
+        }
+
+        /* ===== UPLOAD SECTION ===== */
+        .upload-section {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin-top: var(--space-xl);
+            border: 2px dashed var(--border-medium);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .upload-section:hover {
+            border-color: var(--primary-teal);
+            background: var(--bg-light);
+        }
+
+        .upload-icon {
+            font-size: 48px;
+            color: var(--primary-teal);
+            margin-bottom: var(--space-md);
+        }
+
+        .upload-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-darker);
+            margin-bottom: var(--space-xs);
+        }
+
+        .upload-desc {
+            color: var(--text-lighter);
+            font-size: 14px;
+            margin-bottom: var(--space-md);
+        }
+
+        .upload-note {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .document-stats,
+            .documents-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu, .user-name, .worker-badge {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .sidebar {
+                transform: translateX(-100%);
+                z-index: 1000;
+            }
+            
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .top-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--space-md);
+            }
+            
+            .document-stats,
+            .documents-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .document-actions {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Matches dashboard exactly) -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="dashboard.html">CIL WORKFORCE <span>WORKER</span></a>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="/public/index.html" class="nav-link">Home</a>
+                <a href="/public/jobs.html" class="nav-link">Jobs</a>
+                <a href="/public/about.html" class="nav-link">About</a>
+                <a href="/public/contact.html" class="nav-link">Contact</a>
+            </nav>
+            
+            <div class="user-menu">
+                <span class="worker-badge">Level 3</span>
+                <span class="user-name">Aisha Mohammed</span>
+                <div class="user-avatar">AM</div>
+            </div>
+            
+            <div class="mobile-menu-btn" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Dashboard -->
+    <div class="dashboard">
+        <!-- Sidebar (Matches dashboard exactly) -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>Aisha Mohammed</h3>
+                <p>Housekeeper • Level 3</p>
+            </div>
+            
+            <div class="sidebar-menu">
+                <a href="dashboard.html" class="sidebar-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="shifts.html" class="sidebar-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>My Shifts</span>
+                    <span style="background: #ffb347; color: #1e293b; padding: 2px 8px; border-radius: 20px; font-size: 11px; margin-left: auto;">3</span>
+                </a>
+                <a href="earnings.html" class="sidebar-item">
+                    <i class="fas fa-wallet"></i>
+                    <span>Earnings</span>
+                </a>
+                <a href="timesheet.html" class="sidebar-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Timesheet</span>
+                </a>
+                <a href="documents.html" class="sidebar-item active">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Documents</span>
+                </a>
+                <a href="training.html" class="sidebar-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Training</span>
+                </a>
+                
+                <div class="sidebar-divider"></div>
+                
+                <a href="profile.html" class="sidebar-item">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="settings.html" class="sidebar-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="/public/index.html" class="sidebar-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar (Matches dashboard exactly) -->
+            <div class="top-bar">
+                <h1 class="page-title">
+                    <i class="fas fa-file-alt"></i> My Documents
+                </h1>
+                
+                <div class="top-bar-actions">
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">2</span>
+                    </div>
+                    <div class="date-display">
+                        <i class="far fa-calendar"></i> Feb 16, 2026
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Document Stats -->
+            <div class="document-stats">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-file-alt"></i></div>
+                    <div class="stat-info">
+                        <h3>8</h3>
+                        <p>Total Documents</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="stat-info">
+                        <h3>5</h3>
+                        <p>Verified</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                    <div class="stat-info">
+                        <h3>3</h3>
+                        <p>Pending</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Documents Grid -->
+            <div class="documents-grid">
+                <!-- Document 1 - Verified -->
+                <div class="document-card verified">
+                    <div class="document-icon"><i class="fas fa-id-card"></i></div>
+                    <h3 class="document-name">National ID (NIN)</h3>
+                    <div class="document-meta">
+                        <i class="fas fa-fingerprint"></i> NIN: 12345678901
+                    </div>
+                    <div class="document-meta">
+                        <i class="fas fa-calendar-alt"></i> Uploaded: Jan 15, 2026
+                    </div>
+                    <span class="document-status status-verified">
+                        <i class="fas fa-check-circle"></i> Verified
+                    </span>
+                    <div class="document-expiry">
+                        <i class="fas fa-clock"></i> Expires: Jan 15, 2031
+                    </div>
+                    <div class="document-actions">
+                        <button class="action-btn" title="View"><i class="fas fa-eye"></i></button>
+                        <button class="action-btn" title="Download"><i class="fas fa-download"></i></button>
+                        <button class="action-btn" title="Share"><i class="fas fa-share-alt"></i></button>
+                    </div>
+                </div>
+                
+                <!-- Document 2 - Verified -->
+                <div class="document-card verified">
+                    <div class="document-icon"><i class="fas fa-university"></i></div>
+                    <h3 class="document-name">BVN</h3>
+                    <div class="document-meta">
+                        <i class="fas fa-fingerprint"></i> BVN: 22334455667
+                    </div>
+                    <div class="document-meta">
+                        <i class="fas fa-calendar-alt"></i> Uploaded: Jan 15, 2026
+                    </div>
+                    <span class="document-status status-verified">
+                        <i class="fas fa-check-circle"></i> Verified
+                    </span>
+                    <div class="document-expiry">
+                        <i class="fas fa-infinity"></i> Lifetime
+                    </div>
+                    <div class="document-actions">
+                        <button class="action-btn"><i class="fas fa-eye"></i></button>
+                        <button class="action-btn"><i class="fas fa-download"></i></button>
+                        <button class="action-btn"><i class="fas fa-share-alt"></i></button>
+                    </div>
+                </div>
+                
+                <!-- Document 3 - Verified -->
+                <div class="document-card verified">
+                    <div class="document-icon"><i class="fas fa-passport"></i></div>
+                    <h3 class="document-name">International Passport</h3>
+                    <div class="document-meta">
+                        <i class="fas fa-hashtag"></i> Passport No: A01234567
+                    </div>
+                    <div class="document-meta">
+                        <i class="fas fa-calendar-alt"></i> Uploaded: Dec 10, 2025
+                    </div>
+                    <span class="document-status status-verified">
+                        <i class="fas fa-check-circle"></i> Verified
+                    </span>
+                    <div class="document-expiry">
+                        <i class="fas fa-clock"></i> Expires: Dec 10, 2030
+                    </div>
+                    <div class="document-actions">
+                        <button class="action-btn"><i class="fas fa-eye"></i></button>
+                        <button class="action-btn"><i class="fas fa-download"></i></button>
+                        <button class="action-btn"><i class="fas fa-share-alt"></i></button>
+                    </div>
+                </div>
+                
+                <!-- Document 4 - Verified -->
+                <div class="document-card verified">
+                    <div class="document-icon"><i class="fas fa-car"></i></div>
+                    <h3 class="document-name">Driver's License</h3>
+                    <div class="document-meta">
+                        <i class="fas fa-hashtag"></i> License No: LA123456
+                    </div>
+                    <div class="document-meta">
+                        <i class="fas fa-calendar-alt"></i> Uploaded: Nov 5, 2025
+                    </div>
+                    <span class="document-status status-verified">
+                        <i class="fas fa-check-circle"></i> Verified
+                    </span>
+                    <div class="document-expiry">
+                        <i class="fas fa-clock"></i> Expires: Nov 5, 2028
+                    </div>
+                    <div class="document-actions">
+                        <button class="action-btn"><i class="fas fa-eye"></i></button>
+                        <button class="action-btn"><i class="fas fa-download"></i></button>
+                        <button class="action-btn"><i class="fas fa-share-alt"></i></button>
+                    </div>
+                </div>
+                
+                <!-- Document 5 - Pending -->
+                <div class="document-card pending">
+                    <div class="document-icon"><i class="fas fa-certificate"></i></div>
+                    <h3 class="document-name">Training Certificate</h3>
+                    <div class="document-meta">
+                        <i class="fas fa-graduation-cap"></i> Housekeeping Level 2
+                    </div>
+                    <div class="document-meta">
+                        <i class="fas fa-calendar-alt"></i> Uploaded: Feb 1, 2026
+                    </div>
+                    <span class="document-status status-pending">
+                        <i class="fas fa-clock"></i> Pending Verification
+                    </span>
+                    <div class="document-expiry">
+                        <i class="fas fa-info-circle"></i> Under review
+                    </div>
+                    <div class="document-actions">
+                        <button class="action-btn"><i class="fas fa-eye"></i></button>
+                        <button class="action-btn"><i class="fas fa-edit"></i></button>
+                        <button class="action-btn"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+                
+                <!-- Document 6 - Pending -->
+                <div class="document-card pending">
+                    <div class="document-icon"><i class="fas fa-heartbeat"></i></div>
+                    <h3 class="document-name">Medical Certificate</h3>
+                    <div class="document-meta">
+                        <i class="fas fa-hospital"></i> General Hospital
+                    </div>
+                    <div class="document-meta">
+                        <i class="fas fa-calendar-alt"></i> Uploaded: Feb 10, 2026
+                    </div>
+                    <span class="document-status status-pending">
+                        <i class="fas fa-clock"></i> Pending Verification
+                    </span>
+                    <div class="document-expiry">
+                        <i class="fas fa-clock"></i> Expires: Feb 10, 2027
+                    </div>
+                    <div class="document-actions">
+                        <button class="action-btn"><i class="fas fa-eye"></i></button>
+                        <button class="action-btn"><i class="fas fa-edit"></i></button>
+                        <button class="action-btn"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+                
+                <!-- Document 7 - Pending -->
+                <div class="document-card pending">
+                    <div class="document-icon"><i class="fas fa-building"></i></div>
+                    <h3 class="document-name">Proof of Address</h3>
+                    <div class="document-meta">
+                        <i class="fas fa-map-marker-alt"></i> Utility Bill
+                    </div>
+                    <div class="document-meta">
+                        <i class="fas fa-calendar-alt"></i> Uploaded: Feb 15, 2026
+                    </div>
+                    <span class="document-status status-pending">
+                        <i class="fas fa-clock"></i> Pending Verification
+                    </span>
+                    <div class="document-expiry">
+                        <i class="fas fa-clock"></i> Under review
+                    </div>
+                    <div class="document-actions">
+                        <button class="action-btn"><i class="fas fa-eye"></i></button>
+                        <button class="action-btn"><i class="fas fa-edit"></i></button>
+                        <button class="action-btn"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+                
+                <!-- Document 8 - Verified -->
+                <div class="document-card verified">
+                    <div class="document-icon"><i class="fas fa-id-badge"></i></div>
+                    <h3 class="document-name">CIL Worker ID</h3>
+                    <div class="document-meta">
+                        <i class="fas fa-hashtag"></i> ID: CIL-W-2026-0123
+                    </div>
+                    <div class="document-meta">
+                        <i class="fas fa-calendar-alt"></i> Issued: Jan 15, 2026
+                    </div>
+                    <span class="document-status status-verified">
+                        <i class="fas fa-check-circle"></i> Active
+                    </span>
+                    <div class="document-expiry">
+                        <i class="fas fa-clock"></i> Expires: Jan 15, 2027
+                    </div>
+                    <div class="document-actions">
+                        <button class="action-btn"><i class="fas fa-eye"></i></button>
+                        <button class="action-btn"><i class="fas fa-download"></i></button>
+                        <button class="action-btn"><i class="fas fa-print"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Upload New Document Section -->
+            <div class="upload-section" onclick="alert('Upload document form would open')">
+                <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <h3 class="upload-title">Upload New Document</h3>
+                <p class="upload-desc">Click to upload or drag and drop</p>
+                <p class="upload-note">Supported formats: PDF, JPG, PNG (Max 5MB)</p>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        // Toggle Sidebar on Mobile (Matches dashboard exactly)
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+        
+        // Close sidebar when clicking outside
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-menu-btn');
+            
+            if (window.innerWidth <= 768) {
+                if (!sidebar.contains(event.target) && !toggle.contains(event.target)) {
+                    sidebar.classList.remove('open');
+                }
+            }
+        });
+        
+        // Document action handlers
+        document.querySelectorAll('.action-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const action = this.querySelector('i').className;
+                
+                if (action.includes('fa-eye')) {
+                    alert('Viewing document...');
+                } else if (action.includes('fa-download')) {
+                    alert('Downloading document...');
+                } else if (action.includes('fa-share-alt')) {
+                    alert('Share options would appear');
+                } else if (action.includes('fa-edit')) {
+                    alert('Edit document details');
+                } else if (action.includes('fa-trash')) {
+                    if (confirm('Are you sure you want to delete this document?')) {
+                        alert('Document deleted');
+                    }
+                } else if (action.includes('fa-print')) {
+                    alert('Printing document...');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

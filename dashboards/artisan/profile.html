@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Artisan</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-teal: #0a5c5c;
+            --primary-teal-dark: #0e4f4f;
+            --primary-teal-light: rgba(10,92,92,0.1);
+            --secondary-gold: #ffb347;
+            --secondary-gold-dark: #f0a23c;
+            --secondary-gold-light: rgba(255,179,71,0.1);
+            
+            --text-dark: #1e293b;
+            --text-darker: #0f172a;
+            --text-medium: #334155;
+            --text-light: #475569;
+            --text-lighter: #64748b;
+            --text-muted: #94a3b8;
+            
+            --bg-light: #f8fafc;
+            --bg-lighter: #ffffff;
+            --bg-offwhite: #f1f5f9;
+            --bg-gray: #e2e8f0;
+            --bg-dark: #1e293b;
+            
+            --border-light: #e2e8f0;
+            --border-medium: #cbd5e1;
+            
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05);
+            --shadow-hover: 0 12px 20px -8px rgba(10,92,92,0.15);
+            
+            --gradient-primary: linear-gradient(135deg, var(--primary-teal) 0%, var(--primary-teal-dark) 100%);
+            
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --radius-full: 50px;
+            --radius-circle: 50%;
+            
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 40px;
+            --space-3xl: 48px;
+            
+            --font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--text-dark);
+            line-height: 1.5;
+            background-color: var(--bg-light);
+        }
+        
+        /* Header, Sidebar styles (same) */
+        .header { background-color: white; box-shadow: 0 1px 3px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
+        .header-container { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; max-width: 1280px; margin: 0 auto; }
+        .logo { font-size: 24px; font-weight: 800; color: #0a5c5c; text-decoration: none; }
+        .logo span { color: #ffb347; font-weight: 500; font-size: 14px; margin-left: 8px; background-color: #fff1e0; padding: 4px 8px; border-radius: 20px; }
+        .user-menu { display: flex; align-items: center; gap: 24px; }
+        .user-avatar { width: 40px; height: 40px; border-radius: 50%; background-color: rgba(10,92,92,0.1); color: #0a5c5c; display: flex; align-items: center; justify-content: center; font-weight: 700; cursor: pointer; }
+        .mobile-menu-btn { display: none; font-size: 24px; color: #0a5c5c; cursor: pointer; }
+        
+        .dashboard { display: flex; min-height: calc(100vh - 80px); }
+        
+        .sidebar {
+            width: 280px;
+            background-color: white;
+            border-right: 1px solid #e2e8f0;
+            position: fixed;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+            transition: transform 0.3s ease;
+        }
+        .sidebar-header { padding: 24px; border-bottom: 1px solid #e2e8f0; }
+        .sidebar-header h3 { font-size: 16px; color: #64748b; }
+        .verification-badge { display: inline-block; background-color: rgba(255,179,71,0.1); color: #f0a23c; padding: 4px 12px; border-radius: 50px; font-size: 12px; font-weight: 600; margin-top: 8px; }
+        .sidebar-menu { list-style: none; padding: 16px 0; }
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        .sidebar-link:hover { background-color: rgba(10,92,92,0.1); color: #0a5c5c; }
+        .sidebar-link.active { background-color: rgba(10,92,92,0.1); color: #0a5c5c; border-left-color: #0a5c5c; font-weight: 600; }
+        .sidebar-link i { width: 20px; font-size: 18px; }
+        .sidebar-link .badge { margin-left: auto; background-color: #ef4444; color: white; font-size: 11px; padding: 2px 6px; border-radius: 10px; }
+        .sidebar-divider { height: 1px; background: #e2e8f0; margin: 16px 24px; }
+        
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 32px;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .page-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        
+        /* Button Styles */
+        .btn-primary {
+            background-color: #0a5c5c;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            background-color: #0e4f4f;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid #0a5c5c;
+            color: #0a5c5c;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-outline:hover {
+            background-color: #0a5c5c;
+            color: white;
+        }
+        
+        /* Profile Container */
+        .profile-container {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        
+        /* Profile Header */
+        .profile-header {
+            display: flex;
+            gap: 32px;
+            margin-bottom: 40px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid #e2e8f0;
+            align-items: center;
+        }
+        
+        .profile-avatar-large {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: rgba(10,92,92,0.1);
+            color: #0a5c5c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: 700;
+            position: relative;
+        }
+        
+        .avatar-upload {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: #0a5c5c;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 3px solid white;
+        }
+        
+        .profile-title h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 4px;
+        }
+        
+        .profile-title p {
+            color: #64748b;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .rating-badge {
+            background-color: #ffb347;
+            color: #1e293b;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        /* Form Sections */
+        .form-section {
+            margin-bottom: 32px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0a5c5c;
+            margin-bottom: 20px;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+        
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: #334155;
+            font-size: 14px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #0a5c5c;
+            box-shadow: 0 0 0 3px rgba(10,92,92,0.1);
+        }
+        
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+        }
+        
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        /* Skills Tags */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .skill-tag {
+            background-color: #f1f5f9;
+            color: #334155;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .skill-tag i {
+            color: #ef4444;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .add-skill {
+            background-color: rgba(10,92,92,0.1);
+            color: #0a5c5c;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            cursor: pointer;
+            border: 1px dashed #0a5c5c;
+        }
+        
+        /* Certifications */
+        .cert-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 12px;
+            margin-bottom: 8px;
+        }
+        .cert-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background-color: rgba(10,92,92,0.1);
+            color: #0a5c5c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        .cert-info {
+            flex: 1;
+        }
+        .cert-name {
+            font-weight: 500;
+        }
+        .cert-date {
+            color: #64748b;
+            font-size: 12px;
+        }
+        
+        /* Form Actions */
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 16px;
+            margin-top: 32px;
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+            .sidebar { transform: translateX(-100%); z-index: 99; }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-left: 0; }
+            .profile-header { flex-direction: column; text-align: center; }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-group.full-width { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="dashboard.html" class="logo">CIL WORKFORCE <span>Artisan</span></a>
+            
+            <div class="user-menu">
+                <div class="user-avatar" onclick="window.location.href='profile.html'">JM</div>
+            </div>
+            
+            <div class="mobile-menu-btn" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Dashboard -->
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>ARTISAN</h3>
+                <span class="verification-badge"><i class="fas fa-check-circle"></i> Level 4 Verified</span>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="sidebar-item">
+                    <a href="dashboard.html" class="sidebar-link">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="jobs.html" class="sidebar-link">
+                        <i class="fas fa-briefcase"></i> Available Jobs
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="portfolio.html" class="sidebar-link">
+                        <i class="fas fa-images"></i> My Portfolio
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="earnings.html" class="sidebar-link">
+                        <i class="fas fa-wallet"></i> Earnings
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="tools.html" class="sidebar-link">
+                        <i class="fas fa-tools"></i> Tools & Equipment
+                    </a>
+                </li>
+                
+                <div class="sidebar-divider"></div>
+                
+                <li class="sidebar-item">
+                    <a href="profile.html" class="sidebar-link active">
+                        <i class="fas fa-user"></i> My Profile
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="settings.html" class="sidebar-link">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </li>
+            </ul>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">My Profile</h1>
+                <div>
+                    <span class="rating-badge"><i class="fas fa-star"></i> 4.9 (18 reviews)</span>
+                </div>
+            </div>
+            
+            <div class="profile-container">
+                <!-- Profile Header -->
+                <div class="profile-header">
+                    <div class="profile-avatar-large">
+                        JM
+                        <div class="avatar-upload" onclick="document.getElementById('avatarInput').click()">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <input type="file" id="avatarInput" style="display: none;" accept="image/*">
+                    </div>
+                    <div class="profile-title">
+                        <h2>John Mensah</h2>
+                        <p><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria • Member since Jan 2025</p>
+                    </div>
+                </div>
+                
+                <form id="profileForm">
+                    <!-- Personal Information -->
+                    <div class="form-section">
+                        <h3 class="section-title">Personal Information</h3>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>First Name *</label>
+                                <input type="text" class="form-control" value="John" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Last Name *</label>
+                                <input type="text" class="form-control" value="Mensah" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Email Address *</label>
+                                <input type="email" class="form-control" value="john.mensah@example.com" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Phone Number *</label>
+                                <input type="tel" class="form-control" value="+234 803 456 7890" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Date of Birth</label>
+                                <input type="date" class="form-control" value="1985-05-15">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Gender</label>
+                                <select class="form-control">
+                                    <option value="male" selected>Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Address Information -->
+                    <div class="form-section">
+                        <h3 class="section-title">Address</h3>
+                        
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label>Street Address</label>
+                                <input type="text" class="form-control" value="25 Adeola Odeku Street, Victoria Island">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" class="form-control" value="Lagos">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>State</label>
+                                <select class="form-control">
+                                    <option value="lagos" selected>Lagos</option>
+                                    <option value="abuja">Abuja (FCT)</option>
+                                    <option value="ogun">Ogun</option>
+                                    <option value="rivers">Rivers</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>LGA</label>
+                                <input type="text" class="form-control" value="Ikeja">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Nearest Landmark</label>
+                                <input type="text" class="form-control" value="Beside Mega Plaza">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Professional Information -->
+                    <div class="form-section">
+                        <h3 class="section-title">Professional Information</h3>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Trade/Specialization</label>
+                                <select class="form-control">
+                                    <option value="carpenter" selected>Carpenter</option>
+                                    <option value="plumber">Plumber</option>
+                                    <option value="electrician">Electrician</option>
+                                    <option value="painter">Painter</option>
+                                    <option value="mason">Mason</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Years of Experience</label>
+                                <select class="form-control">
+                                    <option value="10" selected>10+ years</option>
+                                    <option value="5">5-10 years</option>
+                                    <option value="3">3-5 years</option>
+                                    <option value="1">1-3 years</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group full-width">
+                                <label>Skills & Specialties</label>
+                                <div class="skills-container">
+                                    <span class="skill-tag">Custom Furniture <i class="fas fa-times"></i></span>
+                                    <span class="skill-tag">Cabinet Making <i class="fas fa-times"></i></span>
+                                    <span class="skill-tag">Wood Finishing <i class="fas fa-times"></i></span>
+                                    <span class="skill-tag">Restoration <i class="fas fa-times"></i></span>
+                                    <span class="skill-tag">Joinery <i class="fas fa-times"></i></span>
+                                    <span class="add-skill"><i class="fas fa-plus"></i> Add Skill</span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group full-width">
+                                <label>Professional Bio</label>
+                                <textarea class="form-control" rows="4">Master carpenter with over 10 years of experience specializing in custom furniture, kitchen cabinets, and home renovations. Known for attention to detail and quality craftsmanship.</textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Certifications -->
+                    <div class="form-section">
+                        <h3 class="section-title">Certifications & Training</h3>
+                        
+                        <div class="cert-item">
+                            <div class="cert-icon"><i class="fas fa-certificate"></i></div>
+                            <div class="cert-info">
+                                <div class="cert-name">Advanced Carpentry Certification</div>
+                                <div class="cert-date">Lagos State Technical College • 2023</div>
+                            </div>
+                            <i class="fas fa-edit" style="color: #64748b; cursor: pointer;"></i>
+                        </div>
+                        
+                        <div class="cert-item">
+                            <div class="cert-icon"><i class="fas fa-certificate"></i></div>
+                            <div class="cert-info">
+                                <div class="cert-name">Safety & Compliance Training</div>
+                                <div class="cert-date">OSHAssociation • 2024</div>
+                            </div>
+                            <i class="fas fa-edit" style="color: #64748b; cursor: pointer;"></i>
+                        </div>
+                        
+                        <button class="btn-outline" style="margin-top: 10px;"><i class="fas fa-plus"></i> Add Certification</button>
+                    </div>
+                    
+                    <!-- Languages -->
+                    <div class="form-section">
+                        <h3 class="section-title">Languages</h3>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Language</label>
+                                <input type="text" class="form-control" value="English">
+                            </div>
+                            <div class="form-group">
+                                <label>Proficiency</label>
+                                <select class="form-control">
+                                    <option value="fluent" selected>Fluent</option>
+                                    <option value="intermediate">Intermediate</option>
+                                    <option value="basic">Basic</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Language</label>
+                                <input type="text" class="form-control" value="Yoruba">
+                            </div>
+                            <div class="form-group">
+                                <label>Proficiency</label>
+                                <select class="form-control">
+                                    <option value="fluent">Fluent</option>
+                                    <option value="intermediate" selected>Intermediate</option>
+                                    <option value="basic">Basic</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button type="button" class="btn-outline" onclick="window.location.href='dashboard.html'">Cancel</button>
+                        <button type="submit" class="btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+        
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                window.location.href = '/login.html';
+            }
+        }
+        
+        // Handle form submission
+        document.getElementById('profileForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Profile updated successfully!');
+        });
+        
+        // Handle avatar upload
+        document.getElementById('avatarInput')?.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                alert('Avatar selected: ' + file.name);
+            }
+        });
+        
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-menu-btn');
+            
+            if (window.innerWidth <= 768) {
+                if (!sidebar.contains(event.target) && !toggle.contains(event.target)) {
+                    sidebar.classList.remove('open');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

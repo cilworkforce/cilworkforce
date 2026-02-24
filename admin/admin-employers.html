@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employer Management - CIL Workforce Admin</title>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-teal: #0a5c5c;
+            --primary-teal-dark: #0e4f4f;
+            --primary-teal-light: rgba(10,92,92,0.1);
+            --secondary-gold: #ffb347;
+            --secondary-gold-dark: #f0a23c;
+            
+            --text-dark: #1e293b;
+            --text-darker: #0f172a;
+            --text-medium: #334155;
+            --text-light: #475569;
+            --text-lighter: #64748b;
+            --text-muted: #94a3b8;
+            
+            --bg-light: #f8fafc;
+            --bg-lighter: #ffffff;
+            --bg-offwhite: #f1f5f9;
+            --bg-gray: #e2e8f0;
+            --bg-dark: #1e293b;
+            --bg-darker: #334155;
+            
+            --border-light: #e2e8f0;
+            --border-medium: #cbd5e1;
+            
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1);
+            
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --radius-full: 50px;
+            --radius-circle: 50%;
+            
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 40px;
+            
+            --font-family: 'Inter', sans-serif;
+            --transition-fast: 0.2s;
+        }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--text-dark);
+            line-height: 1.5;
+            background: var(--bg-light);
+        }
+
+        /* Admin Container */
+        .admin-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 260px;
+            background: var(--bg-dark);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            transition: transform 0.3s;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: var(--space-xl);
+            border-bottom: 1px solid var(--bg-darker);
+        }
+
+        .sidebar-header h2 {
+            color: white;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .sidebar-header span {
+            background: #dc2626;
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .sidebar-menu {
+            padding: var(--space-lg) 0;
+        }
+
+        .sidebar-item {
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: all var(--transition-fast);
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-item:hover {
+            background: var(--bg-darker);
+            color: white;
+        }
+
+        .sidebar-item.active {
+            background: var(--bg-darker);
+            color: white;
+            border-left-color: var(--secondary-gold);
+        }
+
+        .sidebar-item i {
+            width: 20px;
+            font-size: 16px;
+        }
+
+        .sidebar-footer {
+            padding: var(--space-lg) var(--space-xl);
+            border-top: 1px solid var(--bg-darker);
+            margin-top: 20px;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            flex: 1;
+            margin-left: 260px;
+            padding: var(--space-xl);
+        }
+
+        /* ===== TOP BAR ===== */
+        .top-bar {
+            background: var(--bg-lighter);
+            padding: var(--space-md) var(--space-xl);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-xl);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-darker);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .page-title i {
+            color: var(--primary-teal);
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .notification-badge {
+            position: relative;
+            cursor: pointer;
+            color: var(--text-lighter);
+            font-size: 18px;
+        }
+
+        .notification-badge::after {
+            content: '3';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #dc2626;
+            color: white;
+            font-size: 10px;
+            width: 16px;
+            height: 16px;
+            border-radius: var(--radius-circle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .admin-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-teal);
+            border-radius: var(--radius-circle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* ===== HORIZONTAL NAVIGATION ===== */
+        .top-nav {
+            background: var(--bg-lighter);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-lg);
+            padding: var(--space-sm) var(--space-md);
+            box-shadow: var(--shadow-sm);
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .nav-menu-horizontal {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            list-style: none;
+        }
+
+        .nav-item-horizontal {
+            display: inline-block;
+        }
+
+        .nav-link-horizontal {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: var(--radius-full);
+            transition: all var(--transition-fast);
+        }
+
+        .nav-link-horizontal i {
+            font-size: 14px;
+        }
+
+        .nav-link-horizontal:hover {
+            background: var(--bg-light);
+            color: var(--primary-teal);
+        }
+
+        .nav-link-horizontal.active {
+            background: var(--primary-teal-light);
+            color: var(--primary-teal);
+            font-weight: 600;
+        }
+
+        .nav-divider {
+            width: 1px;
+            height: 24px;
+            background: var(--border-light);
+            margin: 0 var(--space-xs);
+        }
+
+        /* ===== STATS GRID ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--bg-lighter);
+            padding: var(--space-xl);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition-fast);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .stat-title {
+            color: var(--text-lighter);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .stat-icon.total { background: var(--primary-teal-light); color: var(--primary-teal); }
+        .stat-icon.active { background: #dcfce7; color: #16a34a; }
+        .stat-icon.pending { background: #fff3cd; color: #d97706; }
+        .stat-icon.revenue { background: #fee2e2; color: #dc2626; }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-darker);
+            margin-bottom: 4px;
+        }
+
+        .stat-change {
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .stat-change.positive { color: #10b981; }
+        .stat-change.negative { color: #ef4444; }
+
+        /* ===== FILTERS ===== */
+        .filters-bar {
+            background: var(--bg-lighter);
+            padding: var(--space-lg) var(--space-xl);
+            border-radius: var(--radius-md);
+            margin-bottom: 20px;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 10px 16px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-family: var(--font-family);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-teal);
+        }
+
+        .filter-select {
+            padding: 10px 16px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            background: var(--bg-lighter);
+            min-width: 140px;
+            font-family: var(--font-family);
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 500;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all var(--transition-fast);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-family);
+        }
+
+        .btn-primary {
+            background: var(--primary-teal);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-teal-dark);
+        }
+
+        .btn-outline {
+            background: white;
+            border: 1px solid var(--border-light);
+            color: var(--text-light);
+        }
+
+        .btn-outline:hover {
+            background: var(--bg-light);
+            border-color: var(--border-medium);
+        }
+
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn-warning {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #d97706;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        /* ===== TABLES ===== */
+        .table-container {
+            background: var(--bg-lighter);
+            border-radius: var(--radius-md);
+            padding: var(--space-xl);
+            box-shadow: var(--shadow-sm);
+            overflow-x: auto;
+            margin-bottom: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-lg);
+        }
+
+        .section-title {
+            font-weight: 600;
+            color: var(--text-darker);
+            font-size: 18px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 12px 8px;
+            color: var(--text-lighter);
+            font-weight: 500;
+            font-size: 12px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        td {
+            padding: 16px 8px;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 14px;
+        }
+
+        .company-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .company-logo {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-teal-light);
+            border-radius: var(--radius-circle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-teal);
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .company-logo.sm {
+            width: 32px;
+            height: 32px;
+            font-size: 14px;
+        }
+
+        .company-name {
+            font-weight: 600;
+            color: var(--text-darker);
+        }
+
+        .company-email {
+            font-size: 12px;
+            color: var(--text-lighter);
+        }
+
+        .contact-person {
+            font-size: 13px;
+            color: var(--text-medium);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-active { background: #dcfce7; color: #166534; }
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-suspended { background: #fee2e2; color: #991b1b; }
+        .status-verified { background: #dbeafe; color: #1e40af; }
+
+        .industry-badge {
+            background: var(--bg-offwhite);
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .verification-level {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            background: var(--primary-teal-light);
+            color: var(--primary-teal);
+            font-weight: 500;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--text-lighter);
+            cursor: pointer;
+            margin: 0 4px;
+            font-size: 14px;
+            transition: color var(--transition-fast);
+        }
+
+        .action-btn:hover {
+            color: var(--primary-teal);
+        }
+
+        .action-btn.edit:hover { color: var(--primary-teal); }
+        .action-btn.view:hover { color: var(--secondary-gold); }
+        .action-btn.delete:hover { color: #dc2626; }
+        .action-btn.approve:hover { color: #10b981; }
+        .action-btn.suspend:hover { color: #f59e0b; }
+
+        /* ===== PAGINATION ===== */
+        .pagination {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .page-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            background: white;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .page-btn:hover {
+            border-color: var(--primary-teal);
+            color: var(--primary-teal);
+        }
+
+        .page-btn.active {
+            background: var(--primary-teal);
+            color: white;
+            border-color: var(--primary-teal);
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-2xl);
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-xl);
+        }
+
+        .modal-header h3 {
+            font-size: 20px;
+            color: var(--text-darker);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--text-lighter);
+        }
+
+        .modal-body {
+            margin-bottom: var(--space-xl);
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        /* ===== FORM ELEMENTS ===== */
+        .form-group {
+            margin-bottom: var(--space-lg);
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: var(--space-sm);
+            color: var(--text-medium);
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            font-family: var(--font-family);
+            font-size: 14px;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-teal);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-md);
+        }
+
+        /* ===== EMPLOYER STATS ===== */
+        .employer-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .employer-stat-item {
+            background: var(--bg-light);
+            padding: 12px;
+            border-radius: var(--radius-md);
+            text-align: center;
+        }
+
+        .employer-stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-teal);
+        }
+
+        .employer-stat-label {
+            font-size: 12px;
+            color: var(--text-lighter);
+        }
+
+        /* ===== JOB LIST MINI ===== */
+        .job-list-mini {
+            margin-top: 16px;
+        }
+
+        .job-item-mini {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border-light);
+        }
+
+        .job-item-mini:last-child {
+            border-bottom: none;
+        }
+
+        .job-title-mini {
+            font-weight: 500;
+            font-size: 13px;
+        }
+
+        .job-status-mini {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+        }
+
+        /* ===== QUICK ACTIONS ===== */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 24px;
+        }
+
+        .action-card {
+            background: var(--bg-lighter);
+            padding: var(--space-xl);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .action-card h3 {
+            font-size: 16px;
+            margin-bottom: 16px;
+        }
+
+        .filter-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-tag {
+            background: var(--bg-offwhite);
+            padding: 6px 12px;
+            border-radius: var(--radius-full);
+            font-size: 13px;
+            cursor: pointer;
+            transition: background var(--transition-fast);
+        }
+
+        .filter-tag:hover {
+            background: var(--primary-teal-light);
+            color: var(--primary-teal);
+        }
+
+        .filter-tag.active {
+            background: var(--primary-teal);
+            color: white;
+        }
+
+        /* ===== MOBILE MENU BUTTON ===== */
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            color: var(--primary-teal);
+            cursor: pointer;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .employer-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .top-nav {
+                display: none; /* Hide horizontal nav on mobile to save space */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar (Vertical Menu) -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>
+                    <i class="fas fa-briefcase" style="color: var(--secondary-gold);"></i>
+                    CIL ADMIN
+                </h2>
+                <span>v2.0</span>
+            </div>
+            
+            <div class="sidebar-menu">
+                <a href="admin-dashboard.html" class="sidebar-item">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="admin-users.html" class="sidebar-item">
+                    <i class="fas fa-users"></i>
+                    <span>Users</span>
+                </a>
+                <a href="admin-workers.html" class="sidebar-item">
+                    <i class="fas fa-hard-hat"></i>
+                    <span>Workers</span>
+                </a>
+                <a href="admin-employers.html" class="sidebar-item active">
+                    <i class="fas fa-building"></i>
+                    <span>Employers</span>
+                </a>
+                <a href="admin-vendors.html" class="sidebar-item">
+                    <i class="fas fa-truck"></i>
+                    <span>Vendors</span>
+                </a>
+                <a href="admin-staff.html" class="sidebar-item">
+                    <i class="fas fa-user-tie"></i>
+                    <span>Staff</span>
+                </a>
+                <a href="admin-verification.html" class="sidebar-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Verification</span>
+                </a>
+                <a href="admin-contracts.html" class="sidebar-item">
+                    <i class="fas fa-file-signature"></i>
+                    <span>Contracts</span>
+                </a>
+                <a href="admin-payments.html" class="sidebar-item">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Payments</span>
+                </a>
+                <a href="admin-reports.html" class="sidebar-item">
+                    <i class="fas fa-flag"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="admin-audit.html" class="sidebar-item">
+                    <i class="fas fa-history"></i>
+                    <span>Audit Log</span>
+                </a>
+                <a href="admin-settings.html" class="sidebar-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </div>
+            
+            <div class="sidebar-footer">
+                <a href="index.html" class="sidebar-item" style="padding-left: 24px;">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Horizontal Top Navigation -->
+            <div class="top-nav">
+                <ul class="nav-menu-horizontal">
+                    <li class="nav-item-horizontal">
+                        <a href="admin-dashboard.html" class="nav-link-horizontal ">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-users.html" class="nav-link-horizontal">
+                            <i class="fas fa-users"></i>
+                            <span>Users</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-workers.html" class="nav-link-horizontal">
+                            <i class="fas fa-hard-hat"></i>
+                            <span>Workers</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-employers.html" class="nav-link-horizontal active">
+                            <i class="fas fa-building"></i>
+                            <span>Employers</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-vendors.html" class="nav-link-horizontal">
+                            <i class="fas fa-truck"></i>
+                            <span>Vendors</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-staff.html" class="nav-link-horizontal">
+                            <i class="fas fa-user-tie"></i>
+                            <span>Staff</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-verification.html" class="nav-link-horizontal">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Verification</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-contracts.html" class="nav-link-horizontal">
+                            <i class="fas fa-file-signature"></i>
+                            <span>Contracts</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-payments.html" class="nav-link-horizontal">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Payments</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-reports.html" class="nav-link-horizontal">
+                            <i class="fas fa-flag"></i>
+                            <span>Reports</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-audit.html" class="nav-link-horizontal">
+                            <i class="fas fa-history"></i>
+                            <span>Audit</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-settings.html" class="nav-link-horizontal">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                    <li class="nav-divider"></li>
+                    <li class="nav-item-horizontal">
+                        <a href="index.html" class="nav-link-horizontal">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">
+                    <i class="fas fa-bars"></i>
+                </div>
+                
+                <h1 class="page-title">
+                    <i class="fas fa-building"></i>
+                    Employer Management
+                </h1>
+                
+                <div class="admin-profile">
+                    <div class="notification-badge">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="admin-avatar">EM</div>
+                </div>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Total Employers</span>
+                        <div class="stat-icon total"><i class="fas fa-building"></i></div>
+                    </div>
+                    <div class="stat-value">1,245</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i> +8.2%
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Active Employers</span>
+                        <div class="stat-icon active"><i class="fas fa-check-circle"></i></div>
+                    </div>
+                    <div class="stat-value">982</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i> +5.3%
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Pending Verification</span>
+                        <div class="stat-icon pending"><i class="fas fa-clock"></i></div>
+                    </div>
+                    <div class="stat-value">127</div>
+                    <div class="stat-change negative">
+                        <i class="fas fa-arrow-down"></i> -12.1%
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Total Revenue</span>
+                        <div class="stat-icon revenue"><i class="fas fa-naira-sign"></i></div>
+                    </div>
+                    <div class="stat-value">₦8.4M</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i> +22.4%
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Filters Bar -->
+            <div class="filters-bar">
+                <div class="search-box">
+                    <input type="text" placeholder="Search by company name, email, or RC number...">
+                    <button class="btn btn-primary"><i class="fas fa-search"></i> Search</button>
+                </div>
+                
+                <select class="filter-select">
+                    <option>All Industries</option>
+                    <option>Property Management</option>
+                    <option>Hospitality</option>
+                    <option>Construction</option>
+                    <option>Agriculture</option>
+                    <option>Corporate</option>
+                    <option>Individual</option>
+                </select>
+                
+                <select class="filter-select">
+                    <option>All Status</option>
+                    <option>Active</option>
+                    <option>Pending</option>
+                    <option>Suspended</option>
+                    <option>Verified</option>
+                </select>
+                
+                <select class="filter-select">
+                    <option>Verification Level</option>
+                    <option>Level 1</option>
+                    <option>Level 2</option>
+                    <option>Level 3</option>
+                    <option>Level 4</option>
+                    <option>Level 5</option>
+                </select>
+                
+                <button class="btn btn-outline"><i class="fas fa-download"></i> Export</button>
+                <button class="btn btn-primary" onclick="openAddEmployerModal()"><i class="fas fa-plus"></i> Add Employer</button>
+            </div>
+            
+            <!-- Employers Table -->
+            <div class="table-container">
+                <div class="section-header">
+                    <h3 class="section-title">Registered Employers</h3>
+                    <span style="color: var(--text-lighter); font-size: 14px;">Showing 1-8 of 1,245</span>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 30px;"><input type="checkbox"></th>
+                            <th>COMPANY</th>
+                            <th>CONTACT</th>
+                            <th>INDUSTRY</th>
+                            <th>STATUS</th>
+                            <th>VERIFICATION</th>
+                            <th>JOBS</th>
+                            <th>JOINED</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>
+                                <div class="company-info">
+                                    <div class="company-logo sm">LP</div>
+                                    <div>
+                                        <div class="company-name">Lagos Properties Ltd</div>
+                                        <div class="company-email">info@lagosproperties.ng</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="contact-person">Michael Okafor</div>
+                                <div class="company-email">+234 802 345 6789</div>
+                            </td>
+                            <td><span class="industry-badge">Property</span></td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td><span class="verification-level">Level 4</span></td>
+                            <td><span style="font-weight: 600;">12</span> jobs</td>
+                            <td>Jan 15, 2026</td>
+                            <td>
+                                <button class="action-btn view" onclick="viewEmployer('LP')" title="View"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn edit" onclick="editEmployer('LP')" title="Edit"><i class="fas fa-edit"></i></button>
+                                <button class="action-btn" onclick="messageEmployer('LP')" title="Message"><i class="fas fa-envelope"></i></button>
+                                <button class="action-btn suspend" onclick="suspendEmployer('LP')" title="Suspend"><i class="fas fa-ban"></i></button>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>
+                                <div class="company-info">
+                                    <div class="company-logo sm">IH</div>
+                                    <div>
+                                        <div class="company-name">Ikeja Hotels Plc</div>
+                                        <div class="company-email">hr@ikejahotels.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="contact-person">Sarah Adebayo</div>
+                                <div class="company-email">+234 803 456 7890</div>
+                            </td>
+                            <td><span class="industry-badge">Hospitality</span></td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td><span class="verification-level">Level 5</span></td>
+                            <td><span style="font-weight: 600;">8</span> jobs</td>
+                            <td>Jan 10, 2026</td>
+                            <td>
+                                <button class="action-btn view"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                <button class="action-btn"><i class="fas fa-envelope"></i></button>
+                                <button class="action-btn suspend"><i class="fas fa-ban"></i></button>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>
+                                <div class="company-info">
+                                    <div class="company-logo sm">CC</div>
+                                    <div>
+                                        <div class="company-name">Chidi Construction</div>
+                                        <div class="company-email">info@chidiconstruction.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="contact-person">Chidi Eze</div>
+                                <div class="company-email">+234 805 678 9012</div>
+                            </td>
+                            <td><span class="industry-badge">Construction</span></td>
+                            <td><span class="status-badge status-pending">Pending</span></td>
+                            <td><span class="status-badge status-pending">Level 1</span></td>
+                            <td><span style="font-weight: 600;">0</span> jobs</td>
+                            <td>Feb 5, 2026</td>
+                            <td>
+                                <button class="action-btn view"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn approve" title="Approve"><i class="fas fa-check-circle"></i></button>
+                                <button class="action-btn delete"><i class="fas fa-times-circle"></i></button>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>
+                                <div class="company-info">
+                                    <div class="company-logo sm">GF</div>
+                                    <div>
+                                        <div class="company-name">Green Farms Ltd</div>
+                                        <div class="company-email">contact@greenfarms.ng</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="contact-person">Fatima Musa</div>
+                                <div class="company-email">+234 806 789 0123</div>
+                            </td>
+                            <td><span class="industry-badge">Agriculture</span></td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td><span class="verification-level">Level 3</span></td>
+                            <td><span style="font-weight: 600;">5</span> jobs</td>
+                            <td>Jan 28, 2026</td>
+                            <td>
+                                <button class="action-btn view"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                <button class="action-btn"><i class="fas fa-envelope"></i></button>
+                                <button class="action-btn suspend"><i class="fas fa-ban"></i></button>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>
+                                <div class="company-info">
+                                    <div class="company-logo sm">SE</div>
+                                    <div>
+                                        <div class="company-name">Solar Energy Solutions</div>
+                                        <div class="company-email">info@solareng.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="contact-person">James Idoko</div>
+                                <div class="company-email">+234 807 890 1234</div>
+                            </td>
+                            <td><span class="industry-badge">Solar</span></td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td><span class="verification-level">Level 4</span></td>
+                            <td><span style="font-weight: 600;">3</span> jobs</td>
+                            <td>Feb 3, 2026</td>
+                            <td>
+                                <button class="action-btn view"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                <button class="action-btn"><i class="fas fa-envelope"></i></button>
+                                <button class="action-btn suspend"><i class="fas fa-ban"></i></button>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>
+                                <div class="company-info">
+                                    <div class="company-logo sm">AB</div>
+                                    <div>
+                                        <div class="company-name">Adebayo Business Ventures</div>
+                                        <div class="company-email">adebayo@ventures.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="contact-person">Adebayo Ola</div>
+                                <div class="company-email">+234 808 901 2345</div>
+                            </td>
+                            <td><span class="industry-badge">Corporate</span></td>
+                            <td><span class="status-badge status-suspended">Suspended</span></td>
+                            <td><span class="verification-level">Level 2</span></td>
+                            <td><span style="font-weight: 600;">2</span> jobs</td>
+                            <td>Dec 15, 2025</td>
+                            <td>
+                                <button class="action-btn view"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                <button class="action-btn" title="Restore"><i class="fas fa-undo"></i></button>
+                                <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>
+                                <div class="company-info">
+                                    <div class="company-logo sm">FM</div>
+                                    <div>
+                                        <div class="company-name">Furniture Mart Nigeria</div>
+                                        <div class="company-email">orders@furnituremart.ng</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="contact-person">Kehinde Ogunleye</div>
+                                <div class="company-email">+234 809 012 3456</div>
+                            </td>
+                            <td><span class="industry-badge">Furniture</span></td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td><span class="verification-level">Level 3</span></td>
+                            <td><span style="font-weight: 600;">4</span> jobs</td>
+                            <td>Jan 25, 2026</td>
+                            <td>
+                                <button class="action-btn view"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                <button class="action-btn"><i class="fas fa-envelope"></i></button>
+                                <button class="action-btn suspend"><i class="fas fa-ban"></i></button>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>
+                                <div class="company-info">
+                                    <div class="company-logo sm">CS</div>
+                                    <div>
+                                        <div class="company-name">Clean Services Ltd</div>
+                                        <div class="company-email">info@cleanservices.ng</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="contact-person">Ngozi Okonkwo</div>
+                                <div class="company-email">+234 810 123 4567</div>
+                            </td>
+                            <td><span class="industry-badge">Services</span></td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td><span class="verification-level">Level 4</span></td>
+                            <td><span style="font-weight: 600;">7</span> jobs</td>
+                            <td>Feb 8, 2026</td>
+                            <td>
+                                <button class="action-btn view"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                <button class="action-btn"><i class="fas fa-envelope"></i></button>
+                                <button class="action-btn suspend"><i class="fas fa-ban"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <!-- Pagination -->
+                <div class="pagination">
+                    <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn">4</button>
+                    <button class="page-btn">5</button>
+                    <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <div class="action-card">
+                    <h3>Bulk Actions</h3>
+                    <select class="filter-select" style="width:100%; margin-bottom:12px;">
+                        <option>Select action</option>
+                        <option>Verify selected</option>
+                        <option>Activate selected</option>
+                        <option>Suspend selected</option>
+                        <option>Send bulk email</option>
+                    </select>
+                    <button class="btn btn-primary" style="width:100%;">Apply to Selected</button>
+                </div>
+                
+                <div class="action-card">
+                    <h3>Quick Filters</h3>
+                    <div class="filter-tags">
+                        <span class="filter-tag">New this week (18)</span>
+                        <span class="filter-tag">Unverified (127)</span>
+                        <span class="filter-tag">Need review (23)</span>
+                        <span class="filter-tag">Premium (45)</span>
+                        <span class="filter-tag">At risk (7)</span>
+                    </div>
+                </div>
+                
+                <div class="action-card">
+                    <h3>Industry Breakdown</h3>
+                    <div style="margin-bottom: 8px;">
+                        <div style="display: flex; justify-content: space-between; font-size: 13px;">
+                            <span>Property</span>
+                            <span style="font-weight: 600;">342</span>
+                        </div>
+                        <div style="height: 4px; background: #e2e8f0; border-radius: 2px; margin-top: 4px;">
+                            <div style="width: 28%; height: 100%; background: var(--primary-teal); border-radius: 2px;"></div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 8px;">
+                        <div style="display: flex; justify-content: space-between; font-size: 13px;">
+                            <span>Hospitality</span>
+                            <span style="font-weight: 600;">287</span>
+                        </div>
+                        <div style="height: 4px; background: #e2e8f0; border-radius: 2px; margin-top: 4px;">
+                            <div style="width: 23%; height: 100%; background: var(--secondary-gold); border-radius: 2px;"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="display: flex; justify-content: space-between; font-size: 13px;">
+                            <span>Construction</span>
+                            <span style="font-weight: 600;">156</span>
+                        </div>
+                        <div style="height: 4px; background: #e2e8f0; border-radius: 2px; margin-top: 4px;">
+                            <div style="width: 13%; height: 100%; background: #10b981; border-radius: 2px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add Employer Modal -->
+    <div class="modal" id="addEmployerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Employer</h3>
+                <button class="modal-close" onclick="closeAddEmployerModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addEmployerForm">
+                    <div class="form-group">
+                        <label class="form-label">Company Name</label>
+                        <input type="text" class="form-control" placeholder="e.g., Lagos Properties Ltd">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">RC Number</label>
+                            <input type="text" class="form-control" placeholder="RC-123456">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Industry</label>
+                            <select class="form-control">
+                                <option>Property Management</option>
+                                <option>Hospitality</option>
+                                <option>Construction</option>
+                                <option>Agriculture</option>
+                                <option>Corporate</option>
+                                <option>Individual</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Contact Person</label>
+                        <input type="text" class="form-control" placeholder="Full name">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" placeholder="contact@company.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" class="form-control" placeholder="+234 801 234 5678">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Business Address</label>
+                        <input type="text" class="form-control" placeholder="Street, city, state">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Verification Level</label>
+                            <select class="form-control">
+                                <option>Level 1</option>
+                                <option>Level 2</option>
+                                <option>Level 3</option>
+                                <option>Level 4</option>
+                                <option>Level 5</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Status</label>
+                            <select class="form-control">
+                                <option>Active</option>
+                                <option>Pending</option>
+                                <option>Suspended</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Website (optional)</label>
+                        <input type="url" class="form-control" placeholder="https://">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeAddEmployerModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="createEmployer()">Create Employer</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- View Employer Modal -->
+    <div class="modal" id="viewEmployerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Employer Details</h3>
+                <button class="modal-close" onclick="closeViewEmployerModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; margin-bottom: 24px;">
+                    <div class="company-logo" style="width: 80px; height: 80px; font-size: 24px; margin: 0 auto;">LP</div>
+                    <h3 style="margin-top: 12px;">Lagos Properties Ltd</h3>
+                    <span class="industry-badge">Property Management</span>
+                </div>
+                
+                <div style="background: var(--bg-light); padding: 16px; border-radius: var(--radius-md); margin-bottom: 16px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                        <div>
+                            <div style="color: var(--text-lighter); font-size: 12px;">RC Number</div>
+                            <div style="font-weight: 500;">RC-123456</div>
+                        </div>
+                        <div>
+                            <div style="color: var(--text-lighter); font-size: 12px;">Status</div>
+                            <div><span class="status-badge status-active">Active</span></div>
+                        </div>
+                        <div>
+                            <div style="color: var(--text-lighter); font-size: 12px;">Verification</div>
+                            <div><span class="verification-level">Level 4</span></div>
+                        </div>
+                        <div>
+                            <div style="color: var(--text-lighter); font-size: 12px;">Joined</div>
+                            <div>Jan 15, 2026</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 16px;">
+                    <h4 style="margin-bottom: 12px;">Contact Information</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                        <div>
+                            <div style="color: var(--text-lighter); font-size: 12px;">Contact Person</div>
+                            <div>Michael Okafor</div>
+                        </div>
+                        <div>
+                            <div style="color: var(--text-lighter); font-size: 12px;">Email</div>
+                            <div>info@lagosproperties.ng</div>
+                        </div>
+                        <div>
+                            <div style="color: var(--text-lighter); font-size: 12px;">Phone</div>
+                            <div>+234 802 345 6789</div>
+                        </div>
+                        <div>
+                            <div style="color: var(--text-lighter); font-size: 12px;">Website</div>
+                            <div>www.lagosproperties.ng</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="employer-stats">
+                    <div class="employer-stat-item">
+                        <div class="employer-stat-value">12</div>
+                        <div class="employer-stat-label">Total Jobs</div>
+                    </div>
+                    <div class="employer-stat-item">
+                        <div class="employer-stat-value">8</div>
+                        <div class="employer-stat-label">Active Jobs</div>
+                    </div>
+                    <div class="employer-stat-item">
+                        <div class="employer-stat-value">24</div>
+                        <div class="employer-stat-label">Hires Made</div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 style="margin-bottom: 12px;">Recent Job Postings</h4>
+                    <div class="job-list-mini">
+                        <div class="job-item-mini">
+                            <span class="job-title-mini">Property Manager</span>
+                            <span class="job-status-mini status-active">Active</span>
+                        </div>
+                        <div class="job-item-mini">
+                            <span class="job-title-mini">Security Guard</span>
+                            <span class="job-status-mini status-active">Active</span>
+                        </div>
+                        <div class="job-item-mini">
+                            <span class="job-title-mini">Cleaner</span>
+                            <span class="job-status-mini status-pending">Pending</span>
+                        </div>
+                        <div class="job-item-mini">
+                            <span class="job-title-mini">Maintenance Tech</span>
+                            <span class="job-status-mini status-active">Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeViewEmployerModal()">Close</button>
+                <button class="btn btn-primary" onclick="editEmployer('LP')">Edit Employer</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Toggle sidebar for mobile
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+        
+        // Modal functions
+        function openAddEmployerModal() {
+            document.getElementById('addEmployerModal').classList.add('active');
+        }
+        
+        function closeAddEmployerModal() {
+            document.getElementById('addEmployerModal').classList.remove('active');
+        }
+        
+        function viewEmployer(companyId) {
+            document.getElementById('viewEmployerModal').classList.add('active');
+        }
+        
+        function closeViewEmployerModal() {
+            document.getElementById('viewEmployerModal').classList.remove('active');
+        }
+        
+        function editEmployer(companyId) {
+            alert('Edit employer: ' + companyId);
+        }
+        
+        function suspendEmployer(companyId) {
+            if (confirm('Are you sure you want to suspend this employer?')) {
+                alert('Employer suspended: ' + companyId);
+            }
+        }
+        
+        function messageEmployer(companyId) {
+            alert('Message employer: ' + companyId);
+        }
+        
+        function createEmployer() {
+            alert('Employer created successfully!');
+            closeAddEmployerModal();
+        }
+        
+        // Filter tag clicks
+        document.querySelectorAll('.filter-tag').forEach(tag => {
+            tag.addEventListener('click', function() {
+                this.classList.toggle('active');
+            });
+        });
+        
+        // Search functionality (placeholder)
+        document.querySelector('.search-box .btn-primary').addEventListener('click', function() {
+            alert('Search functionality would filter employers based on your criteria');
+        });
+    </script>
+</body>
+</html>

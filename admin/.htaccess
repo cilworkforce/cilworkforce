@@ -1,0 +1,31 @@
+# =========================================
+# ADMIN FOLDER PROTECTION
+# =========================================
+
+# Deny access from everyone by default
+Order Deny,Allow
+Deny from all
+
+# Allow only specific IP addresses (your office IP)
+Allow from 192.168.1.100    # Office static IP
+Allow from 102.89.23.0/24   # Your company network range
+Allow from 127.0.0.1        # Localhost for development
+
+# If you need to allow access with password instead:
+# AuthType Basic
+# AuthName "Restricted Admin Area"
+# AuthUserFile /path/to/.htpasswd
+# Require valid-user
+
+# Additional security headers
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "DENY"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Prevent directory listing
+Options -Indexes
+
+# Block access to hidden files
+RedirectMatch 404 /\..*$

@@ -1,0 +1,245 @@
+{
+  "general": {
+    "siteName": "CIL Workforce",
+    "siteUrl": "http://localhost:3000",
+    "adminEmail": "admin@cilworkforce.com",
+    "supportEmail": "support@cilworkforce.com",
+    "timezone": "UTC",
+    "dateFormat": "MM/DD/YYYY",
+    "timeFormat": "12h",
+    "maintenanceMode": false,
+    "maintenanceMessage": "Site is under maintenance. Please check back later.",
+    "debugMode": false
+  },
+  "auth": {
+    "allowRegistration": true,
+    "requireEmailVerification": true,
+    "requireAdminApproval": false,
+    "passwordMinLength": 8,
+    "passwordRequireUppercase": true,
+    "passwordRequireLowercase": true,
+    "passwordRequireNumbers": true,
+    "passwordRequireSpecial": true,
+    "maxLoginAttempts": 5,
+    "lockoutDuration": 15,
+    "sessionTimeout": 120,
+    "rememberMeDays": 30,
+    "twoFactorAuth": false,
+    "oauthEnabled": {
+      "google": false,
+      "facebook": false,
+      "linkedin": false,
+      "github": false
+    }
+  },
+  "users": {
+    "defaultUserRole": "seeker",
+    "allowUserDeletion": false,
+    "allowProfileEdits": true,
+    "allowAvatarUploads": true,
+    "maxAvatarSize": 5,
+    "allowedAvatarTypes": [
+      "image/jpeg",
+      "image/png",
+      "image/gif"
+    ],
+    "profileCompletionRequired": [
+      "name",
+      "email",
+      "phone"
+    ],
+    "inactivityTimeout": 90,
+    "autoDeleteInactive": false,
+    "inactiveDeleteDays": 365
+  },
+  "workers": {
+    "requireVerification": true,
+    "verificationLevels": [
+      "basic",
+      "documented",
+      "vetted",
+      "certified"
+    ],
+    "maxDocumentsPerWorker": 20,
+    "allowedDocTypes": [
+      "application/pdf",
+      "image/jpeg",
+      "image/png",
+      "application/msword",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    ],
+    "maxDocSize": 10,
+    "skillsRequired": true,
+    "experienceRequired": true,
+    "portfolioRequired": false,
+    "backgroundCheckRequired": true,
+    "referenceCheckRequired": true
+  },
+  "employers": {
+    "requireVerification": true,
+    "maxJobsPerEmployer": 50,
+    "allowJobPosting": true,
+    "jobApprovalRequired": false,
+    "companyProfileRequired": true,
+    "verificationDocuments": [
+      "business_license",
+      "tax_id",
+      "proof_of_address"
+    ],
+    "maxActiveJobs": 20,
+    "jobExpiryDays": 30
+  },
+  "jobs": {
+    "allowJobPosting": true,
+    "requireApproval": false,
+    "jobExpiryDays": 30,
+    "maxApplicationsPerJob": 100,
+    "allowMultipleApplications": false,
+    "minJobTitleLength": 5,
+    "maxJobTitleLength": 100,
+    "minDescriptionLength": 50,
+    "maxDescriptionLength": 5000,
+    "requiredJobFields": [
+      "title",
+      "description",
+      "category",
+      "location",
+      "salary",
+      "jobType"
+    ],
+    "jobCategories": [
+      "Construction",
+      "Property Maintenance",
+      "Hospitality",
+      "Agriculture",
+      "Solar Installation",
+      "Security",
+      "Cleaning",
+      "Transport",
+      "Manufacturing",
+      "Retail"
+    ],
+    "jobTypes": [
+      "Full-time",
+      "Part-time",
+      "Contract",
+      "Temporary",
+      "Seasonal",
+      "Internship"
+    ]
+  },
+  "payments": {
+    "currency": "USD",
+    "currencySymbol": "$",
+    "taxRate": 0.08,
+    "serviceFee": 0.1,
+    "minimumPayment": 10,
+    "maximumPayment": 10000,
+    "paymentMethods": [
+      "credit_card",
+      "debit_card",
+      "paypal",
+      "bank_transfer"
+    ],
+    "stripeEnabled": false,
+    "stripePublicKey": "",
+    "stripeSecretKey": "",
+    "paypalEnabled": false,
+    "paypalClientId": "",
+    "paypalSecret": "",
+    "invoicePrefix": "INV-",
+    "invoiceDueDays": 7
+  },
+  "email": {
+    "smtpHost": "smtp.gmail.com",
+    "smtpPort": 587,
+    "smtpSecure": true,
+    "smtpUser": "",
+    "smtpPass": "",
+    "fromEmail": "noreply@cilworkforce.com",
+    "fromName": "CIL Workforce",
+    "sendWelcomeEmail": true,
+    "sendVerificationEmail": true,
+    "sendJobAlerts": true,
+    "sendNewsletter": false,
+    "emailTemplates": {
+      "welcome": "welcome-email.html",
+      "verification": "email-verification.html",
+      "passwordReset": "password-reset.html",
+      "jobAlert": "job-alert.html",
+      "invoice": "invoice.html"
+    }
+  },
+  "notifications": {
+    "emailNotifications": true,
+    "pushNotifications": false,
+    "smsNotifications": false,
+    "notifyOnApplication": true,
+    "notifyOnJobPost": true,
+    "notifyOnMessage": true,
+    "notifyOnPayment": true,
+    "notifyOnVerification": true,
+    "dailyDigest": false,
+    "weeklyDigest": true
+  },
+  "security": {
+    "rateLimiting": true,
+    "maxRequestsPerMinute": 60,
+    "enableCsrf": true,
+    "enableHelmet": true,
+    "enableCors": true,
+    "allowedOrigins": [
+      "http://localhost:3000"
+    ],
+    "sessionSecret": "",
+    "jwtSecret": "",
+    "jwtExpiry": "7d",
+    "encryptionKey": "",
+    "backupEnabled": true,
+    "backupFrequency": "daily",
+    "backupRetention": 30,
+    "logLevel": "info",
+    "auditLogRetention": 90
+  },
+  "api": {
+    "rateLimit": 100,
+    "apiVersion": "v1",
+    "enableApiDocs": true,
+    "apiKeys": false,
+    "webhookUrl": "",
+    "webhookSecret": ""
+  },
+  "seo": {
+    "metaTitle": "CIL Workforce - Connect with Skilled Workers",
+    "metaDescription": "Find skilled workers and job opportunities in construction, property maintenance, hospitality, and more.",
+    "metaKeywords": "jobs, workers, employment, construction, hospitality, agriculture",
+    "googleAnalyticsId": "",
+    "facebookPixelId": "",
+    "enableSitemap": true,
+    "enableRobotsTxt": true
+  },
+  "theme": {
+    "primaryColor": "#0a5c5c",
+    "secondaryColor": "#ffb347",
+    "fontFamily": "Inter, sans-serif",
+    "layout": "wide",
+    "sidebarCollapsed": false,
+    "darkMode": false,
+    "customCss": "",
+    "customJs": ""
+  },
+  "features": {
+    "enableChat": true,
+    "enableReviews": true,
+    "enableRatings": true,
+    "enableDisputes": true,
+    "enableContracts": true,
+    "enableTimesheets": true,
+    "enableReports": true,
+    "enableAnalytics": true,
+    "enableExport": true,
+    "enableImport": true,
+    "enableApi": true,
+    "enableWebhooks": false
+  }
+}

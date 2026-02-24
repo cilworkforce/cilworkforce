@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Settings - CIL Workforce Admin</title>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-teal: #0a5c5c;
+            --primary-teal-dark: #0e4f4f;
+            --primary-teal-light: rgba(10,92,92,0.1);
+            --secondary-gold: #ffb347;
+            --secondary-gold-dark: #f0a23c;
+            
+            --text-dark: #1e293b;
+            --text-darker: #0f172a;
+            --text-medium: #334155;
+            --text-light: #475569;
+            --text-lighter: #64748b;
+            --text-muted: #94a3b8;
+            
+            --bg-light: #f8fafc;
+            --bg-lighter: #ffffff;
+            --bg-offwhite: #f1f5f9;
+            --bg-gray: #e2e8f0;
+            --bg-dark: #1e293b;
+            --bg-darker: #334155;
+            
+            --border-light: #e2e8f0;
+            --border-medium: #cbd5e1;
+            
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1);
+            
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --radius-full: 50px;
+            --radius-circle: 50%;
+            
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 40px;
+            
+            --font-family: 'Inter', sans-serif;
+            --transition-fast: 0.2s;
+        }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--text-dark);
+            line-height: 1.5;
+            background: var(--bg-light);
+        }
+
+        /* Admin Container */
+        .admin-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 260px;
+            background: var(--bg-dark);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            transition: transform 0.3s;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: var(--space-xl);
+            border-bottom: 1px solid var(--bg-darker);
+        }
+
+        .sidebar-header h2 {
+            color: white;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .sidebar-header span {
+            background: #dc2626;
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .sidebar-menu {
+            padding: var(--space-lg) 0;
+        }
+
+        .sidebar-item {
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: all var(--transition-fast);
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-item:hover {
+            background: var(--bg-darker);
+            color: white;
+        }
+
+        .sidebar-item.active {
+            background: var(--bg-darker);
+            color: white;
+            border-left-color: var(--secondary-gold);
+        }
+
+        .sidebar-item i {
+            width: 20px;
+            font-size: 16px;
+        }
+
+        .sidebar-footer {
+            padding: var(--space-lg) var(--space-xl);
+            border-top: 1px solid var(--bg-darker);
+            margin-top: 20px;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            flex: 1;
+            margin-left: 260px;
+            padding: var(--space-xl);
+        }
+
+        /* ===== TOP BAR ===== */
+        .top-bar {
+            background: var(--bg-lighter);
+            padding: var(--space-md) var(--space-xl);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-xl);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-darker);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .page-title i {
+            color: var(--primary-teal);
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .notification-badge {
+            position: relative;
+            cursor: pointer;
+            color: var(--text-lighter);
+            font-size: 18px;
+        }
+
+        .notification-badge::after {
+            content: '2';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #dc2626;
+            color: white;
+            font-size: 10px;
+            width: 16px;
+            height: 16px;
+            border-radius: var(--radius-circle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .admin-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-teal);
+            border-radius: var(--radius-circle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* ===== SETTINGS LAYOUT ===== */
+        .settings-layout {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 24px;
+        }
+
+        /* Settings Sidebar */
+        .settings-sidebar {
+            background: var(--bg-lighter);
+            border-radius: var(--radius-md);
+            padding: var(--space-lg) 0;
+            box-shadow: var(--shadow-sm);
+            height: fit-content;
+        }
+
+        .settings-nav-item {
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: all var(--transition-fast);
+            border-left: 3px solid transparent;
+            cursor: pointer;
+        }
+
+        .settings-nav-item:hover {
+            background: var(--bg-light);
+            color: var(--primary-teal);
+        }
+
+        .settings-nav-item.active {
+            background: var(--primary-teal-light);
+            color: var(--primary-teal);
+            border-left-color: var(--primary-teal);
+            font-weight: 500;
+        }
+
+        .settings-nav-item i {
+            width: 20px;
+        }
+
+        /* Settings Content */
+        .settings-content {
+            background: var(--bg-lighter);
+            border-radius: var(--radius-md);
+            padding: var(--space-xl);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .settings-section {
+            display: none;
+        }
+
+        .settings-section.active {
+            display: block;
+        }
+
+        .settings-header {
+            margin-bottom: var(--space-xl);
+            padding-bottom: var(--space-lg);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .settings-header h2 {
+            font-size: 20px;
+            color: var(--text-darker);
+            margin-bottom: 4px;
+        }
+
+        .settings-header p {
+            color: var(--text-lighter);
+            font-size: 14px;
+        }
+
+        /* ===== FORMS ===== */
+        .form-group {
+            margin-bottom: var(--space-lg);
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: var(--space-sm);
+            color: var(--text-medium);
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            font-family: var(--font-family);
+            font-size: 14px;
+            transition: all var(--transition-fast);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-teal);
+            box-shadow: 0 0 0 3px var(--primary-teal-light);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: var(--space-md);
+        }
+
+        .form-checkbox input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-teal);
+        }
+
+        .form-checkbox label {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            font-family: var(--font-family);
+            font-size: 14px;
+            background: white;
+        }
+
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 500;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all var(--transition-fast);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary-teal);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-teal-dark);
+        }
+
+        .btn-outline {
+            background: white;
+            border: 1px solid var(--border-light);
+            color: var(--text-light);
+        }
+
+        .btn-outline:hover {
+            background: var(--bg-light);
+            border-color: var(--border-medium);
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 13px;
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: var(--bg-light);
+            border-radius: var(--radius-md);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-lg);
+            border: 1px solid var(--border-light);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-md);
+        }
+
+        .card-title {
+            font-weight: 600;
+            color: var(--text-darker);
+        }
+
+        /* ===== TABLES ===== */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 12px 8px;
+            color: var(--text-lighter);
+            font-weight: 500;
+            font-size: 12px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        td {
+            padding: 12px 8px;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 14px;
+        }
+
+        .role-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            background: var(--bg-offwhite);
+            color: var(--text-medium);
+        }
+
+        .role-badge.admin { background: #fee2e2; color: #991b1b; }
+        .role-badge.manager { background: #dbeafe; color: #1e40af; }
+        .role-badge.viewer { background: #dcfce7; color: #166534; }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--text-lighter);
+            cursor: pointer;
+            margin: 0 4px;
+            font-size: 14px;
+            transition: color var(--transition-fast);
+        }
+
+        .action-btn:hover {
+            color: var(--primary-teal);
+        }
+
+        .action-btn.delete:hover { color: #dc2626; }
+
+        /* ===== TOGGLE SWITCH ===== */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--border-medium);
+            transition: .3s;
+            border-radius: 34px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 2px;
+            bottom: 2px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: var(--primary-teal);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+
+        /* ===== API KEY DISPLAY ===== */
+        .api-key-display {
+            background: var(--bg-light);
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            font-family: monospace;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border-light);
+            margin-bottom: 12px;
+        }
+
+        .api-key-value {
+            font-size: 14px;
+            color: var(--text-darker);
+        }
+
+        .api-key-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* ===== MOBILE MENU BUTTON ===== */
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            color: var(--primary-teal);
+            cursor: pointer;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .settings-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .settings-sidebar {
+                display: flex;
+                overflow-x: auto;
+                padding: 0;
+            }
+            
+            .settings-nav-item {
+                white-space: nowrap;
+                border-left: none;
+                border-bottom: 3px solid transparent;
+            }
+            
+            .settings-nav-item.active {
+                border-left-color: transparent;
+                border-bottom-color: var(--primary-teal);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+/* ===== HORIZONTAL NAVIGATION ===== */
+.top-nav {
+    background: var(--bg-lighter);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-lg);
+    padding: var(--space-sm) var(--space-md);
+    box-shadow: var(--shadow-sm);
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.nav-menu-horizontal {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    list-style: none;
+}
+
+.nav-item-horizontal {
+    display: inline-block;
+}
+
+.nav-link-horizontal {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: var(--radius-full);
+    transition: all var(--transition-fast);
+}
+
+.nav-link-horizontal i {
+    font-size: 14px;
+}
+
+.nav-link-horizontal:hover {
+    background: var(--bg-light);
+    color: var(--primary-teal);
+}
+
+.nav-link-horizontal.active {
+    background: var(--primary-teal-light);
+    color: var(--primary-teal);
+    font-weight: 600;
+}
+
+.nav-divider {
+    width: 1px;
+    height: 24px;
+    background: var(--border-light);
+    margin: 0 var(--space-xs);
+}
+    </style>
+<script>
+    function toggleSidebar() {
+        document.getElementById('sidebar').classList.toggle('open');
+    }
+</script>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar (Vertical Menu) -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>
+                    <i class="fas fa-briefcase" style="color: var(--secondary-gold);"></i>
+                    CIL ADMIN
+                </h2>
+                <span>v2.0</span>
+            </div>
+            
+            <div class="sidebar-menu">
+                <a href="admin-dashboard.html" class="sidebar-item">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="admin-users.html" class="sidebar-item">
+                    <i class="fas fa-users"></i>
+                    <span>Users</span>
+                </a>
+                <a href="admin-workers.html" class="sidebar-item">
+                    <i class="fas fa-hard-hat"></i>
+                    <span>Workers</span>
+                </a>
+                <a href="admin-employers.html" class="sidebar-item">
+                    <i class="fas fa-building"></i>
+                    <span>Employers</span>
+                </a>
+                <a href="admin-vendors.html" class="sidebar-item">
+                    <i class="fas fa-truck"></i>
+                    <span>Vendors</span>
+                </a>
+                <a href="admin-staff.html" class="sidebar-item">
+                    <i class="fas fa-user-tie"></i>
+                    <span>Staff</span>
+                </a>
+                <a href="admin-verification.html" class="sidebar-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Verification</span>
+                </a>
+                <a href="admin-contracts.html" class="sidebar-item">
+                    <i class="fas fa-file-signature"></i>
+                    <span>Contracts</span>
+                </a>
+                <a href="admin-payments.html" class="sidebar-item">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Payments</span>
+                </a>
+                <a href="admin-reports.html" class="sidebar-item">
+                    <i class="fas fa-flag"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="admin-audit.html" class="sidebar-item">
+                    <i class="fas fa-history"></i>
+                    <span>Audit Log</span>
+                </a>
+                <a href="admin-settings.html" class="sidebar-item active">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </div>
+            
+            <div class="sidebar-footer">
+                <a href="index.html" class="sidebar-item" style="padding-left: 24px;">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Horizontal Top Navigation -->
+            <div class="top-nav">
+                <ul class="nav-menu-horizontal">
+                    <li class="nav-item-horizontal">
+                        <a href="admin-dashboard.html" class="nav-link-horizontal">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-users.html" class="nav-link-horizontal">
+                            <i class="fas fa-users"></i>
+                            <span>Users</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-workers.html" class="nav-link-horizontal">
+                            <i class="fas fa-hard-hat"></i>
+                            <span>Workers</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-employers.html" class="nav-link-horizontal">
+                            <i class="fas fa-building"></i>
+                            <span>Employers</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-vendors.html" class="nav-link-horizontal">
+                            <i class="fas fa-truck"></i>
+                            <span>Vendors</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-staff.html" class="nav-link-horizontal">
+                            <i class="fas fa-user-tie"></i>
+                            <span>Staff</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-verification.html" class="nav-link-horizontal">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Verification</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-contracts.html" class="nav-link-horizontal">
+                            <i class="fas fa-file-signature"></i>
+                            <span>Contracts</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-payments.html" class="nav-link-horizontal">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Payments</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-reports.html" class="nav-link-horizontal">
+                            <i class="fas fa-flag"></i>
+                            <span>Reports</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-audit.html" class="nav-link-horizontal">
+                            <i class="fas fa-history"></i>
+                            <span>Audit</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-settings.html" class="nav-link-horizontal active">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                    <li class="nav-divider"></li>
+                    <li class="nav-item-horizontal">
+                        <a href="index.html" class="nav-link-horizontal">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div class="mobile-menu-btn" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </div>
+                
+                <h1 class="page-title">
+                    <i class="fas fa-tachometer-alt"></i>
+                    Admin Settings
+                </h1>
+                
+                <div class="admin-profile">
+                    <div class="notification-badge">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="admin-avatar">AS</div>
+                </div>
+            </div>
+            
+            <!-- Settings Layout -->
+            <div class="settings-layout">
+                <!-- Settings Navigation -->
+                <div class="settings-sidebar">
+                    <div class="settings-nav-item active" data-section="general">
+                        <i class="fas fa-sliders-h"></i>
+                        <span>General Settings</span>
+                    </div>
+                    <div class="settings-nav-item" data-section="security">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Security & Privacy</span>
+                    </div>
+                    <div class="settings-nav-item" data-section="email">
+                        <i class="fas fa-envelope"></i>
+                        <span>Email Configuration</span>
+                    </div>
+                    <div class="settings-nav-item" data-section="payment">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Payment Settings</span>
+                    </div>
+                    <div class="settings-nav-item" data-section="verification">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Verification Rules</span>
+                    </div>
+                    <div class="settings-nav-item" data-section="api">
+                        <i class="fas fa-code"></i>
+                        <span>API & Integrations</span>
+                    </div>
+                    <div class="settings-nav-item" data-section="roles">
+                        <i class="fas fa-user-tag"></i>
+                        <span>User Roles</span>
+                    </div>
+                    <div class="settings-nav-item" data-section="backup">
+                        <i class="fas fa-database"></i>
+                        <span>Backup & Restore</span>
+                    </div>
+                    <div class="settings-nav-item" data-section="advanced">
+                        <i class="fas fa-terminal"></i>
+                        <span>Advanced</span>
+                    </div>
+                </div>
+                
+                <!-- Settings Content -->
+                <div class="settings-content">
+                    <!-- General Settings -->
+                    <div class="settings-section active" id="general">
+                        <div class="settings-header">
+                            <h2>General Settings</h2>
+                            <p>Configure basic system settings and preferences</p>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Site Information</span>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Site Name</label>
+                                <input type="text" class="form-control" value="CIL Workforce">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Site URL</label>
+                                <input type="text" class="form-control" value="https://cilworkforce.com">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Support Email</label>
+                                <input type="email" class="form-control" value="support@cilworkforce.com">
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Regional Settings</span>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Timezone</label>
+                                    <select class="form-select">
+                                        <option>Lagos (GMT+1)</option>
+                                        <option>Abuja (GMT+1)</option>
+                                        <option>UTC</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Currency</label>
+                                    <select class="form-select">
+                                        <option selected>Nigerian Naira (₦)</option>
+                                        <option>US Dollar ($)</option>
+                                        <option>Euro (€)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Date Format</label>
+                                <select class="form-select">
+                                    <option>DD/MM/YYYY</option>
+                                    <option>MM/DD/YYYY</option>
+                                    <option>YYYY-MM-DD</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Maintenance Mode</span>
+                            </div>
+                            <div class="form-checkbox">
+                                <input type="checkbox" id="maintenance-mode">
+                                <label for="maintenance-mode">Enable maintenance mode</label>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Maintenance Message</label>
+                                <textarea class="form-control" placeholder="Site is under scheduled maintenance..."></textarea>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                            <button class="btn btn-outline">Cancel</button>
+                            <button class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Security Settings -->
+                    <div class="settings-section" id="security">
+                        <div class="settings-header">
+                            <h2>Security & Privacy</h2>
+                            <p>Manage security settings and access controls</p>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Authentication</span>
+                            </div>
+                            <div class="form-checkbox">
+                                <input type="checkbox" id="2fa-required" checked>
+                                <label for="2fa-required">Require Two-Factor Authentication for admins</label>
+                            </div>
+                            <div class="form-checkbox">
+                                <input type="checkbox" id="session-timeout" checked>
+                                <label for="session-timeout">Enable session timeout (30 minutes)</label>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Password Complexity</label>
+                                <select class="form-select">
+                                    <option>Low (minimum 6 characters)</option>
+                                    <option selected>Medium (8 chars, 1 number)</option>
+                                    <option>High (10 chars, upper, lower, number, special)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Login Attempts</span>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Max Login Attempts</label>
+                                    <input type="number" class="form-control" value="5">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Lockout Duration (minutes)</label>
+                                    <input type="number" class="form-control" value="15">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Data Privacy</span>
+                            </div>
+                            <div class="form-checkbox">
+                                <input type="checkbox" id="data-anonymization" checked>
+                                <label for="data-anonymization">Automatically anonymize user data after 30 days of account deletion</label>
+                            </div>
+                            <div class="form-checkbox">
+                                <input type="checkbox" id="gdpr-compliance" checked>
+                                <label for="gdpr-compliance">Enable GDPR compliance features</label>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                            <button class="btn btn-outline">Cancel</button>
+                            <button class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Email Configuration -->
+                    <div class="settings-section" id="email">
+                        <div class="settings-header">
+                            <h2>Email Configuration</h2>
+                            <p>Configure email server and notification settings</p>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">SMTP Settings</span>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">SMTP Host</label>
+                                    <input type="text" class="form-control" value="smtp.gmail.com">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Port</label>
+                                    <input type="number" class="form-control" value="587">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Username</label>
+                                    <input type="text" class="form-control" value="notifications@cilworkforce.com">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Password</label>
+                                    <input type="password" class="form-control" value="********">
+                                </div>
+                            </div>
+                            <div class="form-checkbox">
+                                <input type="checkbox" id="encryption" checked>
+                                <label for="encryption">Use TLS Encryption</label>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Email Templates</span>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Welcome Email</label>
+                                <select class="form-select">
+                                    <option>welcome-template.html</option>
+                                    <option>welcome-v2.html</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Verification Email</label>
+                                <select class="form-select">
+                                    <option>verify-template.html</option>
+                                    <option>verify-v2.html</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-outline btn-sm">Edit Templates</button>
+                        </div>
+                        
+                        <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                            <button class="btn btn-outline">Test Connection</button>
+                            <button class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Payment Settings -->
+                    <div class="settings-section" id="payment">
+                        <div class="settings-header">
+                            <h2>Payment Settings</h2>
+                            <p>Configure payment gateways and fee structures</p>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Payment Gateways</span>
+                            </div>
+                            <div class="form-checkbox">
+                                <input type="checkbox" id="paystack" checked>
+                                <label for="paystack">Paystack (Active)</label>
+                            </div>
+                            <div class="form-checkbox">
+                                <input type="checkbox" id="flutterwave" checked>
+                                <label for="flutterwave">Flutterwave (Active)</label>
+                            </div>
+                            <div class="form-checkbox">
+                                <input type="checkbox" id="bank-transfer" checked>
+                                <label for="bank-transfer">Bank Transfer (Manual)</label>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Fee Structure</span>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Hiring Fee (%)</label>
+                                    <input type="number" class="form-control" value="15">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Verification Fee (₦)</label>
+                                    <input type="number" class="form-control" value="5000">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Pro Subscription (₦/month)</label>
+                                <input type="number" class="form-control" value="49000">
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                            <button class="btn btn-outline">Cancel</button>
+                            <button class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Verification Rules -->
+                    <div class="settings-section" id="verification">
+                        <div class="settings-header">
+                            <h2>Verification Rules</h2>
+                            <p>Configure verification levels and requirements</p>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Level Requirements</span>
+                            </div>
+                            <div style="margin-bottom: 16px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span><strong>Level 1:</strong> Basic Profile</span>
+                                    <span class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </span>
+                                </div>
+                                <div style="font-size: 13px; color: var(--text-lighter);">Auto-verified</div>
+                            </div>
+                            <div style="margin-bottom: 16px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span><strong>Level 2:</strong> ID Verification</span>
+                                    <span class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </span>
+                                </div>
+                                <div style="font-size: 13px; color: var(--text-lighter);">Requires valid government ID</div>
+                            </div>
+                            <div style="margin-bottom: 16px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span><strong>Level 3:</strong> Background Check</span>
+                                    <span class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </span>
+                                </div>
+                                <div style="font-size: 13px; color: var(--text-lighter);">Manual review required</div>
+                            </div>
+                            <div style="margin-bottom: 16px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span><strong>Level 4:</strong> Skills Test</span>
+                                    <span class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </span>
+                                </div>
+                                <div style="font-size: 13px; color: var(--text-lighter);">Requires passing assessment</div>
+                            </div>
+                            <div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span><strong>Level 5:</strong> Fully Verified</span>
+                                    <span class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </span>
+                                </div>
+                                <div style="font-size: 13px; color: var(--text-lighter);">All levels completed</div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Document Requirements</span>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Accepted ID Types</label>
+                                <select class="form-select" multiple size="4">
+                                    <option selected>National ID (NIN)</option>
+                                    <option selected>International Passport</option>
+                                    <option selected>Driver's License</option>
+                                    <option selected>Voter's Card</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                            <button class="btn btn-outline">Cancel</button>
+                            <button class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </div>
+                    
+                    <!-- API & Integrations -->
+                    <div class="settings-section" id="api">
+                        <div class="settings-header">
+                            <h2>API & Integrations</h2>
+                            <p>Manage API keys and third-party integrations</p>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">API Keys</span>
+                            </div>
+                            <div class="api-key-display">
+                                <span class="api-key-value">cil_live_••••••••••••••••••••••</span>
+                                <div class="api-key-actions">
+                                    <button class="btn btn-outline btn-sm"><i class="fas fa-copy"></i></button>
+                                    <button class="btn btn-outline btn-sm"><i class="fas fa-sync-alt"></i></button>
+                                </div>
+                            </div>
+                            <div class="api-key-display">
+                                <span class="api-key-value">cil_test_••••••••••••••••••••••</span>
+                                <div class="api-key-actions">
+                                    <button class="btn btn-outline btn-sm"><i class="fas fa-copy"></i></button>
+                                    <button class="btn btn-outline btn-sm"><i class="fas fa-sync-alt"></i></button>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline btn-sm">Generate New Key</button>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Webhook Endpoints</span>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Payment Webhook</label>
+                                <input type="text" class="form-control" value="https://api.cilworkforce.com/webhooks/payment">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Verification Webhook</label>
+                                <input type="text" class="form-control" value="https://api.cilworkforce.com/webhooks/verification">
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Integrations</span>
+                            </div>
+                            <div class="form-checkbox">
+                                <input type="checkbox" id="slack" checked>
+                                <label for="slack">Slack Notifications</label>
+                            </div>
+                            <div class="form-group" style="margin-left: 28px;">
+                                <input type="text" class="form-control" placeholder="Slack Webhook URL" value="https://hooks.slack.com/services/...">
+                            </div>
+                            <div class="form-checkbox">
+                                <input type="checkbox" id="zapier">
+                                <label for="zapier">Zapier Integration</label>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                            <button class="btn btn-outline">Cancel</button>
+                            <button class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </div>
+                    
+                    <!-- User Roles -->
+                    <div class="settings-section" id="roles">
+                        <div class="settings-header">
+                            <h2>User Roles</h2>
+                            <p>Manage roles and permissions</p>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Role Definitions</span>
+                                <button class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Add Role</button>
+                            </div>
+                            
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>ROLE</th>
+                                            <th>DESCRIPTION</th>
+                                            <th>USERS</th>
+                                            <th>ACTIONS</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><span class="role-badge admin">Super Admin</span></td>
+                                            <td>Full system access</td>
+                                            <td>3</td>
+                                            <td>
+                                                <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                                <button class="action-btn"><i class="fas fa-copy"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="role-badge manager">Admin Manager</span></td>
+                                            <td>Manage users and content</td>
+                                            <td>12</td>
+                                            <td>
+                                                <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                                <button class="action-btn"><i class="fas fa-copy"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="role-badge viewer">Verification Officer</span></td>
+                                            <td>Process verifications only</td>
+                                            <td>8</td>
+                                            <td>
+                                                <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                                <button class="action-btn"><i class="fas fa-copy"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="role-badge">Support Agent</span></td>
+                                            <td>Handle user support tickets</td>
+                                            <td>15</td>
+                                            <td>
+                                                <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                                <button class="action-btn"><i class="fas fa-copy"></i></button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Default Permissions</span>
+                            </div>
+                            <div class="form-checkbox">
+                                <input type="checkbox" checked> View Dashboard
+                            </div>
+                            <div class="form-checkbox">
+                                <input type="checkbox" checked> Manage Users
+                            </div>
+                            <div class="form-checkbox">
+                                <input type="checkbox" checked> Process Verifications
+                            </div>
+                            <div class="form-checkbox">
+                                <input type="checkbox"> Manage Payments
+                            </div>
+                            <div class="form-checkbox">
+                                <input type="checkbox"> Access Reports
+                            </div>
+                            <div class="form-checkbox">
+                                <input type="checkbox"> System Settings
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                            <button class="btn btn-outline">Cancel</button>
+                            <button class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Backup & Restore -->
+                    <div class="settings-section" id="backup">
+                        <div class="settings-header">
+                            <h2>Backup & Restore</h2>
+                            <p>Manage system backups and data restoration</p>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Automatic Backups</span>
+                            </div>
+                            <div class="form-checkbox">
+                                <input type="checkbox" id="auto-backup" checked>
+                                <label for="auto-backup">Enable automatic daily backups</label>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Backup Time</label>
+                                    <input type="time" class="form-control" value="02:00">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Retention Period (days)</label>
+                                    <input type="number" class="form-control" value="30">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Recent Backups</span>
+                            </div>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>DATE</th>
+                                            <th>SIZE</th>
+                                            <th>TYPE</th>
+                                            <th>ACTIONS</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>2026-02-22 02:00 AM</td>
+                                            <td>1.2 GB</td>
+                                            <td>Full</td>
+                                            <td>
+                                                <button class="action-btn"><i class="fas fa-download"></i></button>
+                                                <button class="action-btn"><i class="fas fa-undo"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>2026-02-21 02:00 AM</td>
+                                            <td>1.2 GB</td>
+                                            <td>Full</td>
+                                            <td>
+                                                <button class="action-btn"><i class="fas fa-download"></i></button>
+                                                <button class="action-btn"><i class="fas fa-undo"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>2026-02-20 02:00 AM</td>
+                                            <td>1.1 GB</td>
+                                            <td>Full</td>
+                                            <td>
+                                                <button class="action-btn"><i class="fas fa-download"></i></button>
+                                                <button class="action-btn"><i class="fas fa-undo"></i></button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <button class="btn btn-primary" style="margin-top: 16px;">
+                                <i class="fas fa-database"></i> Create Backup Now
+                            </button>
+                        </div>
+                        
+                        <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                            <button class="btn btn-outline">Cancel</button>
+                            <button class="btn btn-primary">Save Settings</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Advanced -->
+                    <div class="settings-section" id="advanced">
+                        <div class="settings-header">
+                            <h2>Advanced Settings</h2>
+                            <p>System-level configuration (caution advised)</p>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">System Mode</span>
+                            </div>
+                            <div class="form-checkbox">
+                                <input type="radio" name="env" id="production" checked>
+                                <label for="production">Production</label>
+                            </div>
+                            <div class="form-checkbox">
+                                <input type="radio" name="env" id="staging">
+                                <label for="staging">Staging</label>
+                            </div>
+                            <div class="form-checkbox">
+                                <input type="radio" name="env" id="development">
+                                <label for="development">Development</label>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Debug Options</span>
+                            </div>
+                            <div class="form-checkbox">
+                                <input type="checkbox" id="debug-mode">
+                                <label for="debug-mode">Enable debug mode</label>
+                            </div>
+                            <div class="form-checkbox">
+                                <input type="checkbox" id="error-logging" checked>
+                                <label for="error-logging">Detailed error logging</label>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Performance</span>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Cache Duration (minutes)</label>
+                                <input type="number" class="form-control" value="60">
+                            </div>
+                            <div class="form-checkbox">
+                                <input type="checkbox" id="cdn" checked>
+                                <label for="cdn">Enable CDN for assets</label>
+                            </div>
+                        </div>
+                        
+                        <div class="card" style="border-color: #fee2e2;">
+                            <div class="card-header">
+                                <span class="card-title" style="color: #dc2626;">Danger Zone</span>
+                            </div>
+                            <p style="margin-bottom: 16px; font-size: 14px;">These actions are irreversible. Proceed with caution.</p>
+                            <div style="display: flex; gap: 12px;">
+                                <button class="btn btn-danger"><i class="fas fa-exclamation-triangle"></i> Clear Cache</button>
+                                <button class="btn btn-danger"><i class="fas fa-database"></i> Reset System</button>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                            <button class="btn btn-outline">Cancel</button>
+                            <button class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Toggle sidebar for mobile
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+        
+        // Settings navigation
+        document.querySelectorAll('.settings-nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // Remove active class from all nav items and sections
+                document.querySelectorAll('.settings-nav-item').forEach(nav => nav.classList.remove('active'));
+                document.querySelectorAll('.settings-section').forEach(section => section.classList.remove('active'));
+                
+                // Add active class to clicked nav item
+                this.classList.add('active');
+                
+                // Show corresponding section
+                const sectionId = this.dataset.section;
+                document.getElementById(sectionId).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earnings - Artisan</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-teal: #0a5c5c;
+            --primary-teal-dark: #0e4f4f;
+            --primary-teal-light: rgba(10,92,92,0.1);
+            --secondary-gold: #ffb347;
+            --secondary-gold-dark: #f0a23c;
+            --secondary-gold-light: rgba(255,179,71,0.1);
+            
+            --text-dark: #1e293b;
+            --text-darker: #0f172a;
+            --text-medium: #334155;
+            --text-light: #475569;
+            --text-lighter: #64748b;
+            --text-muted: #94a3b8;
+            
+            --bg-light: #f8fafc;
+            --bg-lighter: #ffffff;
+            --bg-offwhite: #f1f5f9;
+            --bg-gray: #e2e8f0;
+            --bg-dark: #1e293b;
+            
+            --border-light: #e2e8f0;
+            --border-medium: #cbd5e1;
+            
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05);
+            --shadow-hover: 0 12px 20px -8px rgba(10,92,92,0.15);
+            
+            --gradient-primary: linear-gradient(135deg, var(--primary-teal) 0%, var(--primary-teal-dark) 100%);
+            
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --radius-full: 50px;
+            --radius-circle: 50%;
+            
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 40px;
+            --space-3xl: 48px;
+            
+            --font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--text-dark);
+            line-height: 1.5;
+            background-color: var(--bg-light);
+        }
+        
+        /* Header, Sidebar styles (same) */
+        .header { background-color: white; box-shadow: 0 1px 3px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
+        .header-container { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; max-width: 1280px; margin: 0 auto; }
+        .logo { font-size: 24px; font-weight: 800; color: #0a5c5c; text-decoration: none; }
+        .logo span { color: #ffb347; font-weight: 500; font-size: 14px; margin-left: 8px; background-color: #fff1e0; padding: 4px 8px; border-radius: 20px; }
+        .user-menu { display: flex; align-items: center; gap: 24px; }
+        .user-avatar { width: 40px; height: 40px; border-radius: 50%; background-color: rgba(10,92,92,0.1); color: #0a5c5c; display: flex; align-items: center; justify-content: center; font-weight: 700; cursor: pointer; }
+        .mobile-menu-btn { display: none; font-size: 24px; color: #0a5c5c; cursor: pointer; }
+        
+        .dashboard { display: flex; min-height: calc(100vh - 80px); }
+        
+        .sidebar {
+            width: 280px;
+            background-color: white;
+            border-right: 1px solid #e2e8f0;
+            position: fixed;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+            transition: transform 0.3s ease;
+        }
+        .sidebar-header { padding: 24px; border-bottom: 1px solid #e2e8f0; }
+        .sidebar-header h3 { font-size: 16px; color: #64748b; }
+        .verification-badge { display: inline-block; background-color: rgba(255,179,71,0.1); color: #f0a23c; padding: 4px 12px; border-radius: 50px; font-size: 12px; font-weight: 600; margin-top: 8px; }
+        .sidebar-menu { list-style: none; padding: 16px 0; }
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        .sidebar-link:hover { background-color: rgba(10,92,92,0.1); color: #0a5c5c; }
+        .sidebar-link.active { background-color: rgba(10,92,92,0.1); color: #0a5c5c; border-left-color: #0a5c5c; font-weight: 600; }
+        .sidebar-link i { width: 20px; font-size: 18px; }
+        .sidebar-link .badge { margin-left: auto; background-color: #ef4444; color: white; font-size: 11px; padding: 2px 6px; border-radius: 10px; }
+        .sidebar-divider { height: 1px; background: #e2e8f0; margin: 16px 24px; }
+        
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 32px;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .page-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        
+        /* Button Styles */
+        .btn-primary {
+            background-color: #0a5c5c;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            background-color: #0e4f4f;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid #0a5c5c;
+            color: #0a5c5c;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-outline:hover {
+            background-color: #0a5c5c;
+            color: white;
+        }
+        
+        /* Earnings Summary */
+        .earnings-summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .summary-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .summary-label {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+        .summary-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0a5c5c;
+            margin-bottom: 4px;
+        }
+        .summary-change {
+            font-size: 12px;
+            color: #10b981;
+        }
+        
+        /* Chart Container */
+        .chart-container-large {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .chart-title {
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .chart-wrapper {
+            height: 300px;
+        }
+        
+        /* Transactions Table */
+        .table-container {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th {
+            text-align: left;
+            padding: 12px 8px;
+            color: #64748b;
+            font-weight: 500;
+            font-size: 13px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        td {
+            padding: 12px 8px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        .payment-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .status-paid {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        /* Withdraw Section */
+        .withdraw-section {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-top: 30px;
+        }
+        .balance-card {
+            background: linear-gradient(135deg, #0a5c5c 0%, #0e4f4f 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .balance-amount {
+            font-size: 32px;
+            font-weight: 700;
+        }
+        
+        @media (max-width: 1024px) {
+            .earnings-summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+            .sidebar { transform: translateX(-100%); z-index: 99; }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-left: 0; }
+            .earnings-summary { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="dashboard.html" class="logo">CIL WORKFORCE <span>Artisan</span></a>
+            
+            <div class="user-menu">
+                <div class="user-avatar" onclick="window.location.href='profile.html'">JM</div>
+            </div>
+            
+            <div class="mobile-menu-btn" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Dashboard -->
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>ARTISAN</h3>
+                <span class="verification-badge"><i class="fas fa-check-circle"></i> Level 4 Verified</span>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="sidebar-item">
+                    <a href="dashboard.html" class="sidebar-link">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="jobs.html" class="sidebar-link">
+                        <i class="fas fa-briefcase"></i> Available Jobs
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="portfolio.html" class="sidebar-link">
+                        <i class="fas fa-images"></i> My Portfolio
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="earnings.html" class="sidebar-link active">
+                        <i class="fas fa-wallet"></i> Earnings
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="tools.html" class="sidebar-link">
+                        <i class="fas fa-tools"></i> Tools & Equipment
+                    </a>
+                </li>
+                
+                <div class="sidebar-divider"></div>
+                
+                <li class="sidebar-item">
+                    <a href="profile.html" class="sidebar-link">
+                        <i class="fas fa-user"></i> My Profile
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="settings.html" class="sidebar-link">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </li>
+            </ul>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Earnings & Payments</h1>
+                <button class="btn-primary"><i class="fas fa-download"></i> Export Statement</button>
+            </div>
+            
+            <!-- Earnings Summary -->
+            <div class="earnings-summary">
+                <div class="summary-card">
+                    <div class="summary-label">Total Earnings</div>
+                    <div class="summary-value">₦385,000</div>
+                    <div class="summary-change">↑ 12% from last month</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">This Month</div>
+                    <div class="summary-value">₦124,500</div>
+                    <div class="summary-change">On track for ₦150k</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">Available Balance</div>
+                    <div class="summary-value">₦85,200</div>
+                    <div class="summary-change">Ready to withdraw</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">Pending Payments</div>
+                    <div class="summary-value">₦45,000</div>
+                    <div class="summary-change">3 projects pending</div>
+                </div>
+            </div>
+            
+            <!-- Earnings Chart -->
+            <div class="chart-container-large">
+                <div class="chart-header">
+                    <span class="chart-title">Earnings Overview (Last 6 Months)</span>
+                    <select style="padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 6px;">
+                        <option>2026</option>
+                        <option>2025</option>
+                    </select>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="earningsChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- Recent Transactions -->
+            <h2 style="font-size: 18px; margin-bottom: 16px;">Recent Transactions</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Project</th>
+                            <th>Client</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Feb 12, 2026</td>
+                            <td>Custom Dining Table</td>
+                            <td>Mr. Adewale</td>
+                            <td>₦135,000</td>
+                            <td><span class="payment-status status-paid">Paid</span></td>
+                            <td><a href="#" class="action-link">Receipt</a></td>
+                        </tr>
+                        <tr>
+                            <td>Feb 10, 2026</td>
+                            <td>Kitchen Cabinets</td>
+                            <td>Mrs. Eze</td>
+                            <td>₦280,000</td>
+                            <td><span class="payment-status status-pending">Pending</span></td>
+                            <td><a href="#" class="action-link">View</a></td>
+                        </tr>
+                        <tr>
+                            <td>Feb 5, 2026</td>
+                            <td>Office Desk Set</td>
+                            <td>ABC Corp</td>
+                            <td>₦120,000</td>
+                            <td><span class="payment-status status-paid">Paid</span></td>
+                            <td><a href="#" class="action-link">Receipt</a></td>
+                        </tr>
+                        <tr>
+                            <td>Jan 28, 2026</td>
+                            <td>Custom Wardrobe</td>
+                            <td>Mr. Okonkwo</td>
+                            <td>₦180,000</td>
+                            <td><span class="payment-status status-paid">Paid</span></td>
+                            <td><a href="#" class="action-link">Receipt</a></td>
+                        </tr>
+                        <tr>
+                            <td>Jan 20, 2026</td>
+                            <td>Bookshelf</td>
+                            <td>Mrs. Adebayo</td>
+                            <td>₦90,000</td>
+                            <td><span class="payment-status status-paid">Paid</span></td>
+                            <td><a href="#" class="action-link">Receipt</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Withdraw Section -->
+            <div class="withdraw-section">
+                <div class="balance-card">
+                    <div>
+                        <div style="opacity: 0.9; margin-bottom: 4px;">Available for Withdrawal</div>
+                        <div class="balance-amount">₦85,200</div>
+                    </div>
+                    <button class="btn-light" style="background: white; color: #0a5c5c;">Withdraw Funds</button>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+                    <div>
+                        <label style="font-weight: 500; display: block; margin-bottom: 8px;">Bank Account</label>
+                        <select style="width: 100%; padding: 10px; border: 1px solid #e2e8f0; border-radius: 8px;">
+                            <option>GTBank - 0123456789</option>
+                            <option>Access Bank - 9876543210</option>
+                            <option>UBA - 5678901234</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-weight: 500; display: block; margin-bottom: 8px;">Amount</label>
+                        <input type="text" class="form-control" value="85,200">
+                    </div>
+                    <div style="display: flex; align-items: flex-end;">
+                        <button class="btn-primary" style="width: 100%;">Withdraw</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+        
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                window.location.href = '/login.html';
+            }
+        }
+        
+        // Initialize Chart
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('earningsChart')?.getContext('2d');
+            if (ctx) {
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb'],
+                        datasets: [{
+                            label: 'Earnings (₦)',
+                            data: [85000, 92000, 108000, 145000, 132000, 124500],
+                            backgroundColor: '#0a5c5c',
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false }
+                        }
+                    }
+                });
+            }
+        });
+        
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-menu-btn');
+            
+            if (window.innerWidth <= 768) {
+                if (!sidebar.contains(event.target) && !toggle.contains(event.target)) {
+                    sidebar.classList.remove('open');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

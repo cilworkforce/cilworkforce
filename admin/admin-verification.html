@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification Management - CIL Workforce Admin</title>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-teal: #0a5c5c;
+            --primary-teal-dark: #0e4f4f;
+            --primary-teal-light: rgba(10,92,92,0.1);
+            --secondary-gold: #ffb347;
+            --secondary-gold-dark: #f0a23c;
+            
+            --text-dark: #1e293b;
+            --text-darker: #0f172a;
+            --text-medium: #334155;
+            --text-light: #475569;
+            --text-lighter: #64748b;
+            --text-muted: #94a3b8;
+            
+            --bg-light: #f8fafc;
+            --bg-lighter: #ffffff;
+            --bg-offwhite: #f1f5f9;
+            --bg-gray: #e2e8f0;
+            --bg-dark: #1e293b;
+            --bg-darker: #334155;
+            
+            --border-light: #e2e8f0;
+            --border-medium: #cbd5e1;
+            
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1);
+            
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --radius-full: 50px;
+            --radius-circle: 50%;
+            
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 40px;
+            
+            --font-family: 'Inter', sans-serif;
+            --transition-fast: 0.2s;
+        }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--text-dark);
+            line-height: 1.5;
+            background: var(--bg-light);
+        }
+
+        /* Admin Container */
+        .admin-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 260px;
+            background: var(--bg-dark);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            transition: transform 0.3s;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: var(--space-xl);
+            border-bottom: 1px solid var(--bg-darker);
+        }
+
+        .sidebar-header h2 {
+            color: white;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .sidebar-header span {
+            background: #dc2626;
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .sidebar-menu {
+            padding: var(--space-lg) 0;
+        }
+
+        .sidebar-item {
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: all var(--transition-fast);
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-item:hover {
+            background: var(--bg-darker);
+            color: white;
+        }
+
+        .sidebar-item.active {
+            background: var(--bg-darker);
+            color: white;
+            border-left-color: var(--secondary-gold);
+        }
+
+        .sidebar-item i {
+            width: 20px;
+            font-size: 16px;
+        }
+
+        .sidebar-footer {
+            padding: var(--space-lg) var(--space-xl);
+            border-top: 1px solid var(--bg-darker);
+            margin-top: 20px;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            flex: 1;
+            margin-left: 260px;
+            padding: var(--space-xl);
+        }
+
+        /* ===== TOP BAR ===== */
+        .top-bar {
+            background: var(--bg-lighter);
+            padding: var(--space-md) var(--space-xl);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-xl);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-darker);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .page-title i {
+            color: var(--primary-teal);
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .notification-badge {
+            position: relative;
+            cursor: pointer;
+            color: var(--text-lighter);
+            font-size: 18px;
+        }
+
+        .notification-badge::after {
+            content: '12';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #dc2626;
+            color: white;
+            font-size: 10px;
+            width: 16px;
+            height: 16px;
+            border-radius: var(--radius-circle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .admin-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-teal);
+            border-radius: var(--radius-circle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* ===== VERIFICATION STATS ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--bg-lighter);
+            padding: var(--space-xl);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition-fast);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .stat-title {
+            color: var(--text-lighter);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .stat-icon.pending { background: #fff3cd; color: #d97706; }
+        .stat-icon.verified { background: #dcfce7; color: #16a34a; }
+        .stat-icon.rejected { background: #fee2e2; color: #dc2626; }
+        .stat-icon.total { background: var(--primary-teal-light); color: var(--primary-teal); }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-darker);
+            margin-bottom: 4px;
+        }
+
+        .stat-change {
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .stat-change.positive { color: #10b981; }
+        .stat-change.negative { color: #ef4444; }
+
+        /* ===== VERIFICATION LEVEL CARDS ===== */
+        .level-cards {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .level-card {
+            background: var(--bg-lighter);
+            border-radius: var(--radius-md);
+            padding: var(--space-lg);
+            text-align: center;
+            border-left: 4px solid transparent;
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition-fast);
+        }
+
+        .level-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .level-card.level-1 { border-left-color: #94a3b8; }
+        .level-card.level-2 { border-left-color: #60a5fa; }
+        .level-card.level-3 { border-left-color: #f59e0b; }
+        .level-card.level-4 { border-left-color: #10b981; }
+        .level-card.level-5 { border-left-color: var(--primary-teal); }
+
+        .level-number {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-darker);
+            margin-bottom: 4px;
+        }
+
+        .level-title {
+            font-size: 13px;
+            color: var(--text-lighter);
+            margin-bottom: 12px;
+        }
+
+        .level-count {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-teal);
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-size: 11px;
+            font-weight: 500;
+            background: var(--bg-offwhite);
+            color: var(--text-light);
+            margin-top: 8px;
+        }
+
+        /* ===== FILTERS BAR ===== */
+        .filters-bar {
+            background: var(--bg-lighter);
+            padding: var(--space-lg) var(--space-xl);
+            border-radius: var(--radius-md);
+            margin-bottom: 20px;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 10px 16px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-family: var(--font-family);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-teal);
+        }
+
+        .filter-select {
+            padding: 10px 16px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            background: var(--bg-lighter);
+            min-width: 140px;
+            font-family: var(--font-family);
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 500;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all var(--transition-fast);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-family);
+        }
+
+        .btn-primary {
+            background: var(--primary-teal);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-teal-dark);
+        }
+
+        .btn-outline {
+            background: white;
+            border: 1px solid var(--border-light);
+            color: var(--text-light);
+        }
+
+        .btn-outline:hover {
+            background: var(--bg-light);
+            border-color: var(--border-medium);
+        }
+
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn-warning {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #d97706;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        /* ===== VERIFICATION QUEUE TABS ===== */
+        .queue-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 12px;
+        }
+
+        .queue-tab {
+            padding: 8px 20px;
+            border-radius: var(--radius-full);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            background: var(--bg-offwhite);
+            color: var(--text-light);
+        }
+
+        .queue-tab:hover {
+            background: var(--primary-teal-light);
+            color: var(--primary-teal);
+        }
+
+        .queue-tab.active {
+            background: var(--primary-teal);
+            color: white;
+        }
+
+        .queue-tab .count {
+            background: rgba(255,255,255,0.2);
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+            margin-left: 8px;
+            font-size: 11px;
+        }
+
+        .queue-tab.active .count {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* ===== VERIFICATION TABLE ===== */
+        .table-container {
+            background: var(--bg-lighter);
+            border-radius: var(--radius-md);
+            padding: var(--space-xl);
+            box-shadow: var(--shadow-sm);
+            overflow-x: auto;
+            margin-bottom: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-lg);
+        }
+
+        .section-title {
+            font-weight: 600;
+            color: var(--text-darker);
+            font-size: 18px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 12px 8px;
+            color: var(--text-lighter);
+            font-weight: 500;
+            font-size: 12px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        td {
+            padding: 16px 8px;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 14px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-teal);
+            border-radius: var(--radius-circle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .user-details {
+            line-height: 1.4;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: var(--text-darker);
+        }
+
+        .user-id {
+            font-size: 11px;
+            color: var(--text-lighter);
+            font-family: monospace;
+        }
+
+        .user-email {
+            font-size: 12px;
+            color: var(--text-lighter);
+        }
+
+        .user-role {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--bg-offwhite);
+            border-radius: var(--radius-full);
+            font-size: 12px;
+        }
+
+        .user-role.employer { background: #dbeafe; color: #1e40af; }
+        .user-role.worker { background: #dcfce7; color: #166534; }
+        .user-role.vendor { background: #fff3cd; color: #92400e; }
+
+        .verification-level {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .level-stars {
+            display: flex;
+            gap: 2px;
+        }
+
+        .level-star {
+            color: var(--border-medium);
+            font-size: 14px;
+        }
+
+        .level-star.filled {
+            color: var(--secondary-gold);
+        }
+
+        .level-text {
+            font-size: 11px;
+            color: var(--text-lighter);
+        }
+
+        .document-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            background: var(--bg-offwhite);
+            border-radius: var(--radius-full);
+            font-size: 11px;
+            color: var(--text-medium);
+        }
+
+        .document-badge i {
+            color: var(--primary-teal);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-verified { background: #dcfce7; color: #166534; }
+        .status-rejected { background: #fee2e2; color: #991b1b; }
+        .status-review { background: #dbeafe; color: #1e40af; }
+
+        .priority-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .priority-high {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .priority-medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .priority-low {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--text-lighter);
+            cursor: pointer;
+            margin: 0 4px;
+            font-size: 14px;
+            transition: color var(--transition-fast);
+        }
+
+        .action-btn:hover {
+            color: var(--primary-teal);
+        }
+
+        .action-btn.approve:hover { color: #10b981; }
+        .action-btn.reject:hover { color: #dc2626; }
+        .action-btn.view:hover { color: #2563eb; }
+
+        /* ===== PAGINATION ===== */
+        .pagination {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .page-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            background: white;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .page-btn:hover {
+            border-color: var(--primary-teal);
+            color: var(--primary-teal);
+        }
+
+        .page-btn.active {
+            background: var(--primary-teal);
+            color: white;
+            border-color: var(--primary-teal);
+        }
+
+        /* ===== DOCUMENT PREVIEW MODAL (simulated) ===== */
+        .document-preview {
+            background: var(--bg-lighter);
+            border-radius: var(--radius-md);
+            padding: var(--space-lg);
+            margin-top: 16px;
+            border: 1px dashed var(--border-medium);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 200px;
+        }
+
+        .preview-placeholder {
+            text-align: center;
+            color: var(--text-lighter);
+        }
+
+        .preview-placeholder i {
+            font-size: 48px;
+            color: var(--border-medium);
+            margin-bottom: 12px;
+        }
+
+        /* ===== VERIFICATION NOTES ===== */
+        .notes-section {
+            background: var(--bg-light);
+            border-radius: var(--radius-md);
+            padding: var(--space-lg);
+            margin: 20px 0;
+        }
+
+        .notes-section h4 {
+            margin-bottom: 12px;
+            color: var(--text-darker);
+        }
+
+        .note-item {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            gap: 12px;
+        }
+
+        .note-item:last-child {
+            border-bottom: none;
+        }
+
+        .note-avatar {
+            width: 32px;
+            height: 32px;
+            background: var(--primary-teal-light);
+            border-radius: var(--radius-circle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-teal);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .note-content {
+            flex: 1;
+        }
+
+        .note-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+        }
+
+        .note-author {
+            font-weight: 600;
+            color: var(--text-darker);
+        }
+
+        .note-time {
+            font-size: 11px;
+            color: var(--text-lighter);
+        }
+
+        .note-text {
+            font-size: 13px;
+            color: var(--text-medium);
+        }
+
+        /* ===== MOBILE MENU BUTTON ===== */
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            color: var(--primary-teal);
+            cursor: pointer;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .stats-grid,
+            .level-cards {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .stats-grid,
+            .level-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .filters-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .queue-tabs {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid,
+            .level-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+/* ===== HORIZONTAL NAVIGATION ===== */
+.top-nav {
+    background: var(--bg-lighter);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-lg);
+    padding: var(--space-sm) var(--space-md);
+    box-shadow: var(--shadow-sm);
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.nav-menu-horizontal {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    list-style: none;
+}
+
+.nav-item-horizontal {
+    display: inline-block;
+}
+
+.nav-link-horizontal {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: var(--radius-full);
+    transition: all var(--transition-fast);
+}
+
+.nav-link-horizontal i {
+    font-size: 14px;
+}
+
+.nav-link-horizontal:hover {
+    background: var(--bg-light);
+    color: var(--primary-teal);
+}
+
+.nav-link-horizontal.active {
+    background: var(--primary-teal-light);
+    color: var(--primary-teal);
+    font-weight: 600;
+}
+
+.nav-divider {
+    width: 1px;
+    height: 24px;
+    background: var(--border-light);
+    margin: 0 var(--space-xs);
+}
+    </style>
+<script>
+    function toggleSidebar() {
+        document.getElementById('sidebar').classList.toggle('open');
+    }
+</script>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar (Vertical Menu) -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>
+                    <i class="fas fa-briefcase" style="color: var(--secondary-gold);"></i>
+                    CIL ADMIN
+                </h2>
+                <span>v2.0</span>
+            </div>
+            
+            <div class="sidebar-menu">
+                <a href="admin-dashboard.html" class="sidebar-item">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="admin-users.html" class="sidebar-item">
+                    <i class="fas fa-users"></i>
+                    <span>Users</span>
+                </a>
+                <a href="admin-workers.html" class="sidebar-item">
+                    <i class="fas fa-hard-hat"></i>
+                    <span>Workers</span>
+                </a>
+                <a href="admin-employers.html" class="sidebar-item">
+                    <i class="fas fa-building"></i>
+                    <span>Employers</span>
+                </a>
+                <a href="admin-vendors.html" class="sidebar-item">
+                    <i class="fas fa-truck"></i>
+                    <span>Vendors</span>
+                </a>
+                <a href="admin-staff.html" class="sidebar-item">
+                    <i class="fas fa-user-tie"></i>
+                    <span>Staff</span>
+                </a>
+                <a href="admin-verification.html" class="sidebar-item active">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Verification</span>
+                </a>
+                <a href="admin-contracts.html" class="sidebar-item">
+                    <i class="fas fa-file-signature"></i>
+                    <span>Contracts</span>
+                </a>
+                <a href="admin-payments.html" class="sidebar-item">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Payments</span>
+                </a>
+                <a href="admin-reports.html" class="sidebar-item">
+                    <i class="fas fa-flag"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="admin-audit.html" class="sidebar-item">
+                    <i class="fas fa-history"></i>
+                    <span>Audit Log</span>
+                </a>
+                <a href="admin-settings.html" class="sidebar-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </div>
+            
+            <div class="sidebar-footer">
+                <a href="index.html" class="sidebar-item" style="padding-left: 24px;">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Horizontal Top Navigation -->
+            <div class="top-nav">
+                <ul class="nav-menu-horizontal">
+                    <li class="nav-item-horizontal">
+                        <a href="admin-dashboard.html" class="nav-link-horizontal">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-users.html" class="nav-link-horizontal">
+                            <i class="fas fa-users"></i>
+                            <span>Users</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-workers.html" class="nav-link-horizontal">
+                            <i class="fas fa-hard-hat"></i>
+                            <span>Workers</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-employers.html" class="nav-link-horizontal">
+                            <i class="fas fa-building"></i>
+                            <span>Employers</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-vendors.html" class="nav-link-horizontal">
+                            <i class="fas fa-truck"></i>
+                            <span>Vendors</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-staff.html" class="nav-link-horizontal">
+                            <i class="fas fa-user-tie"></i>
+                            <span>Staff</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-verification.html" class="nav-link-horizontal active">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Verification</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-contracts.html" class="nav-link-horizontal">
+                            <i class="fas fa-file-signature"></i>
+                            <span>Contracts</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-payments.html" class="nav-link-horizontal">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Payments</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-reports.html" class="nav-link-horizontal">
+                            <i class="fas fa-flag"></i>
+                            <span>Reports</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-audit.html" class="nav-link-horizontal">
+                            <i class="fas fa-history"></i>
+                            <span>Audit</span>
+                        </a>
+                    </li>
+                    <li class="nav-item-horizontal">
+                        <a href="admin-settings.html" class="nav-link-horizontal">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                    <li class="nav-divider"></li>
+                    <li class="nav-item-horizontal">
+                        <a href="index.html" class="nav-link-horizontal">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div class="mobile-menu-btn" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </div>
+                
+                <h1 class="page-title">
+                    <i class="fas fa-tachometer-alt"></i>
+                    Verification Management
+                </h1>
+                
+                <div class="admin-profile">
+                    <div class="notification-badge">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="admin-avatar">VM</div>
+                </div>
+            </div>
+            
+            <!-- Verification Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Pending Reviews</span>
+                        <div class="stat-icon pending"><i class="fas fa-clock"></i></div>
+                    </div>
+                    <div class="stat-value">342</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i> +12 today
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Verified Today</span>
+                        <div class="stat-icon verified"><i class="fas fa-check-circle"></i></div>
+                    </div>
+                    <div class="stat-value">87</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i> +15.3%
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Rejected</span>
+                        <div class="stat-icon rejected"><i class="fas fa-times-circle"></i></div>
+                    </div>
+                    <div class="stat-value">28</div>
+                    <div class="stat-change negative">
+                        <i class="fas fa-arrow-down"></i> -5.2%
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Total Verified</span>
+                        <div class="stat-icon total"><i class="fas fa-users"></i></div>
+                    </div>
+                    <div class="stat-value">12,847</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i> +22.4%
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Verification Level Cards -->
+            <div class="level-cards">
+                <div class="level-card level-1">
+                    <div class="level-number">Level 1</div>
+                    <div class="level-title">Basic Profile</div>
+                    <div class="level-count">3,245</div>
+                    <div class="level-badge">124 pending</div>
+                </div>
+                <div class="level-card level-2">
+                    <div class="level-number">Level 2</div>
+                    <div class="level-title">ID Verified</div>
+                    <div class="level-count">2,847</div>
+                    <div class="level-badge">89 pending</div>
+                </div>
+                <div class="level-card level-3">
+                    <div class="level-number">Level 3</div>
+                    <div class="level-title">Background Check</div>
+                    <div class="level-count">2,108</div>
+                    <div class="level-badge">56 pending</div>
+                </div>
+                <div class="level-card level-4">
+                    <div class="level-number">Level 4</div>
+                    <div class="level-title">Skills Tested</div>
+                    <div class="level-count">1,892</div>
+                    <div class="level-badge">43 pending</div>
+                </div>
+                <div class="level-card level-5">
+                    <div class="level-number">Level 5</div>
+                    <div class="level-title">Fully Verified</div>
+                    <div class="level-count">2,755</div>
+                    <div class="level-badge">30 pending</div>
+                </div>
+            </div>
+            
+            <!-- Queue Tabs -->
+            <div class="queue-tabs">
+                <div class="queue-tab active">All Pending <span class="count">342</span></div>
+                <div class="queue-tab">ID Verification <span class="count">124</span></div>
+                <div class="queue-tab">Background Check <span class="count">89</span></div>
+                <div class="queue-tab">Skills Test <span class="count">56</span></div>
+                <div class="queue-tab">Document Review <span class="count">73</span></div>
+            </div>
+            
+            <!-- Filters Bar -->
+            <div class="filters-bar">
+                <div class="search-box">
+                    <input type="text" placeholder="Search by name, ID, or email...">
+                    <button class="btn btn-primary"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <select class="filter-select">
+                    <option>All User Types</option>
+                    <option>Workers</option>
+                    <option>Employers</option>
+                    <option>Vendors</option>
+                </select>
+                
+                <select class="filter-select">
+                    <option>Priority Level</option>
+                    <option>High Priority</option>
+                    <option>Medium Priority</option>
+                    <option>Low Priority</option>
+                </select>
+                
+                <select class="filter-select">
+                    <option>Sort by: Date</option>
+                    <option>Sort by: Priority</option>
+                    <option>Sort by: Name</option>
+                </select>
+                
+                <button class="btn btn-outline"><i class="fas fa-sync-alt"></i> Refresh</button>
+            </div>
+            
+            <!-- Verification Queue Table -->
+            <div class="table-container">
+                <div class="section-header">
+                    <h3 class="section-title">Verification Queue</h3>
+                    <div>
+                        <button class="btn btn-outline btn-sm"><i class="fas fa-check-double"></i> Bulk Approve</button>
+                    </div>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox"></th>
+                            <th>USER</th>
+                            <th>TYPE</th>
+                            <th>CURRENT LEVEL</th>
+                            <th>REQUESTED LEVEL</th>
+                            <th>DOCUMENTS</th>
+                            <th>PRIORITY</th>
+                            <th>SUBMITTED</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>
+                                <div class="user-info">
+                                    <div class="user-avatar">AM</div>
+                                    <div class="user-details">
+                                        <div class="user-name">Aisha Mohammed</div>
+                                        <div class="user-id">#CIL-W-2026-0123</div>
+                                        <div class="user-email">aisha.m@email.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="user-role worker">Worker</span></td>
+                            <td>
+                                <div class="verification-level">
+                                    <div class="level-stars">
+                                        <i class="fas fa-star level-star filled"></i>
+                                        <i class="fas fa-star level-star filled"></i>
+                                        <i class="fas fa-star level-star"></i>
+                                        <i class="fas fa-star level-star"></i>
+                                        <i class="fas fa-star level-star"></i>
+                                    </div>
+                                    <span class="level-text">Level 2</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="verification-level">
+                                    <div class="level-stars">
+                                        <i class="fas fa-star level-star filled"></i>
+                                        <i class="fas fa-star level-star filled"></i>
+                                        <i class="fas fa-star level-star filled"></i>
+                                        <i class="fas fa-star level-star"></i>
+                                        <i class="fas fa-star level-star"></i>
+                                    </div>
+                                    <span class="level-text">Level 3</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="document-badge">
+                                    <i class="fas fa-id-card"></i> ID Card
+                                </div>
+                            </td>
+                            <td><span class="priority-badge priority-high">High</span></td>
+                            <td>2 hours ago</td>
+                            <td>
+                                <button class="action-btn view" title="View Details"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn approve" title="Approve"><i class="fas fa-check-circle"></i></button>
+                                <button class="action-btn reject" title="Reject"><i class="fas fa-times-circle"></i></button>
+                                <button class="action-btn" title="Message"><i class="fas fa-envelope"></i></button>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>
+                                <div class="user-info">
+                                    <div class="user-avatar">JD</div>
+                                    <div class="user-details">
+                                        <div class="user-name">John Doe</div>
+                                        <div class="user-id">#CIL-E-2026-0456</div>
+                                        <div class="user-email">john.doe@company.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="user-role employer">Employer</span></td>
+                            <td>
+                                <div class="verification-level">
+                                    <div class="level-stars">
+                                        <i class="fas fa-star level-star filled"></i>
+                                        <i class="fas fa-star level-star filled"></i>
+                                        <i class="fas fa-star level-star filled"></i>
+                                        <i class="fas fa-star level-star"></i>
+                                        <i class="fas fa-star level-star"></i>
+                                    </div>
+                                    <span class="level-text">Level 3</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="verification-level">
+                                    <div class="level-stars">
+                                        <i class="fas fa-star level-star filled"></i>
+                                        <i class="fas fa-star level-star filled"></i>
+                                        <i class="fas fa-star level-star filled"></i>
+                                        <i class="fas fa-star level-star filled"></i>
+                                        <i class="fas fa-star level-star"></i>
+                                    </div>
+                                    <span class="level-text">Level 4</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="document-badge">
+                                    <i class="fas fa-building"></i> RC Number
+                                </div>
+                                <div class="document-badge" style="margin-top:4px;">
+                                    <i class="fas fa-file-contract"></i> Tax ID
+                                </div>
+                            </td>
+                            <td><span class="priority-badge priority-medium">Medium</span></td>
+                            <td>5 hours ago</td>
+                            <td>
+                                <button class="action-btn view"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn approve"><i class="fas fa-check-circle"></i></button>
+                                <button class="action-btn reject"><i class="fas fa-times-circle"></i></button>
+                                <button class="action-btn"><i class="fas fa-envelope"></i></button>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>
+                                <div class="user-info">
+                                    <div class="user-avatar">CS</div>
+                                    <div class="user-details">
+                                        <div class="user-name">CleanSolutions Ltd</div>
+                                        <div class="user-id">#CIL-V-2026-0789</div>
+                                        <div class="user-email">contact@cleansolutions.ng</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="user-role vendor">Vendor</span></td>
+                            <td>
+                                <div class="verification-level">
+                                    <div class="level-stars">
+                                        <i class="fas fa-star level-star filled"></i>
+                                        <i class="fas fa-star level-star"></i>
+                                        <i class="fas fa-star level-star"></i>
+                                        <i class="fas fa-star level-star"></i>
+                                        <i class="fas fa-star level-star"></i>
+                                    </div>
+                                    <span class="level-text">Level 1</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="verification-level">
+                                    <div class="level-stars">
+                                        <i class="fas fa-star level-star filled"></i>
+                                        <i class="fas fa-star level-star filled"></i>
+                                        <i class="fas fa-star level-star"></i>
+                                        <i class="fas fa-star level-star"></i>
+                                        <i class="fas fa-star level-star"></i>
+                                    </div>
+                                    <span class="level-text">Level 2</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="document-badge">
+                                    <i class="fas fa-id-card"></i> CAC Certificate
+                                </div>
+                            </td>
+                            <td><span class="priority-badge priority-low">Low</span></td>
+                            <td>1 day ago</td>
+                            <td>
+                                <button class="action-btn view"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn approve"><i class="fas fa-check-circle"></i></button>
+                                <button class="action-btn reject"><i class="fas fa-times-circle"></i></button>
+                                <button class="action-btn"><i class="fas fa-envelope"></i></button>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>
+                                <div class="user-info">
+                                    <div class="user-avatar">KO</div>
+                                    <div class="user-details">
+                                        <div class="user-name">Kehinde Ogunleye</div>
+                                        <div class="user-id">#CIL-W-2026-0234</div>
+                                        <div class="user-email">kehinde.o@email.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="user-role worker">Worker</span></td>
+                            <td>
+                                <div class="verification-level">
+                                    <div class="level-stars">
+                                        <i class="fas fa-star level-star filled"></i>
+                                        <i class="fas fa-star level-star filled"></i>
+                                        <i class="fas fa-star level-star filled"></i>
+                                        <i class="fas fa-star level-star"></i>
+                                        <i class="fas fa-star level-star"></i>
+                                    </div>
+                                    <span class="level-text">Level 3</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="verification-level">
+                                    <div class="level-stars">
+                                        <i class="fas fa-star level-star filled"></i>
+                                        <i class="fas fa-star level-star filled"></i>
+                                        <i class="fas fa-star level-star filled"></i>
+                                        <i class="fas fa-star level-star filled"></i>
+                                        <i class="fas fa-star level-star"></i>
+                                    </div>
+                                    <span class="level-text">Level 4</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="document-badge">
+                                    <i class="fas fa-passport"></i> Passport
+                                </div>
+                                <div class="document-badge" style="margin-top:4px;">
+                                    <i class="fas fa-graduation-cap"></i> Certificate
+                                </div>
+                            </td>
+                            <td><span class="priority-badge priority-high">High</span></td>
+                            <td>1 day ago</td>
+                            <td>
+                                <button class="action-btn view"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn approve"><i class="fas fa-check-circle"></i></button>
+                                <button class="action-btn reject"><i class="fas fa-times-circle"></i></button>
+                                <button class="action-btn"><i class="fas fa-envelope"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <!-- Pagination -->
+                <div class="pagination">
+                    <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn">4</button>
+                    <button class="page-btn">5</button>
+                    <button class="page-btn">6</button>
+                    <button class="page-btn">7</button>
+                    <button class="page-btn">8</button>
+                    <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            
+            <!-- Document Review Section -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px;">
+                <!-- Document Preview -->
+                <div style="background: var(--bg-lighter); border-radius: var(--radius-md); padding: var(--space-xl);">
+                    <h3 style="font-size: 16px; margin-bottom: 16px;">Document Preview - Aisha Mohammed</h3>
+                    
+                    <div class="document-preview">
+                        <div class="preview-placeholder">
+                            <i class="fas fa-id-card"></i>
+                            <p>National ID Card (Front)</p>
+                            <p style="font-size: 12px; margin-top: 8px;">Click to view full document</p>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 12px; margin-top: 16px;">
+                        <button class="btn btn-success"><i class="fas fa-check"></i> Verify Document</button>
+                        <button class="btn btn-danger"><i class="fas fa-times"></i> Reject Document</button>
+                        <button class="btn btn-outline"><i class="fas fa-download"></i> Download</button>
+                    </div>
+                </div>
+                
+                <!-- Verification Notes -->
+                <div style="background: var(--bg-lighter); border-radius: var(--radius-md); padding: var(--space-xl);">
+                    <h3 style="font-size: 16px; margin-bottom: 16px;">Verification Notes</h3>
+                    
+                    <textarea class="filter-select" style="width:100%; min-height: 100px; margin-bottom: 16px;" placeholder="Add verification notes or comments..."></textarea>
+                    
+                    <div class="notes-section">
+                        <h4>Previous Notes</h4>
+                        <div class="note-item">
+                            <div class="note-avatar">AD</div>
+                            <div class="note-content">
+                                <div class="note-header">
+                                    <span class="note-author">Admin User</span>
+                                    <span class="note-time">2 hours ago</span>
+                                </div>
+                                <div class="note-text">ID document matches provided information. Requesting additional proof of address.</div>
+                            </div>
+                        </div>
+                        <div class="note-item">
+                            <div class="note-avatar">SM</div>
+                            <div class="note-content">
+                                <div class="note-header">
+                                    <span class="note-author">Supervisor</span>
+                                    <span class="note-time">1 day ago</span>
+                                </div>
+                                <div class="note-text">Background check initiated. Waiting for clearance from verification team.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" style="width:100%;">
+                        <i class="fas fa-save"></i> Save Notes
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+                <!-- Bulk Verification -->
+                <div style="background: var(--bg-lighter); padding: var(--space-xl); border-radius: var(--radius-md);">
+                    <h3 style="font-size: 16px; margin-bottom: 16px;">Bulk Verification</h3>
+                    <select class="filter-select" style="width:100%; margin-bottom:12px;">
+                        <option>Select verification level</option>
+                        <option>Approve all Level 1</option>
+                        <option>Approve all Level 2</option>
+                        <option>Approve all Level 3</option>
+                    </select>
+                    <button class="btn btn-success" style="width:100%;">
+                        <i class="fas fa-check-double"></i> Verify Selected
+                    </button>
+                </div>
+                
+                <!-- Verification Rules -->
+                <div style="background: var(--bg-lighter); padding: var(--space-xl); border-radius: var(--radius-md);">
+                    <h3 style="font-size: 16px; margin-bottom: 16px;">Verification Rules</h3>
+                    <div style="margin-bottom: 8px;">
+                        <label style="display:flex; align-items:center; gap:8px;">
+                            <input type="checkbox" checked> Auto-verify Level 1
+                        </label>
+                    </div>
+                    <div style="margin-bottom: 8px;">
+                        <label style="display:flex; align-items:center; gap:8px;">
+                            <input type="checkbox" checked> Require 2 documents for Level 2
+                        </label>
+                    </div>
+                    <div style="margin-bottom: 8px;">
+                        <label style="display:flex; align-items:center; gap:8px;">
+                            <input type="checkbox"> Manual review for Level 3+
+                        </label>
+                    </div>
+                    <button class="btn btn-outline" style="width:100%; margin-top:8px;">
+                        <i class="fas fa-cog"></i> Configure Rules
+                    </button>
+                </div>
+                
+                <!-- Verification Reports -->
+                <div style="background: var(--bg-lighter); padding: var(--space-xl); border-radius: var(--radius-md);">
+                    <h3 style="font-size: 16px; margin-bottom: 16px;">Reports</h3>
+                    <button class="btn btn-outline" style="width:100%; margin-bottom:8px;">
+                        <i class="fas fa-file-csv"></i> Export Queue
+                    </button>
+                    <button class="btn btn-outline" style="width:100%; margin-bottom:8px;">
+                        <i class="fas fa-file-pdf"></i> Verification Report
+                    </button>
+                    <button class="btn btn-outline" style="width:100%;">
+                        <i class="fas fa-chart-bar"></i> Analytics Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Toggle sidebar for mobile
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+        
+        // Queue tab switching
+        document.querySelectorAll('.queue-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.queue-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                console.log('Switched to:', this.textContent.trim());
+            });
+        });
+        
+        // Filter interactions
+        document.querySelectorAll('.filter-select, .search-box input').forEach(element => {
+            element.addEventListener('change', function() {
+                console.log('Filter changed - would update table');
+            });
+        });
+        
+        // Action button interactions
+        document.querySelectorAll('.action-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const action = this.title || 'action';
+                console.log(`Verification ${action} clicked - would open modal`);
+                
+                // Simulate approve/reject actions
+                if (this.classList.contains('approve')) {
+                    alert('Document approved! (Demo)');
+                } else if (this.classList.contains('reject')) {
+                    alert('Document rejected! (Demo)');
+                }
+            });
+        });
+        
+        // Bulk action checkbox
+        document.querySelector('th input[type="checkbox"]')?.addEventListener('change', function(e) {
+            const checkboxes = document.querySelectorAll('tbody input[type="checkbox"]');
+            checkboxes.forEach(cb => cb.checked = e.target.checked);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification - Job Seeker</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-teal: #0a5c5c;
+            --primary-teal-dark: #0e4f4f;
+            --primary-teal-light: rgba(10,92,92,0.1);
+            --secondary-gold: #ffb347;
+            --secondary-gold-dark: #f0a23c;
+            --secondary-gold-light: rgba(255,179,71,0.1);
+            
+            --text-dark: #1e293b;
+            --text-darker: #0f172a;
+            --text-medium: #334155;
+            --text-light: #475569;
+            --text-lighter: #64748b;
+            --text-muted: #94a3b8;
+            
+            --bg-light: #f8fafc;
+            --bg-lighter: #ffffff;
+            --bg-offwhite: #f1f5f9;
+            --bg-gray: #e2e8f0;
+            --bg-dark: #1e293b;
+            
+            --border-light: #e2e8f0;
+            --border-medium: #cbd5e1;
+            
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05);
+            --shadow-hover: 0 12px 20px -8px rgba(10,92,92,0.15);
+            
+            --gradient-primary: linear-gradient(135deg, var(--primary-teal) 0%, var(--primary-teal-dark) 100%);
+            
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --radius-full: 50px;
+            --radius-circle: 50%;
+            
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 40px;
+            --space-3xl: 48px;
+            
+            --font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--text-dark);
+            line-height: 1.5;
+            background-color: var(--bg-light);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        /* Header, Sidebar styles (same) */
+        .header { background-color: white; box-shadow: 0 1px 3px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
+        .header-container { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; max-width: 1280px; margin: 0 auto; }
+        .logo { font-size: 24px; font-weight: 800; color: #0a5c5c; text-decoration: none; }
+        .logo span { color: #ffb347; font-weight: 500; font-size: 14px; margin-left: 8px; background-color: #fff1e0; padding: 4px 8px; border-radius: 20px; }
+        .user-menu { display: flex; align-items: center; gap: 24px; }
+        .user-avatar { width: 40px; height: 40px; border-radius: 50%; background-color: rgba(10,92,92,0.1); color: #0a5c5c; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+        .mobile-menu-btn { display: none; font-size: 24px; color: #0a5c5c; cursor: pointer; }
+        
+        .dashboard { display: flex; min-height: calc(100vh - 80px); }
+        
+        /* Sidebar (same) */
+        .sidebar {
+            width: 280px;
+            background-color: white;
+            border-right: 1px solid #e2e8f0;
+            position: fixed;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+        }
+        .sidebar-header { padding: 24px; border-bottom: 1px solid #e2e8f0; }
+        .sidebar-header h3 { font-size: 16px; color: #64748b; }
+        .verification-badge { display: inline-block; background-color: rgba(255,179,71,0.1); color: #f0a23c; padding: 4px 12px; border-radius: 50px; font-size: 12px; font-weight: 600; margin-top: 8px; }
+        .sidebar-menu { list-style: none; padding: 16px 0; }
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        .sidebar-link:hover { background-color: rgba(10,92,92,0.1); color: #0a5c5c; }
+        .sidebar-link.active { background-color: rgba(10,92,92,0.1); color: #0a5c5c; border-left-color: #0a5c5c; font-weight: 600; }
+        .sidebar-link i { width: 20px; font-size: 18px; }
+        .sidebar-divider { height: 1px; background: #e2e8f0; margin: 16px 24px; }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 32px;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .page-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        
+        /* Verification Status Card */
+        .status-card {
+            background: linear-gradient(135deg, #0a5c5c 0%, #0e4f4f 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .status-info h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        .status-info p {
+            opacity: 0.9;
+        }
+        .status-badge-large {
+            background: white;
+            color: #0a5c5c;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        /* Level Progress */
+        .level-section {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 30px;
+        }
+        .level-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .level-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .current-level {
+            background: #0a5c5c;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+        }
+        .level-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .level-item {
+            text-align: center;
+            padding: 16px;
+            border-radius: 12px;
+            background: #f8fafc;
+        }
+        .level-item.active {
+            background: #0a5c5c;
+            color: white;
+        }
+        .level-number {
+            font-weight: 700;
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+        .level-label {
+            font-size: 12px;
+        }
+        
+        /* Requirements List */
+        .requirements-section {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 30px;
+        }
+        .requirements-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .requirements-title {
+            font-weight: 600;
+        }
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        .requirement-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+        }
+        .requirement-item.completed {
+            background: #f0fdf4;
+            border-color: #86efac;
+        }
+        .requirement-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .icon-completed {
+            background: #10b981;
+            color: white;
+        }
+        .icon-pending {
+            background: #f59e0b;
+            color: white;
+        }
+        .icon-missing {
+            background: #ef4444;
+            color: white;
+        }
+        
+        /* Verification History */
+        .history-section {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+        }
+        .history-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .history-item:last-child {
+            border-bottom: none;
+        }
+        .history-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0a5c5c;
+        }
+        .history-content {
+            flex: 1;
+        }
+        .history-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .history-date {
+            color: #64748b;
+            font-size: 13px;
+        }
+        .history-status {
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .status-approved {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+            .sidebar { transform: translateX(-100%); transition: transform 0.3s; z-index: 99; }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-left: 0; }
+            
+            .status-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            .level-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .requirements-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="dashboard.html" class="logo">CIL WORKFORCE <span>Seeker</span></a>
+            
+            <div class="user-menu">
+                <div class="user-avatar" onclick="window.location.href='profile.html'">AM</div>
+            </div>
+            
+            <div class="mobile-menu-btn" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Dashboard -->
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>JOB SEEKER</h3>
+                <span class="verification-badge"><i class="fas fa-check-circle"></i> Level 3 Verified</span>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="sidebar-item">
+                    <a href="dashboard.html" class="sidebar-link">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="profile.html" class="sidebar-link">
+                        <i class="fas fa-user"></i> My Profile
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="applications.html" class="sidebar-link">
+                        <i class="fas fa-briefcase"></i> My Applications
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="saved-jobs.html" class="sidebar-link">
+                        <i class="fas fa-bookmark"></i> Saved Jobs
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="documents.html" class="sidebar-link">
+                        <i class="fas fa-file-alt"></i> Documents
+                    </a>
+                </li>
+                
+                <div class="sidebar-divider"></div>
+                
+                <li class="sidebar-item">
+                    <a href="verification.html" class="sidebar-link active">
+                        <i class="fas fa-shield-alt"></i> Verification
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="settings.html" class="sidebar-link">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </li>
+            </ul>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Verification Status</h1>
+            </div>
+            
+            <!-- Status Card -->
+            <div class="status-card">
+                <div class="status-info">
+                    <h2>Level 3 Verified</h2>
+                    <p>Your account is verified. You can apply for all Level 3 jobs.</p>
+                </div>
+                <div class="status-badge-large">
+                    <i class="fas fa-check-circle"></i> Verified
+                </div>
+            </div>
+            
+            <!-- Level Progress -->
+            <div class="level-section">
+                <div class="level-header">
+                    <span class="level-title">Verification Levels</span>
+                    <span class="current-level">Current: Level 3</span>
+                </div>
+                
+                <div class="level-grid">
+                    <div class="level-item active">
+                        <div class="level-number">1</div>
+                        <div class="level-label">Basic</div>
+                    </div>
+                    <div class="level-item active">
+                        <div class="level-number">2</div>
+                        <div class="level-label">ID Verified</div>
+                    </div>
+                    <div class="level-item active">
+                        <div class="level-number">3</div>
+                        <div class="level-label">Background</div>
+                    </div>
+                    <div class="level-item">
+                        <div class="level-number">4</div>
+                        <div class="level-label">Professional</div>
+                    </div>
+                    <div class="level-item">
+                        <div class="level-number">5</div>
+                        <div class="level-label">Premium</div>
+                    </div>
+                </div>
+                
+                <p style="color: #64748b; font-size: 14px;">Level 4 unlocks executive positions and higher salary brackets</p>
+            </div>
+            
+            <!-- Requirements -->
+            <div class="requirements-section">
+                <div class="requirements-header">
+                    <span class="requirements-title">Level 4 Requirements</span>
+                    <span style="color: #0a5c5c;">3/5 Completed</span>
+                </div>
+                
+                <div class="requirements-grid">
+                    <div class="requirement-item completed">
+                        <div class="requirement-icon icon-completed"><i class="fas fa-check"></i></div>
+                        <div>
+                            <div style="font-weight: 500;">Government ID</div>
+                            <div style="font-size: 12px; color: #10b981;">Verified</div>
+                        </div>
+                    </div>
+                    
+                    <div class="requirement-item completed">
+                        <div class="requirement-icon icon-completed"><i class="fas fa-check"></i></div>
+                        <div>
+                            <div style="font-weight: 500;">BVN Verification</div>
+                            <div style="font-size: 12px; color: #10b981;">Verified</div>
+                        </div>
+                    </div>
+                    
+                    <div class="requirement-item completed">
+                        <div class="requirement-icon icon-completed"><i class="fas fa-check"></i></div>
+                        <div>
+                            <div style="font-weight: 500;">Address Verification</div>
+                            <div style="font-size: 12px; color: #10b981;">Verified</div>
+                        </div>
+                    </div>
+                    
+                    <div class="requirement-item">
+                        <div class="requirement-icon icon-pending"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <div style="font-weight: 500;">Professional Certificate</div>
+                            <div style="font-size: 12px; color: #f59e0b;">Pending Review</div>
+                        </div>
+                    </div>
+                    
+                    <div class="requirement-item">
+                        <div class="requirement-icon icon-missing"><i class="fas fa-times"></i></div>
+                        <div>
+                            <div style="font-weight: 500;">Guarantor Form</div>
+                            <div style="font-size: 12px; color: #ef4444;">Missing</div>
+                        </div>
+                    </div>
+                    
+                    <div class="requirement-item">
+                        <div class="requirement-icon icon-pending"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <div style="font-weight: 500;">Reference Letter (2)</div>
+                            <div style="font-size: 12px; color: #f59e0b;">1 of 2</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Verification History -->
+            <div class="history-section">
+                <h3 style="margin-bottom: 20px;">Verification History</h3>
+                
+                <div class="history-item">
+                    <div class="history-icon"><i class="fas fa-id-card"></i></div>
+                    <div class="history-content">
+                        <div class="history-title">ID Verification (NIN)</div>
+                        <div class="history-date">Submitted: Feb 1, 2026 • Reviewed: Feb 3, 2026</div>
+                    </div>
+                    <span class="history-status status-approved">Approved</span>
+                </div>
+                
+                <div class="history-item">
+                    <div class="history-icon"><i class="fas fa-university"></i></div>
+                    <div class="history-content">
+                        <div class="history-title">BVN Verification</div>
+                        <div class="history-date">Submitted: Jan 28, 2026 • Reviewed: Jan 29, 2026</div>
+                    </div>
+                    <span class="history-status status-approved">Approved</span>
+                </div>
+                
+                <div class="history-item">
+                    <div class="history-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="history-content">
+                        <div class="history-title">Address Verification</div>
+                        <div class="history-date">Submitted: Jan 25, 2026 • Reviewed: Jan 27, 2026</div>
+                    </div>
+                    <span class="history-status status-approved">Approved</span>
+                </div>
+                
+                <div class="history-item">
+                    <div class="history-icon"><i class="fas fa-certificate"></i></div>
+                    <div class="history-content">
+                        <div class="history-title">Professional Certificate</div>
+                        <div class="history-date">Submitted: Feb 5, 2026</div>
+                    </div>
+                    <span class="history-status status-pending">In Review</span>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+        
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                window.location.href = '/login.html';
+            }
+        }
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                window.location.href = '/login.html';
+            }
+        }
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-menu-btn');
+    
+            if (window.innerWidth <= 768) {
+                if (!sidebar.contains(event.target) && !toggle.contains(event.target)) {
+                    sidebar.classList.remove('open');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

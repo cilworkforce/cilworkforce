@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications - Job Seeker</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-teal: #0a5c5c;
+            --primary-teal-dark: #0e4f4f;
+            --primary-teal-light: rgba(10,92,92,0.1);
+            --secondary-gold: #ffb347;
+            --secondary-gold-dark: #f0a23c;
+            --secondary-gold-light: rgba(255,179,71,0.1);
+            
+            --text-dark: #1e293b;
+            --text-darker: #0f172a;
+            --text-medium: #334155;
+            --text-light: #475569;
+            --text-lighter: #64748b;
+            --text-muted: #94a3b8;
+            
+            --bg-light: #f8fafc;
+            --bg-lighter: #ffffff;
+            --bg-offwhite: #f1f5f9;
+            --bg-gray: #e2e8f0;
+            --bg-dark: #1e293b;
+            
+            --border-light: #e2e8f0;
+            --border-medium: #cbd5e1;
+            
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05);
+            --shadow-hover: 0 12px 20px -8px rgba(10,92,92,0.15);
+            
+            --gradient-primary: linear-gradient(135deg, var(--primary-teal) 0%, var(--primary-teal-dark) 100%);
+            
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --radius-full: 50px;
+            --radius-circle: 50%;
+            
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 40px;
+            --space-3xl: 48px;
+            
+            --font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--text-dark);
+            line-height: 1.5;
+            background-color: var(--bg-light);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        /* Header, Sidebar styles (same as profile.html) */
+        .header { background-color: white; box-shadow: 0 1px 3px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
+        .header-container { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; max-width: 1280px; margin: 0 auto; }
+        .logo { font-size: 24px; font-weight: 800; color: #0a5c5c; text-decoration: none; }
+        .logo span { color: #ffb347; font-weight: 500; font-size: 14px; margin-left: 8px; background-color: #fff1e0; padding: 4px 8px; border-radius: 20px; }
+        .user-menu { display: flex; align-items: center; gap: 24px; }
+        .user-avatar { width: 40px; height: 40px; border-radius: 50%; background-color: rgba(10,92,92,0.1); color: #0a5c5c; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+        .mobile-menu-btn { display: none; font-size: 24px; color: #0a5c5c; cursor: pointer; }
+        
+        .dashboard { display: flex; min-height: calc(100vh - 80px); }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background-color: white;
+            border-right: 1px solid #e2e8f0;
+            position: fixed;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+        }
+        .sidebar-header { padding: 24px; border-bottom: 1px solid #e2e8f0; }
+        .sidebar-header h3 { font-size: 16px; color: #64748b; }
+        .verification-badge { display: inline-block; background-color: rgba(255,179,71,0.1); color: #f0a23c; padding: 4px 12px; border-radius: 50px; font-size: 12px; font-weight: 600; margin-top: 8px; }
+        .sidebar-menu { list-style: none; padding: 16px 0; }
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        .sidebar-link:hover { background-color: rgba(10,92,92,0.1); color: #0a5c5c; }
+        .sidebar-link.active { background-color: rgba(10,92,92,0.1); color: #0a5c5c; border-left-color: #0a5c5c; font-weight: 600; }
+        .sidebar-link i { width: 20px; font-size: 18px; }
+        .sidebar-divider { height: 1px; background: #e2e8f0; margin: 16px 24px; }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 32px;
+        }
+        
+        /* Page Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .page-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        
+        /* Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .filter-tab {
+            padding: 8px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 50px;
+            background: white;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+        .filter-tab:hover {
+            border-color: #0a5c5c;
+            color: #0a5c5c;
+        }
+        .filter-tab.active {
+            background: #0a5c5c;
+            color: white;
+            border-color: #0a5c5c;
+        }
+        
+        /* Search Bar */
+        .search-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .search-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 14px;
+        }
+        .search-btn {
+            padding: 12px 24px;
+            background: #0a5c5c;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        /* Applications Grid */
+        .applications-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .application-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+        }
+        .application-card:hover {
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        
+        .app-info {
+            flex: 1;
+        }
+        
+        .app-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+        .app-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .app-company {
+            color: #0a5c5c;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .app-details {
+            display: flex;
+            gap: 24px;
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+        .app-detail {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .app-detail i {
+            color: #94a3b8;
+            width: 16px;
+        }
+        
+        .app-status {
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-interview { background: #d1ecf1; color: #0c5460; }
+        .status-shortlisted { background: #cce5ff; color: #004085; }
+        .status-approved { background: #d4edda; color: #155724; }
+        .status-rejected { background: #f8d7da; color: #721c24; }
+        
+        .app-actions {
+            display: flex;
+            gap: 12px;
+        }
+        .app-btn {
+            padding: 8px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 50px;
+            background: white;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            font-size: 13px;
+        }
+        .app-btn:hover {
+            border-color: #0a5c5c;
+            color: #0a5c5c;
+        }
+        .app-btn.primary {
+            background: #0a5c5c;
+            color: white;
+            border-color: #0a5c5c;
+        }
+        
+        /* Timeline View */
+        .timeline {
+            margin-top: 32px;
+        }
+        .timeline-item {
+            display: flex;
+            gap: 20px;
+            padding: 16px 0;
+            border-left: 2px solid #e2e8f0;
+            margin-left: 20px;
+            padding-left: 30px;
+            position: relative;
+        }
+        .timeline-item::before {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: #0a5c5c;
+            border-radius: 50%;
+            position: absolute;
+            left: -7px;
+            top: 20px;
+        }
+        .timeline-date {
+            min-width: 100px;
+            color: #64748b;
+            font-size: 14px;
+        }
+        .timeline-content {
+            flex: 1;
+        }
+        .timeline-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+            .sidebar { transform: translateX(-100%); transition: transform 0.3s; z-index: 99; }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-left: 0; }
+            
+            .application-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+            .app-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+            .app-details {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="dashboard.html" class="logo">CIL WORKFORCE <span>Seeker</span></a>
+            
+            <div class="user-menu">
+                <div class="user-avatar" onclick="window.location.href='profile.html'">AM</div>
+            </div>
+            
+            <div class="mobile-menu-btn" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Dashboard -->
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>JOB SEEKER</h3>
+                <span class="verification-badge"><i class="fas fa-check-circle"></i> Level 3 Verified</span>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="sidebar-item">
+                    <a href="dashboard.html" class="sidebar-link">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="profile.html" class="sidebar-link">
+                        <i class="fas fa-user"></i> My Profile
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="applications.html" class="sidebar-link active">
+                        <i class="fas fa-briefcase"></i> My Applications
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="saved-jobs.html" class="sidebar-link">
+                        <i class="fas fa-bookmark"></i> Saved Jobs
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="documents.html" class="sidebar-link">
+                        <i class="fas fa-file-alt"></i> Documents
+                    </a>
+                </li>
+                
+                <div class="sidebar-divider"></div>
+                
+                <li class="sidebar-item">
+                    <a href="verification.html" class="sidebar-link">
+                        <i class="fas fa-shield-alt"></i> Verification
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="settings.html" class="sidebar-link">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </li>
+            </ul>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">My Applications</h1>
+                <div class="filter-tabs">
+                    <button class="filter-tab active">All (12)</button>
+                    <button class="filter-tab">Pending (5)</button>
+                    <button class="filter-tab">Interview (3)</button>
+                    <button class="filter-tab">Shortlisted (2)</button>
+                    <button class="filter-tab">Approved (1)</button>
+                    <button class="filter-tab">Rejected (1)</button>
+                </div>
+            </div>
+            
+            <!-- Search -->
+            <div class="search-bar">
+                <input type="text" class="search-input" placeholder="Search applications by job title or company...">
+                <button class="search-btn"><i class="fas fa-search"></i> Search</button>
+            </div>
+            
+            <!-- Applications List -->
+            <div class="applications-grid">
+                <!-- Application 1 -->
+                <div class="application-card">
+                    <div class="app-info">
+                        <div class="app-header">
+                            <h3 class="app-title">Senior Housekeeper</h3>
+                            <span class="app-company">Eko Hotels & Suites</span>
+                        </div>
+                        <div class="app-details">
+                            <span class="app-detail"><i class="fas fa-calendar"></i> Applied: Feb 10, 2026</span>
+                            <span class="app-detail"><i class="fas fa-map-marker-alt"></i> Victoria Island, Lagos</span>
+                            <span class="app-detail"><i class="fas fa-clock"></i> Full-time</span>
+                            <span class="app-detail"><i class="fas fa-money-bill"></i> ₦80,000 - ₦100,000</span>
+                        </div>
+                        <span class="app-status status-pending">Pending Review</span>
+                    </div>
+                    <div class="app-actions">
+                        <a href="#" class="app-btn">View Details</a>
+                        <a href="#" class="app-btn primary">Withdraw</a>
+                    </div>
+                </div>
+                
+                <!-- Application 2 -->
+                <div class="application-card">
+                    <div class="app-info">
+                        <div class="app-header">
+                            <h3 class="app-title">Hotel Cleaner</h3>
+                            <span class="app-company">Transcorp Hilton Abuja</span>
+                        </div>
+                        <div class="app-details">
+                            <span class="app-detail"><i class="fas fa-calendar"></i> Applied: Feb 8, 2026</span>
+                            <span class="app-detail"><i class="fas fa-map-marker-alt"></i> Abuja</span>
+                            <span class="app-detail"><i class="fas fa-clock"></i> Full-time</span>
+                            <span class="app-detail"><i class="fas fa-money-bill"></i> ₦60,000 - ₦75,000</span>
+                        </div>
+                        <span class="app-status status-interview">Interview Scheduled</span>
+                    </div>
+                    <div class="app-actions">
+                        <a href="#" class="app-btn">View Details</a>
+                        <a href="#" class="app-btn primary">Join Interview</a>
+                    </div>
+                </div>
+                
+                <!-- Application 3 -->
+                <div class="application-card">
+                    <div class="app-info">
+                        <div class="app-header">
+                            <h3 class="app-title">Receptionist</h3>
+                            <span class="app-company">Sheraton Lagos Hotel</span>
+                        </div>
+                        <div class="app-details">
+                            <span class="app-detail"><i class="fas fa-calendar"></i> Applied: Feb 5, 2026</span>
+                            <span class="app-detail"><i class="fas fa-map-marker-alt"></i> Ikeja, Lagos</span>
+                            <span class="app-detail"><i class="fas fa-clock"></i> Full-time</span>
+                            <span class="app-detail"><i class="fas fa-money-bill"></i> ₦70,000 - ₦90,000</span>
+                        </div>
+                        <span class="app-status status-shortlisted">Shortlisted</span>
+                    </div>
+                    <div class="app-actions">
+                        <a href="#" class="app-btn">View Details</a>
+                        <a href="#" class="app-btn primary">Prepare</a>
+                    </div>
+                </div>
+                
+                <!-- Application 4 -->
+                <div class="application-card">
+                    <div class="app-info">
+                        <div class="app-header">
+                            <h3 class="app-title">Cleaner</h3>
+                            <span class="app-company">Private Residence - Ikoyi</span>
+                        </div>
+                        <div class="app-details">
+                            <span class="app-detail"><i class="fas fa-calendar"></i> Applied: Feb 3, 2026</span>
+                            <span class="app-detail"><i class="fas fa-map-marker-alt"></i> Ikoyi, Lagos</span>
+                            <span class="app-detail"><i class="fas fa-clock"></i> Part-time</span>
+                            <span class="app-detail"><i class="fas fa-money-bill"></i> ₦40,000 - ₦50,000</span>
+                        </div>
+                        <span class="app-status status-approved">Approved - Offer Received</span>
+                    </div>
+                    <div class="app-actions">
+                        <a href="#" class="app-btn">View Offer</a>
+                        <a href="#" class="app-btn primary">Accept Offer</a>
+                    </div>
+                </div>
+                
+                <!-- Application 5 -->
+                <div class="application-card">
+                    <div class="app-info">
+                        <div class="app-header">
+                            <h3 class="app-title">Laundry Attendant</h3>
+                            <span class="app-company">Radisson Blu</span>
+                        </div>
+                        <div class="app-details">
+                            <span class="app-detail"><i class="fas fa-calendar"></i> Applied: Jan 28, 2026</span>
+                            <span class="app-detail"><i class="fas fa-map-marker-alt"></i> Victoria Island, Lagos</span>
+                            <span class="app-detail"><i class="fas fa-clock"></i> Full-time</span>
+                            <span class="app-detail"><i class="fas fa-money-bill"></i> ₦50,000 - ₦65,000</span>
+                        </div>
+                        <span class="app-status status-rejected">Not Selected</span>
+                    </div>
+                    <div class="app-actions">
+                        <a href="#" class="app-btn">View Feedback</a>
+                        <a href="#" class="app-btn">Similar Jobs</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Application Timeline -->
+            <div style="margin-top: 40px;">
+                <h3 style="font-size: 18px; margin-bottom: 20px;">Application Timeline</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">Today</div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Interview Reminder</div>
+                            <p style="color: #64748b;">Interview with Transcorp Hilton at 3:00 PM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-date">Feb 12</div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Application Shortlisted</div>
+                            <p style="color: #64748b;">Your application for Receptionist at Sheraton has been shortlisted</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-date">Feb 10</div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Application Submitted</div>
+                            <p style="color: #64748b;">Applied for Senior Housekeeper at Eko Hotels</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+        
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                window.location.href = '/login.html';
+            }
+        }
+        
+        // Filter tabs functionality
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                // In production, filter applications here
+            });
+        });
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-menu-btn');
+    
+            if (window.innerWidth <= 768) {
+                if (!sidebar.contains(event.target) && !toggle.contains(event.target)) {
+                    sidebar.classList.remove('open');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
